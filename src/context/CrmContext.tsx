@@ -996,6 +996,7 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         await supabaseService.salvarFicha(fichaAtualizada, eId);
       } catch (e) {
         console.error('Erro ao salvar ficha no Supabase:', e);
+        return null;
       }
 
       return fichaAtualizada;
@@ -1035,14 +1036,16 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
       setTodasComprasRaw((prev) => [novaCompra, ...prev]);
 
-      // Ao lançar compra, muda o statusVenda do lead para 'Venda feita'
-      await atualizarLead(payload.leadId, { statusVenda: 'Venda feita' });
-
       try {
         await supabaseService.salvarCompra(novaCompra, eId);
       } catch (e) {
         console.error('Erro ao salvar compra no Supabase:', e);
+        setTodasComprasRaw((prev) => prev.filter((c) => c.id !== novaCompra.id));
+        throw e;
       }
+
+      // Com a compra gravada, o lead passa a 'Venda feita'
+      await atualizarLead(payload.leadId, { statusVenda: 'Venda feita' });
 
       return novaCompra;
     },
