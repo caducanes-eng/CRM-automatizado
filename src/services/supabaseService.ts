@@ -100,7 +100,7 @@ export const supabaseMapper = {
   // EMPRESA / CLÍNICA
   empresaToDb: (empresa: Partial<Empresa> | Partial<ConfiguracoesEmpresa>, idCustom?: string) => {
     const idEfetivo = normalizarUuid(idCustom || (empresa as any).id || ID_EMPRESA_PADRAO);
-    const nome = (empresa as any).nome || (empresa as any).nomeEmpresa || 'Dra. Agda Rodrigues';
+    const nome = (empresa as any).nome || (empresa as any).nomeEmpresa || 'Minha empresa';
     const statusVal: StatusEmpresa = (empresa as any).status === 'suspensa' ? 'suspensa' : 'ativa';
 
     return {
@@ -923,18 +923,6 @@ export const supabaseService = {
         .is('deleted_at', null)
         .maybeSingle();
 
-      if (error && (error.code === 'PGRST205' || error.message?.includes('fichas_leads'))) {
-        cachedFichasTableName = 'fichas_lead';
-        const resFallback = await client
-          .from('fichas_lead')
-          .select('*')
-          .eq('lead_id', uuid)
-          .is('deleted_at', null)
-          .maybeSingle();
-        data = resFallback.data;
-        error = resFallback.error;
-      }
-
       if (error) {
         console.error('Erro ao buscar ficha do lead:', error);
         throw error;
@@ -1019,17 +1007,6 @@ export const supabaseService = {
         .select()
         .single();
 
-      if (error && (error.code === 'PGRST205' || error.message?.includes('fichas_leads'))) {
-        cachedFichasTableName = 'fichas_lead';
-        const resFallback = await client
-          .from('fichas_lead')
-          .upsert(row, { onConflict: 'id' })
-          .select()
-          .single();
-        data = resFallback.data;
-        error = resFallback.error;
-      }
-
       if (error) {
         console.error('Erro ao salvar ficha do lead no Supabase:', error);
         throw error;
@@ -1068,15 +1045,6 @@ export const supabaseService = {
         .update({ deleted_at: nowIso, updated_at: nowIso })
         .eq('id', uuid);
 
-      if (error && (error.code === 'PGRST205' || error.message?.includes('fichas_leads'))) {
-        cachedFichasTableName = 'fichas_lead';
-        const resFallback = await client
-          .from('fichas_lead')
-          .update({ deleted_at: nowIso, updated_at: nowIso })
-          .eq('id', uuid);
-        error = resFallback.error;
-      }
-
       if (error) {
         console.error('Erro ao efetuar soft delete na Ficha do Lead:', error);
         throw error;
@@ -1104,15 +1072,6 @@ export const supabaseService = {
         .from(tableName)
         .update({ deleted_at: nowIso, updated_at: nowIso })
         .eq('lead_id', uuid);
-
-      if (error && (error.code === 'PGRST205' || error.message?.includes('fichas_leads'))) {
-        cachedFichasTableName = 'fichas_lead';
-        const resFallback = await client
-          .from('fichas_lead')
-          .update({ deleted_at: nowIso, updated_at: nowIso })
-          .eq('lead_id', uuid);
-        error = resFallback.error;
-      }
 
       if (error) {
         console.error('Erro ao efetuar soft delete na Ficha do Lead (por lead_id):', error);
@@ -1468,11 +1427,6 @@ export const supabaseService = {
         ]);
 
         let resFichas = resFichasRaw;
-        if (resFichas.error && (resFichas.error.code === 'PGRST205' || resFichas.error.message?.includes('fichas_leads'))) {
-          cachedFichasTableName = 'fichas_lead';
-          resFichas = await client.from('fichas_lead').select('*').is('deleted_at', null);
-        }
-
         const rowsEmpresas = resEmpresas.data || [];
         const rowsLeads = resLeads.data || [];
         const rowsFichas = resFichas.data || [];
@@ -1613,11 +1567,6 @@ export const supabaseService = {
         const rowsFichas = params.fichas.map((f) => supabaseMapper.fichaToDb(f));
         let tableName = await getFichasTableName();
         let { error: errF } = await client.from(tableName).upsert(rowsFichas, { onConflict: 'id' });
-        if (errF && (errF.code === 'PGRST205' || errF.message?.includes('fichas_leads'))) {
-          cachedFichasTableName = 'fichas_lead';
-          const resF = await client.from('fichas_lead').upsert(rowsFichas, { onConflict: 'id' });
-          errF = resF.error;
-        }
         if (errF) {
           erros.push(`Erro em fichas: ${errF.message}`);
         } else {
@@ -1701,14 +1650,6 @@ export const supabaseService = {
         .from(tableNameFichas)
         .delete()
         .eq('empresa_id', normalizarUuid(empresaId));
-      if (errF && (errF.code === 'PGRST205' || errF.message?.includes('fichas_leads'))) {
-        cachedFichasTableName = 'fichas_lead';
-        const resF = await client
-          .from('fichas_lead')
-          .delete()
-          .eq('empresa_id', normalizarUuid(empresaId));
-        errF = resF.error;
-      }
       if (errF) erros.push(`Erro ao limpar fichas: ${errF.message}`);
 
       const { error: errL } = await client
@@ -2104,7 +2045,7 @@ export async function fetchKpisMesAtual(
 
       // 2. KPI 4: Faturamento Mensal
       const { data: comprasData } = await client
-        .from('historico_compras')
+        .from('compras')
         .select('*')
         .eq('empresa_id', empUuid)
         .is('deleted_at', null);

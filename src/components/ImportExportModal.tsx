@@ -461,7 +461,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
     setErroAnalise(null);
 
     try {
-      const resultado = await importarLeadsEmLote(leadsPreVisualizacao, modoDuplicados);
+      const resultado = await importarLeadsEmLote(leadsPreVisualizacao, 'criar_todos');
       setResultadoImportacao(resultado);
       // Limpa dados após importação
       if (resultado.totalCriados > 0 || resultado.totalAtualizados > 0) {
@@ -1026,20 +1026,10 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                 </div>
               )}
 
-              {/* Tratamento de Duplicados */}
-              <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[#FAF8F5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-                <span className="font-bold text-[var(--cor-texto)]   text-xs shrink-0">
-                  Regra para clientes já cadastrados (por nome ou telefone):
-                </span>
-                <select
-                  value={modoDuplicados}
-                  onChange={(e: any) => setModoDuplicados(e.target.value)}
-                  className="h-8 px-2.5 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] font-medium focus:border-[var(--cor-primaria)] focus:outline-hidden"
-                >
-                  <option value="ignorar_duplicados">Ignorar duplicados (manter cadastro atual)</option>
-                  <option value="atualizar_duplicados">Atualizar dados do cliente existente</option>
-                  <option value="criar_todos">Importar todos (permitir repetidos)</option>
-                </select>
+              {/* Aviso: a importação ainda não detecta cadastros repetidos */}
+              <div role="note" className="p-3 rounded-lg border border-amber-200 bg-amber-50 text-xs text-amber-900">
+                <strong>Cada linha vira um novo cadastro.</strong> A importação ainda não compara com os pacientes que já
+                existem, então importar a mesma planilha duas vezes cria repetidos. Confira a lista antes de importar.
               </div>
 
               {/* Pré-visualização dos Dados Identificados */}
