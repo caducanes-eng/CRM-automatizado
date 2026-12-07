@@ -635,11 +635,8 @@ export const EmpresaProvider: React.FC<{
 
       // Persistência no Supabase com isolamento multi-tenant
       if (isSupabaseConfigured()) {
-        try {
-          await supabaseService.salvarEmpresa(empresaAtualizada);
-        } catch (e) {
-          console.warn('Erro ao atualizar empresa no Supabase:', e);
-        }
+        const salvo = await supabaseService.salvarEmpresa(empresaAtualizada).catch(() => false);
+        if (!salvo) window.alert('As alterações da clínica não foram salvas. Recarregue a página e tente de novo.');
       }
 
       return empresaAtualizada;

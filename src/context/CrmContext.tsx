@@ -1324,12 +1324,13 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       status: StatusTarefa,
       observacaoConclusao?: string
     ): Promise<boolean> => {
-      await supabaseService.atualizarStatusTarefa(
+      const ok = await supabaseService.atualizarStatusTarefa(
         tarefaId,
         status,
         observacaoConclusao,
         user?.uid
       );
+      if (!ok) return false;
 
       const nowIso = new Date().toISOString();
       setTodasTarefasRaw((prev) =>
@@ -1353,8 +1354,8 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   const excluirTarefa = useCallback(
     async (tarefaId: string): Promise<boolean> => {
+      if (!(await supabaseService.excluirTarefa(tarefaId))) return false;
       setTodasTarefasRaw((prev) => prev.filter((t) => t.id !== tarefaId));
-      await supabaseService.excluirTarefa(tarefaId);
       return true;
     },
     []

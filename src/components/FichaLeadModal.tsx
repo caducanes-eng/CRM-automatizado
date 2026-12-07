@@ -445,12 +445,15 @@ const Tarefas: React.FC<{ lead: Lead; tarefas: ReturnType<typeof useCrm>['tarefa
                 {t.descricao && <span className="block text-sm">{t.descricao}</span>}
               </span>
               <span className="flex items-center gap-3">
-                <button type="button" className={botaoAcao} onClick={() => atualizarStatusTarefa(t.id, t.status === 'concluida' ? 'pendente' : 'concluida')}>
+                <button type="button" className={botaoAcao} onClick={async () => { if (!(await atualizarStatusTarefa(t.id, t.status === 'concluida' ? 'pendente' : 'concluida'))) avisar('Não foi possível salvar a tarefa.'); }}>
                   {t.status === 'concluida' ? 'Reabrir' : 'Concluir'}
                 </button>
                 {podeExcluir && (
                   <button type="button" className="text-sm underline text-rose-700 cursor-pointer"
-                    onClick={() => (remover === t.id ? excluirTarefa(t.id) : setRemover(t.id))}>
+                    onClick={async () => {
+                      if (remover !== t.id) return setRemover(t.id);
+                      if (!(await excluirTarefa(t.id))) avisar('Não foi possível excluir a tarefa.');
+                    }}>
                     {remover === t.id ? 'Confirmar exclusão' : 'Excluir'}
                   </button>
                 )}
@@ -464,7 +467,7 @@ const Tarefas: React.FC<{ lead: Lead; tarefas: ReturnType<typeof useCrm>['tarefa
             try {
               await criarTarefa({
                 leadId: lead.id, titulo: nova.titulo.trim(), descricao: nova.descricao.trim() || undefined,
-                dataAgendada: nova.data, horaAgendada: nova.hora || undefined, prioridade: 'media',
+                dataAgendada: nova.data, horaAgendada: nova.hora || undefined, prioridade: 'normal',
                 situacaoOrigem: lead.situacao, etapaCadencia: lead.etapaPorSituacao?.[lead.situacao] || 'Ficha',
               });
               setNova(vazia);

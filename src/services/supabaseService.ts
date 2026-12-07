@@ -1170,8 +1170,16 @@ export const supabaseService = {
     if (!client) return true;
 
     try {
+      // Gestoras têm permissão de alterar a própria clínica, mas não de inserir (upsert exigiria as duas)
+      const gravar = async (dados: { id?: string }) => {
+        const alterada = await client.from('empresas').update(dados as any).eq('id', dados.id!).select('id');
+        if (alterada.error || alterada.data?.length) return { error: alterada.error };
+        const nova = await client.from('empresas').insert(dados as any);
+        return { error: nova.error };
+      };
+
       const row = supabaseMapper.empresaToDb(empresa, idCustom);
-      const { error } = await client.from('empresas').upsert(row, { onConflict: 'id' });
+      const { error } = await gravar(row);
       if (!error) return true;
 
       console.warn('Erro com payload completo de empresa no Supabase, tentando com fallback de estética:', error.message);
@@ -1196,7 +1204,7 @@ export const supabaseService = {
         updated_at: row.updated_at,
       };
 
-      const res2 = await client.from('empresas').upsert(rowFallbackEstetica, { onConflict: 'id' });
+      const res2 = await gravar(rowFallbackEstetica);
       if (!res2.error) return true;
 
       // Tentativa 3: Se esteticas_salvas não existir na tabela, tenta apenas estetica_config
@@ -1219,7 +1227,7 @@ export const supabaseService = {
         updated_at: row.updated_at,
       };
 
-      const res3 = await client.from('empresas').upsert(rowFallbackEsteticaConfig, { onConflict: 'id' });
+      const res3 = await gravar(rowFallbackEsteticaConfig);
       if (!res3.error) return true;
 
       console.warn('Tentando fallback básico cadastral:', res3.error.message);
@@ -1239,7 +1247,7 @@ export const supabaseService = {
         ativa: row.ativa,
         updated_at: row.updated_at,
       };
-      const res4 = await client.from('empresas').upsert(rowFallbackBasico, { onConflict: 'id' });
+      const res4 = await gravar(rowFallbackBasico);
       if (res4.error) {
         console.error('Erro ao salvar empresa no Supabase (fallback básico):', res4.error);
         return false;
@@ -2759,11 +2767,11 @@ export async function criarTarefaSupabase(
 
       if (error) {
         console.error('Erro ao inserir tarefa no Supabase:', error);
-      } else {
-        console.log('✅ Tarefa gravada com sucesso no Supabase:', novaTarefa.id);
+        throw error;
       }
     } catch (e) {
       console.warn('Falha na comunicação de tarefas com Supabase:', e);
+      throw e;
     }
   }
 
@@ -2828,16 +2836,18 @@ export async function atualizarStatusTarefaSupabase(
         .eq('id', tarefaId);
 
       if (error && (error.code === '42703' || error.message?.includes('does not exist') || error.message?.includes('column'))) {
-        await client
+        ({ error } = await client
           .from('tarefas')
           .update({
             status: statusUpper,
             updated_at: nowIso,
           })
-          .eq('id', tarefaId);
+          .eq('id', tarefaId));
       }
+      if (error) return false;
     } catch (e) {
       console.warn('Erro ao atualizar tarefa no Supabase:', e);
+      return false;
     }
   }
 
@@ -2883,12 +2893,14 @@ export async function excluirTarefaSupabase(tarefaId: string): Promise<boolean> 
   // 2. Soft-delete no Supabase
   if (client) {
     try {
-      await client
+      const { error } = await client
         .from('tarefas')
         .update({ deleted_at: nowIso, updated_at: nowIso })
         .eq('id', tarefaId);
+      if (error) return false;
     } catch (e) {
       console.warn('Erro ao fazer soft delete de tarefa no Supabase:', e);
+      return false;
     }
   }
 
