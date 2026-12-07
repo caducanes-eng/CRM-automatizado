@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Menu, Building2, ChevronDown, Check, Plus, ExternalLink } from 'lucide-react';
+import { Menu, Building2, ChevronDown, Check } from 'lucide-react';
 import { useEmpresa } from '../context/EmpresaContext';
 import { useAuth } from '../context/AuthContext';
 import { SectionId } from '../types';
@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       id="main-app-header"
-      className="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 py-3 bg-white border-b border-[#D9D6D0] shadow-xs"
+      className="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 py-3 bg-white border-b border-[var(--cor-borda)]"
     >
       <div className="flex items-center gap-3 min-w-0">
         <button
@@ -56,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         <h1
           id="header-page-title"
-          className="text-base sm:text-lg font-bold tracking-tight text-[#1A1A1A] uppercase truncate"
+          className="text-lg sm:text-xl font-bold text-[var(--cor-texto)] truncate"
         >
           {activeTitle}
         </h1>
@@ -64,19 +64,6 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Lado Direito: Identificação da Clínica & Seletor Rápido */}
       <div className="flex items-center gap-2 sm:gap-3" ref={dropdownRef}>
-        {podeGerenciarPlataforma && onNavigateToSection && (
-          <button
-            id="btn-header-painel-plataforma"
-            type="button"
-            onClick={() => onNavigateToSection('painel_plataforma')}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-sm border border-amber-300/80 bg-amber-50 text-amber-900 hover:bg-amber-100 transition-colors shadow-2xs cursor-pointer"
-            title="Abrir Painel da Plataforma Multi-Clínicas"
-          >
-            <Building2 className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-            <span>Painel da Plataforma</span>
-          </button>
-        )}
-
         <div className="relative">
           <button
             id="btn-header-empresa-dropdown"
@@ -88,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onNavigateToSection('painel_plataforma');
               }
             }}
-            className={`flex items-center gap-2 px-2.5 py-1.5 rounded-sm border border-[#D9D6D0] bg-[#F8F7F4] transition-colors text-left ${
+            className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--cor-borda)] bg-white transition-colors text-left ${
               podeGerenciarPlataforma ? 'hover:bg-[#EFECE6] cursor-pointer' : ''
             }`}
           >
@@ -99,10 +86,10 @@ export const Header: React.FC<HeaderProps> = ({
               {empresaAtiva?.monogramaIniciais || config.monogramaIniciais || 'AR'}
             </div>
             <div className="hidden sm:block min-w-0 max-w-[170px]">
-              <p className="text-[11px] font-bold text-[#1A1A1A] truncate leading-tight">
+              <p className="text-xs font-bold text-[var(--cor-texto)] truncate leading-tight">
                 {empresaAtiva?.nome || config.nomeEmpresa || 'Dra. Agda Rodrigues'}
               </p>
-              <p className="text-[9px] text-[#6E6E6E] truncate leading-none mt-0.5">
+              <p className="text-[11px] text-[#6E6E6E] truncate leading-none mt-0.5">
                 {empresaAtiva?.subtitulo || 'Clínica Estética'}
               </p>
             </div>
@@ -118,8 +105,8 @@ export const Header: React.FC<HeaderProps> = ({
               className="absolute right-0 mt-1.5 w-64 bg-white rounded-md shadow-xl border border-[#D9D6D0] py-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
             >
               <div className="px-3 py-1.5 border-b border-[#F0ECE1] flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E6E6E]">
-                  Alternar Clínica / Unidade
+                <span className="text-xs font-bold text-[#6E6E6E]">
+                  Trocar de clínica
                 </span>
                 <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-xs bg-[#EFECE6] text-[#1A1A1A]">
                   {empresas.length} {empresas.length === 1 ? 'clínica' : 'clínicas'}
@@ -169,10 +156,10 @@ export const Header: React.FC<HeaderProps> = ({
                       setDropdownAberto(false);
                       onNavigateToSection('painel_plataforma');
                     }}
-                    className="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 rounded-sm transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[var(--cor-texto)] bg-[var(--cor-fundo-destaque)] rounded-sm transition-colors cursor-pointer"
                   >
-                    <Building2 className="w-3.5 h-3.5 text-amber-700" />
-                    <span>Gerenciar Todas as Clínicas</span>
+                    <Building2 className="w-3.5 h-3.5 " />
+                    <span>Gerenciar clínicas</span>
                   </button>
                 </div>
               )}
