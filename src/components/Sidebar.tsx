@@ -424,9 +424,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </span>
             <span
               style={{ color: c.corNavFooterTextoSecundario }}
-              className="text-[8.5px] uppercase font-mono tracking-wider opacity-85 font-semibold"
+              className="text-xs opacity-85 font-semibold"
             >
-              {config.monogramaIniciais || 'AR'} CRM
+              OXY.crm
             </span>
           </div>
         </div>

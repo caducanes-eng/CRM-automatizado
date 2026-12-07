@@ -51,7 +51,7 @@ export const LoginView: React.FC = () => {
       <main className="flex items-center justify-center p-6">
         <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-5">
           <div className="space-y-2">
-            <h1 className="text-3xl">Entrar no CRM</h1>
+            <h1 className="text-3xl">Entrar no OXY.crm</h1>
             <p className="text-sm text-[#6B5D52]">Use o e-mail e a senha que o gestor da clínica liberou.</p>
           </div>
 
