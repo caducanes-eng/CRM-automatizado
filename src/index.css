@@ -102,3 +102,15 @@
 }
 
 
+
+/* Linhas fluidas OXY */
+@keyframes linhas-deslize { to { transform: translateX(-50%); } }
+@keyframes linhas-balanco {
+  from { transform: translateY(-14px) scaleY(0.92); }
+  to { transform: translateY(14px) scaleY(1.1); }
+}
+.linhas-deslize { animation: linhas-deslize linear infinite; will-change: transform; }
+.linhas-balanco { animation: linhas-balanco ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .linhas-deslize, .linhas-balanco { animation: none; }
+}
