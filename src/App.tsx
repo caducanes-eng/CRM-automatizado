@@ -12,6 +12,7 @@ import { LoginView } from './components/LoginView';
 import { Sidebar, navigationItems } from './components/Sidebar';
 import { Header } from './components/Header';
 import { PlaceholderView } from './components/PlaceholderView';
+import { HojeView } from './components/HojeView';
 import { CadastroRapidoView } from './components/CadastroRapidoView';
 import { TarefasView } from './components/TarefasView';
 import { ConsultasAgendadasView } from './components/ConsultasAgendadasView';
@@ -45,7 +46,7 @@ function findSectionMeta(sectionId: SectionId) {
 export default function App() {
   const { user, isLoading } = useAuth();
   const { config } = useEmpresa();
-  const [activeSection, setActiveSection] = useState<SectionId>('cadastro_rapido');
+  const [activeSection, setActiveSection] = useState<SectionId>('hoje');
   const [isOpenMobile, setIsOpenMobile] = useState<boolean>(false);
 
   // Inicia a escuta global em tempo real para sincronizar credenciais do Supabase alteradas pelo Gestor Master
@@ -106,6 +107,9 @@ export default function App() {
             subtitulo="Acompanhamento da cadência de orçamentos, propostas e negociações em andamento"
           />
         );
+
+      case 'hoje':
+        return <HojeView />;
 
       case 'consulta_agendada':
         return <ConsultasAgendadasView tipo="consulta" />;

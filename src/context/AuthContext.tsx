@@ -465,6 +465,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (isGestor) return true;
 
       switch (secaoId) {
+        case 'hoje':
+          return true;
         case 'cadastro_rapido':
           return temPermissao('podeCadastrarLeads');
         case 'em_captacao':

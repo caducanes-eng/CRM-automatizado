@@ -40,6 +40,12 @@ export const navigationItems: {
   {
     items: [
       {
+        id: 'hoje',
+        label: 'Hoje',
+        description: 'Quem precisa de ação agora',
+        icon: CalendarCheck,
+      },
+      {
         id: 'cadastro_rapido',
         label: 'Cadastro rápido',
         description: 'Entrada ultra rápida de novos pacientes',
@@ -171,6 +177,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const { responsavelAtivo, responsavelNome, isGestor, podeAcessarSecao, deslogar } = useAuth();
   const { isFirestoreConnected, indicadoresTarefas } = useCrm();
   const { config, isPlataformaAdmin, empresas, empresaAtivaId, definirEmpresaAtivaId } = useEmpresa();
+  const [verEtapas, setVerEtapas] = useState(false);
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
 
   const c = obterCoresSidebarCompletas(config.estetica);
@@ -283,15 +290,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             return (
               <div key={groupIdx} id={`nav-group-${groupIdx}`} className="space-y-0.5">
-                {group.category && (
-                  <div
+                {group.category === 'Jornada do paciente' ? (
+                  <button
+                    type="button"
+                    aria-expanded={verEtapas}
+                    onClick={() => setVerEtapas(!verEtapas)}
                     style={{ color: c.corNavCategoriaTexto }}
-                    className="px-3 pt-3 pb-1 text-xs font-semibold"
+                    className="w-full text-left px-3 pt-3 pb-1 text-xs font-semibold cursor-pointer"
                   >
+                    {verEtapas ? '▾' : '▸'} Listas por etapa
+                  </button>
+                ) : group.category ? (
+                  <div style={{ color: c.corNavCategoriaTexto }} className="px-3 pt-3 pb-1 text-xs font-semibold">
                     {group.category}
                   </div>
-                )}
-                <div className="space-y-0.5">
+                ) : null}
+                <div className={`space-y-0.5 ${group.category === 'Jornada do paciente' && !verEtapas ? 'hidden' : ''}`}>
                   {itensVisiveis.map((item) => {
                     const Icon = item.icon;
                     const isActive = activeSection === item.id;

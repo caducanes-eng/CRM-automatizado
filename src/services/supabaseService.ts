@@ -278,6 +278,8 @@ export const supabaseMapper = {
       data_ultimo_contato: lead.dataUltimoContato || null,
       data_ultimo_contato_por_situacao: lead.dataUltimoContatoPorSituacao || {},
       data_ultima_acao: lead.dataUltimaAcao || null,
+      proxima_acao_em: sanitizeDate(lead.proximaAcaoEm),
+      arquivado_em: lead.arquivadoEm || null,
       version: Number(lead.version || 1),
       created_at: lead.created_at || new Date().toISOString(),
       updated_at: lead.updated_at || new Date().toISOString(),
@@ -314,6 +316,9 @@ export const supabaseMapper = {
       dataUltimoContato: row.data_ultimo_contato || metaCadencia.dataUltimoContato || undefined,
       dataUltimoContatoPorSituacao: row.data_ultimo_contato_por_situacao || metaCadencia.dataUltimoContatoPorSituacao || undefined,
       dataUltimaAcao: row.data_ultima_acao || metaCadencia.dataUltimaAcao || undefined,
+
+      proximaAcaoEm: row.proxima_acao_em || undefined,
+      arquivadoEm: row.arquivado_em || undefined,
 
       // Recuperação dos dados do agendamento a partir do meta JSONB ou coluna legado
       dataAgendamento: metaAgendamento.dataAgendamento || row.data_agendamento || undefined,

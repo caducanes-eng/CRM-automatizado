@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode, useRef } from 'react';
 import { supabaseService, ID_EMPRESA_PADRAO, normalizarUuid } from '../services/supabaseService';
 import {
   isSupabaseConfigured,
@@ -654,6 +654,12 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     [criarLead]
   );
 
+  // Cópia sempre atual do estado, para gravar no banco exatamente o que vai para a tela
+  const leadsAtuaisRef = useRef(todosLeadsRaw);
+  leadsAtuaisRef.current = todosLeadsRaw;
+  const fichasAtuaisRef = useRef(todasFichasRaw);
+  fichasAtuaisRef.current = todasFichasRaw;
+
   const atualizarLead = useCallback(
     async (leadId: string, dados: AtualizarLeadPayload): Promise<Lead | null> => {
       let leadAtualizado: Lead | null = null;
@@ -661,9 +667,8 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       const timestamp = new Date().toISOString();
       const hoje = timestamp.split('T')[0];
 
-      setTodosLeadsRaw((prev) =>
-        prev.map((lead) => {
-          if (lead.id !== leadId) return lead;
+      const lead = leadsAtuaisRef.current.find((l) => l.id === leadId);
+      if (lead) {
 
           const enteringNutricao = dados.situacao === 'Nutrição' && lead.situacao !== 'Nutrição';
           const statusGrupoNutricao =
@@ -736,6 +741,7 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           };
 
           const dataUltimaAcao = dados.dataUltimaAcao || timestamp;
+          const mudouPorOutraTela = dados.proximaAcaoEm === undefined && (changingSituation || stepChanged || Boolean(dados.dataAgendamento));
 
           const eId = normalizarUuid(lead.empresaId || (lead as any).empresa_id || empresaIdEfetiva);
           leadAtualizado = {
@@ -753,33 +759,34 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
             dataUltimoContato,
             dataUltimoContatoPorSituacao,
             dataUltimaAcao,
+            ...(mudouPorOutraTela ? { proximaAcaoEm: null, arquivadoEm: null } : {}),
             nome: dados.nome !== undefined ? dados.nome.trim() : lead.nome,
             interesse: dados.interesse !== undefined ? dados.interesse.trim() : lead.interesse,
             possivelValor: dados.possivelValor !== undefined ? Number(dados.possivelValor) || 0 : lead.possivelValor,
             updated_at: timestamp,
             version: (lead.version || 1) + 1,
           };
-          return leadAtualizado;
-        })
-      );
+        const novo: Lead = leadAtualizado;
+        leadsAtuaisRef.current = leadsAtuaisRef.current.map((l) => (l.id === leadId ? novo : l));
+        setTodosLeadsRaw((prev) => prev.map((l) => (l.id === leadId ? novo : l)));
+      }
 
       if (dados.motivoPerda !== undefined || dados.dataPerda !== undefined || dados.statusVenda === 'Perdido') {
-        setTodasFichasRaw((prev) =>
-          prev.map((f) => {
-            if (f.leadId !== leadId) return f;
-            const fEid = normalizarUuid(f.empresaId || (f as any).empresa_id || empresaIdEfetiva);
-            fichaAtualizada = {
-              ...f,
-              empresaId: fEid,
-              empresa_id: fEid,
-              motivoPerda: dados.motivoPerda !== undefined ? dados.motivoPerda : f.motivoPerda,
-              dataPerda: dados.dataPerda !== undefined ? dados.dataPerda : f.dataPerda || hoje,
-              updated_at: timestamp,
-              version: (f.version || 1) + 1,
-            };
-            return fichaAtualizada;
-          })
-        );
+        const ficha = fichasAtuaisRef.current.find((f) => f.leadId === leadId);
+        if (ficha) {
+          const fEid = normalizarUuid(ficha.empresaId || (ficha as any).empresa_id || empresaIdEfetiva);
+          const nova: FichaLead = {
+            ...ficha,
+            empresaId: fEid,
+            empresa_id: fEid,
+            motivoPerda: dados.motivoPerda !== undefined ? dados.motivoPerda : ficha.motivoPerda,
+            dataPerda: dados.dataPerda !== undefined ? dados.dataPerda : ficha.dataPerda || hoje,
+            updated_at: timestamp,
+            version: (ficha.version || 1) + 1,
+          };
+          fichaAtualizada = nova;
+          setTodasFichasRaw((prev) => prev.map((f) => (f.leadId === leadId ? nova : f)));
+        }
       }
 
       if (leadAtualizado) {
@@ -791,6 +798,7 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           }
         } catch (e) {
           console.error('Erro ao atualizar lead no Supabase:', e);
+          return null;
         }
       }
 

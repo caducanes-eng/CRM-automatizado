@@ -1,4 +1,5 @@
 export type SectionId =
+  | 'hoje'
   | 'cadastro_rapido'
   | 'tarefas'
   | 'em_captacao'
@@ -592,6 +593,8 @@ export interface Lead extends BaseEntity {
   empresa_id?: string;
   nome: string; // Obrigatório
   situacao: SituacaoLead; // Enum da situação atual
+  proximaAcaoEm?: string | null; // Data da próxima ação
+  arquivadoEm?: string | null;
   etapaPorSituacao: EtapaPorSituacaoMap; // Guarda a última etapa selecionada para CADA situação
   interesse: string; // Procedimento de interesse (texto livre)
   possivelValor: number; // Valor estimado/potencial em R$
@@ -736,6 +739,8 @@ export interface AtualizarLeadPayload {
   dataUltimoContatoPorSituacao?: Partial<Record<SituacaoLead, string>>;
   dataEntradaSituacao?: Partial<Record<SituacaoLead, string>>;
   dataUltimaAcao?: string;
+  proximaAcaoEm?: string | null;
+  arquivadoEm?: string | null;
 }
 
 export interface AtualizarFichaPayload {
