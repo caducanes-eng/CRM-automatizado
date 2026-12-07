@@ -319,7 +319,7 @@ export const EmpresaProvider: React.FC<{
         } catch (e) {}
       }
     };
-  }, [carregarEmpresasSupabase]);
+  }, [carregarEmpresasSupabase, authUserId]); // recarrega após o login
 
   // Verificar se o usuário autenticado é Gestor Geral da Plataforma (Super Admin)
   // Apenas o Gestor Master Cadu Canes (caducanes@gmail.com) tem acesso irrestrito a todas as empresas
