@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Search } from 'lucide-react';
+import { semAcento, soDigitos } from '../utils/busca';
 import { useCrm } from '../context/CrmContext';
 import { useAuth } from '../context/AuthContext';
 import { Lead, MOTIVOS_PERDA_PADRAO, SectionId, SituacaoLead, TODAS_SITUACOES } from '../types';
@@ -26,22 +27,29 @@ export const HojeView: React.FC = () => {
   const [valor, setValor] = useState('');
   const [aviso, setAviso] = useState('');
   const [salvando, setSalvando] = useState<string | null>(null);
+  const [busca, setBusca] = useState('');
   const hoje = paraIso(new Date());
 
   const itens = useMemo(() => {
     const corte = somarDias(hoje, -30);
     return leads
-      .filter((l) => l.statusVenda !== 'Perdido' && !l.deleted_at && podeAcessarSecao(SECAO[l.situacao]))
+      .filter((l) => !l.deleted_at && podeAcessarSecao(SECAO[l.situacao]))
       .map((lead) => {
         const quando = dataDaProximaAcao(lead);
-        const f: Fila = lead.arquivadoEm ? 'arquivados' : quando > hoje ? 'proximos' : quando < corte ? 'parados' : 'dia';
+        const f: Fila | 'perdidos' = lead.statusVenda === 'Perdido' ? 'perdidos' : lead.arquivadoEm ? 'arquivados' : quando > hoje ? 'proximos' : quando < corte ? 'parados' : 'dia';
         return { lead, quando, fila: f };
       })
       .sort((a, b) => a.quando.localeCompare(b.quando));
   }, [leads, podeAcessarSecao, hoje]);
 
   const daFila = itens.filter((i) => i.fila === fila);
-  const visiveis = daFila.filter((i) => !etapa || i.lead.situacao === etapa);
+  // A busca procura em todas as filas e etapas, inclusive perdidos
+  const termo = semAcento(busca);
+  const digitos = soDigitos(busca);
+  const visiveis = termo
+    ? itens.filter((i) => semAcento(i.lead.nome).includes(termo) ||
+        (digitos.length >= 4 && soDigitos(obterFichaPorLead(i.lead.id)?.telefone || '').includes(digitos)))
+    : daFila.filter((i) => !etapa || i.lead.situacao === etapa);
 
   const gravar = async (lead: Lead, r: Resultado, extra = {}) => {
     setSalvando(lead.id);
@@ -65,6 +73,15 @@ export const HojeView: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto p-4 sm:p-6 space-y-5 text-[#2A1D14]">
+      <label className="relative block">
+        <span className="sr-only">Buscar por nome ou telefone</span>
+        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B5D52]" />
+        <input type="search" value={busca} onChange={(e) => { setBusca(e.target.value); setLimite(POR_PAGINA); }}
+          placeholder="Buscar por nome ou telefone"
+          className="w-full min-h-11 rounded-lg border border-[#D9D6D0] bg-white pl-9 pr-3 text-base" />
+      </label>
+
+      {!termo && (<>
       <div role="group" aria-label="Filas" className="flex flex-wrap gap-2">
         {FILAS.map(([id, nome]) => (
           <button key={id} type="button" aria-pressed={fila === id} onClick={() => { setFila(id); setLimite(POR_PAGINA); }}
@@ -84,23 +101,26 @@ export const HojeView: React.FC = () => {
         ))}
       </div>
 
+      </>)}
+
       <p role="status" className="text-sm font-medium min-h-5">{aviso}</p>
 
-      {visiveis.length === 0 && <p className="text-sm text-[#6B5D52]">Nenhum lead nesta fila.</p>}
+      {visiveis.length === 0 && <p className="text-sm text-[#6B5D52]">{termo ? 'Nenhum lead encontrado com esse nome ou telefone.' : 'Nenhum lead nesta fila.'}</p>}
 
       <ul className="space-y-2">
         {visiveis.slice(0, limite).map(({ lead, quando }) => {
           const telefone = (obterFichaPorLead(lead.id)?.telefone || '').replace(/\D/g, '');
           const aberto = pendente?.id === lead.id ? pendente : null;
-          const opcoes: Resultado[] = lead.arquivadoEm ? ['reabrir'] : resultadosPossiveis(lead.situacao);
+          const perdido = lead.statusVenda === 'Perdido';
+          const opcoes: Resultado[] = perdido || lead.arquivadoEm ? ['reabrir'] : resultadosPossiveis(lead.situacao);
           return (
             <li key={lead.id} className="bg-white border border-[#E5DDD5] rounded-xl p-3 sm:p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <button type="button" onClick={() => abrirFichaLead(lead.id)} className="text-left min-w-0 cursor-pointer">
                   <span className="block font-semibold truncate">{lead.nome}</span>
                   <span className="text-sm text-[#6B5D52]">
-                    {lead.situacao} · <span className={quando < hoje && !lead.arquivadoEm ? 'text-rose-700 font-semibold' : ''}>
-                      {lead.arquivadoEm ? 'arquivado' : quando === hoje ? 'hoje' : dataBr(quando)}
+                    {lead.situacao} · <span className={quando < hoje && !lead.arquivadoEm && !perdido ? 'text-rose-700 font-semibold' : ''}>
+                      {perdido ? 'perdido' : lead.arquivadoEm ? 'arquivado' : quando === hoje ? 'hoje' : dataBr(quando)}
                     </span>
                     {lead.interesse ? ` · ${lead.interesse}` : ''}
                   </span>

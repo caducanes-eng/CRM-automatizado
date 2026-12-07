@@ -632,9 +632,17 @@ export const CrmProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
       try {
         await supabaseService.salvarLead(novoLead, eId);
-        await supabaseService.salvarFicha(novaFicha, eId);
       } catch (err) {
         console.error('Erro ao salvar lead no Supabase:', err);
+        setTodosLeadsRaw((prev) => prev.filter((l) => l.id !== leadId));
+        setTodasFichasRaw((prev) => prev.filter((f) => f.leadId !== leadId));
+        throw new Error('O lead não foi salvo. Confira a internet e tente de novo.');
+      }
+      try {
+        await supabaseService.salvarFicha(novaFicha, eId);
+      } catch (err) {
+        console.error('Erro ao salvar ficha no Supabase:', err);
+        throw new Error('O lead foi salvo, mas o telefone não. Abra a ficha e salve o telefone.');
       }
 
       return novoLead;
