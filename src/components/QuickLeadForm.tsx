@@ -114,7 +114,7 @@ export const QuickLeadForm: React.FC<QuickLeadFormProps> = ({ onLeadCreated, onO
           <div className="w-7 h-7 rounded-sm bg-[#5C3A22] flex items-center justify-center text-white font-bold">
             <UserPlus className="w-4 h-4 text-white" />
           </div>
-          <h2 className="text-xs sm:text-sm font-bold tracking-wider text-white uppercase">
+          <h2 className="text-xs sm:text-sm font-bold text-white">
             Cadastro Rápido de Paciente
           </h2>
         </div>
@@ -126,7 +126,7 @@ export const QuickLeadForm: React.FC<QuickLeadFormProps> = ({ onLeadCreated, onO
           <div className="lg:col-span-3 space-y-1.5">
             <label
               htmlFor="lead-nome-input"
-              className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider"
+              className="block text-xs font-bold text-[#1A1A1A]"
             >
               Nome do Paciente <span className="text-[#5C3A22]">*</span>
             </label>
@@ -152,7 +152,7 @@ export const QuickLeadForm: React.FC<QuickLeadFormProps> = ({ onLeadCreated, onO
           <div className="lg:col-span-2 space-y-1.5">
             <label
               htmlFor="lead-situacao-select"
-              className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider"
+              className="block text-xs font-bold text-[#1A1A1A]"
             >
               Situação
             </label>
@@ -175,14 +175,14 @@ export const QuickLeadForm: React.FC<QuickLeadFormProps> = ({ onLeadCreated, onO
             <div className="flex items-center justify-between">
               <label
                 htmlFor="lead-interesse-input"
-                className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider"
+                className="block text-xs font-bold text-[#1A1A1A]"
               >
                 Interesse / Procedimento
               </label>
               <button
                 type="button"
                 onClick={() => setIsCustomInteresse(!isCustomInteresse)}
-                className="text-[10px] font-bold text-[#5C3A22] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#5C3A22] hover:underline cursor-pointer"
               >
                 {isCustomInteresse ? '📋 Tabela' : '✏️ Outro'}
               </button>
@@ -237,7 +237,7 @@ export const QuickLeadForm: React.FC<QuickLeadFormProps> = ({ onLeadCreated, onO
           <div className="lg:col-span-2 space-y-1.5">
             <label
               htmlFor="lead-valor-input"
-              className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider"
+              className="block text-xs font-bold text-[#1A1A1A]"
             >
               Possível Valor (R$)
             </label>
@@ -262,7 +262,7 @@ export const QuickLeadForm: React.FC<QuickLeadFormProps> = ({ onLeadCreated, onO
           <div className="lg:col-span-2 space-y-1.5">
             <label
               htmlFor="lead-responsavel-select"
-              className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider"
+              className="block text-xs font-bold text-[#1A1A1A]"
             >
               Responsável
             </label>
@@ -297,7 +297,7 @@ export const QuickLeadForm: React.FC<QuickLeadFormProps> = ({ onLeadCreated, onO
           <button
             id="btn-salvar-lead-rapido"
             type="submit"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#1A1A1A] hover:bg-[#5C3A22] text-white font-bold text-xs uppercase tracking-wider rounded-sm shadow-xs transition-all duration-150 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#1A1A1A] hover:bg-[#5C3A22] text-white font-bold text-xs rounded-sm shadow-xs transition-all duration-150 cursor-pointer"
           >
             <span>Cadastrar Paciente</span>
             <ArrowRight className="w-4 h-4 text-white" />

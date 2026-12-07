@@ -196,26 +196,26 @@ export const TarefasView: React.FC = () => {
     switch (p) {
       case 'URGENTE':
         return (
-          <span className="px-2 py-0.5 rounded-xs text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-200">
+          <span className="px-2 py-0.5 rounded-xs text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
             Urgente
           </span>
         );
       case 'ALTA':
         return (
-          <span className="px-2 py-0.5 rounded-xs text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200">
+          <span className="px-2 py-0.5 rounded-xs text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
             Alta
           </span>
         );
       case 'BAIXA':
         return (
-          <span className="px-2 py-0.5 rounded-xs text-[10px] font-bold uppercase tracking-wider bg-neutral-100 text-neutral-600 border border-neutral-200">
+          <span className="px-2 py-0.5 rounded-xs text-xs font-bold bg-neutral-100 text-neutral-600 border border-neutral-200">
             Baixa
           </span>
         );
       case 'MEDIA':
       default:
         return (
-          <span className="px-2 py-0.5 rounded-xs text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-sky-800 border border-sky-200">
+          <span className="px-2 py-0.5 rounded-xs text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">
             Normal
           </span>
         );
@@ -245,7 +245,7 @@ export const TarefasView: React.FC = () => {
             >
               <CheckSquare className="w-5 h-5" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1A1A] uppercase">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#1A1A1A]">
               Tarefas & Agendamentos
             </h1>
           </div>
@@ -259,7 +259,7 @@ export const TarefasView: React.FC = () => {
           type="button"
           onClick={() => setModalNovaTarefaAberto(true)}
           style={{ backgroundColor: corPrimaria }}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-white rounded-sm uppercase tracking-wider hover:opacity-90 transition-opacity shadow-xs cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-white rounded-sm hover:opacity-90 transition-opacity shadow-xs cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Nova Tarefa</span>
@@ -280,13 +280,13 @@ export const TarefasView: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900">Hoje</span>
+            <span className="text-xs font-bold text-amber-900">Hoje</span>
             <Clock className="w-4 h-4 text-amber-600" />
           </div>
           <p className="text-2xl font-extrabold text-amber-950 mt-1">
             {indicadoresTarefas.tarefasHoje}
           </p>
-          <span className="text-[10px] text-amber-800 font-medium">Agendadas para hoje</span>
+          <span className="text-xs text-amber-800 font-medium">Agendadas para hoje</span>
         </button>
 
         {/* Atrasadas */}
@@ -301,13 +301,13 @@ export const TarefasView: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-rose-900">Atrasadas</span>
+            <span className="text-xs font-bold text-rose-900">Atrasadas</span>
             <AlertCircle className="w-4 h-4 text-rose-600" />
           </div>
           <p className="text-2xl font-extrabold text-rose-950 mt-1">
             {indicadoresTarefas.tarefasAtrasadas}
           </p>
-          <span className="text-[10px] text-rose-800 font-medium">Requer atenção imediata</span>
+          <span className="text-xs text-rose-800 font-medium">Requer atenção imediata</span>
         </button>
 
         {/* Futuras */}
@@ -322,13 +322,13 @@ export const TarefasView: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-900">Futuras</span>
+            <span className="text-xs font-bold text-sky-900">Futuras</span>
             <Calendar className="w-4 h-4 text-sky-600" />
           </div>
           <p className="text-2xl font-extrabold text-sky-950 mt-1">
             {indicadoresTarefas.tarefasFuturas}
           </p>
-          <span className="text-[10px] text-sky-800 font-medium">Próximos dias</span>
+          <span className="text-xs text-sky-800 font-medium">Próximos dias</span>
         </button>
 
         {/* Concluídas */}
@@ -343,13 +343,13 @@ export const TarefasView: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Concluídas</span>
+            <span className="text-xs font-bold text-emerald-900">Concluídas</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           </div>
           <p className="text-2xl font-extrabold text-emerald-950 mt-1">
             {indicadoresTarefas.tarefasConcluidas}
           </p>
-          <span className="text-[10px] text-emerald-800 font-medium">Finalizadas</span>
+          <span className="text-xs text-emerald-800 font-medium">Finalizadas</span>
         </button>
 
         {/* Todas */}
@@ -364,13 +364,13 @@ export const TarefasView: React.FC = () => {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#1A1A1A]">Todas</span>
+            <span className="text-xs font-bold text-[#1A1A1A]">Todas</span>
             <CheckSquare className="w-4 h-4 text-[#8A6142]" />
           </div>
           <p className="text-2xl font-extrabold text-[#1A1A1A] mt-1">
             {tarefas.length}
           </p>
-          <span className="text-[10px] text-[#6E6E6E] font-medium">
+          <span className="text-xs text-[#6E6E6E] font-medium">
             {indicadoresTarefas.totalPendentes} pendentes
           </span>
         </button>
@@ -414,7 +414,7 @@ export const TarefasView: React.FC = () => {
         {tarefasFiltradas.length === 0 ? (
           <div className="py-12 px-4 text-center">
             <CheckCircle2 className="w-12 h-12 text-emerald-500/60 mx-auto mb-3" />
-            <h3 className="text-sm font-bold text-[#1A1A1A] uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-[#1A1A1A]">
               Nenhuma tarefa encontrada neste filtro
             </h3>
             <p className="text-xs text-[#6E6E6E] mt-1 max-w-sm mx-auto">
@@ -477,13 +477,13 @@ export const TarefasView: React.FC = () => {
                         {getBadgePrioridade(tarefa.prioridade)}
 
                         {tarefa.situacaoOrigem && (
-                          <span className="px-1.5 py-0.5 rounded-xs text-[10px] font-semibold bg-[#F2EFEA] text-[#5C3A22] border border-[#D9D6D0]">
+                          <span className="px-1.5 py-0.5 rounded-xs text-xs font-semibold bg-[#F2EFEA] text-[#5C3A22] border border-[#D9D6D0]">
                             {tarefa.situacaoOrigem}
                           </span>
                         )}
 
                         {tarefa.etapaCadencia && (
-                          <span className="px-1.5 py-0.5 rounded-xs text-[10px] font-mono bg-white text-[#1A1A1A] border border-[#D9D6D0]">
+                          <span className="px-1.5 py-0.5 rounded-xs text-xs font-mono bg-white text-[#1A1A1A] border border-[#D9D6D0]">
                             {tarefa.etapaCadencia}
                           </span>
                         )}
@@ -531,12 +531,12 @@ export const TarefasView: React.FC = () => {
                       </div>
 
                       {isAtrasada && (
-                        <span className="text-[10px] font-bold text-rose-600 block">
+                        <span className="text-xs font-bold text-rose-600 block">
                           Atrasada
                         </span>
                       )}
                       {isHoje && (
-                        <span className="text-[10px] font-bold text-amber-700 block">
+                        <span className="text-xs font-bold text-amber-700 block">
                           Agendada para hoje
                         </span>
                       )}
@@ -580,7 +580,7 @@ export const TarefasView: React.FC = () => {
               >
                 <div className="flex items-center gap-2">
                   <Plus className="w-5 h-5" />
-                  <h3 className="text-sm font-bold uppercase tracking-wider">Nova Tarefa / Agendamento</h3>
+                  <h3 className="text-sm font-bold">Nova tarefa</h3>
                 </div>
                 <button
                   type="button"
@@ -593,7 +593,7 @@ export const TarefasView: React.FC = () => {
 
               <form onSubmit={handleCriarTarefa} className="p-5 space-y-4">
                 <div>
-                  <label htmlFor="input-titulo-tarefa" className="block text-xs font-bold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                  <label htmlFor="input-titulo-tarefa" className="block text-xs font-bold text-[#1A1A1A] mb-1">
                     Título da Tarefa *
                   </label>
                   <input
@@ -608,7 +608,7 @@ export const TarefasView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="select-lead-tarefa" className="block text-xs font-bold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                  <label htmlFor="select-lead-tarefa" className="block text-xs font-bold text-[#1A1A1A] mb-1">
                     Paciente *
                   </label>
                   <select
@@ -629,7 +629,7 @@ export const TarefasView: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="input-data-tarefa" className="block text-xs font-bold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                    <label htmlFor="input-data-tarefa" className="block text-xs font-bold text-[#1A1A1A] mb-1">
                       Data Agendada *
                     </label>
                     <input
@@ -643,7 +643,7 @@ export const TarefasView: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="input-hora-tarefa" className="block text-xs font-bold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                    <label htmlFor="input-hora-tarefa" className="block text-xs font-bold text-[#1A1A1A] mb-1">
                       Horário
                     </label>
                     <input
@@ -657,7 +657,7 @@ export const TarefasView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="select-prioridade-tarefa" className="block text-xs font-bold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                  <label htmlFor="select-prioridade-tarefa" className="block text-xs font-bold text-[#1A1A1A] mb-1">
                     Prioridade
                   </label>
                   <select
@@ -674,7 +674,7 @@ export const TarefasView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="textarea-desc-tarefa" className="block text-xs font-bold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                  <label htmlFor="textarea-desc-tarefa" className="block text-xs font-bold text-[#1A1A1A] mb-1">
                     Descrição / Instruções
                   </label>
                   <textarea
@@ -691,7 +691,7 @@ export const TarefasView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setModalNovaTarefaAberto(false)}
-                    className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6E6E6E] hover:text-[#1A1A1A] cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold text-[#6E6E6E] hover:text-[#1A1A1A] cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -700,7 +700,7 @@ export const TarefasView: React.FC = () => {
                     type="submit"
                     disabled={salvandoTarefa}
                     style={{ backgroundColor: corPrimaria }}
-                    className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-white rounded-sm hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2 text-xs font-bold text-white rounded-sm hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
                   >
                     {salvandoTarefa ? 'Salvando no Banco...' : 'Salvar Tarefa'}
                   </button>
@@ -729,7 +729,7 @@ export const TarefasView: React.FC = () => {
                   <Check className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#1A1A1A]">
+                  <h3 className="text-sm font-bold text-[#1A1A1A]">
                     Concluir Tarefa
                   </h3>
                   <p className="text-xs text-[#6E6E6E]">{tarefaConcluindo.titulo}</p>
@@ -737,7 +737,7 @@ export const TarefasView: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="textarea-obs-conclusao" className="block text-xs font-bold uppercase tracking-wider text-[#1A1A1A] mb-1">
+                <label htmlFor="textarea-obs-conclusao" className="block text-xs font-bold text-[#1A1A1A] mb-1">
                   Observações da Conclusão (Opcional)
                 </label>
                 <textarea
@@ -754,7 +754,7 @@ export const TarefasView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTarefaConcluindo(null)}
-                  className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#6E6E6E] hover:text-[#1A1A1A] cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-bold text-[#6E6E6E] hover:text-[#1A1A1A] cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -762,7 +762,7 @@ export const TarefasView: React.FC = () => {
                   id="btn-confirmar-conclusao-tarefa"
                   type="button"
                   onClick={handleConfirmarConclusao}
-                  className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white bg-emerald-700 rounded-sm hover:bg-emerald-800 transition-colors cursor-pointer"
+                  className="px-4 py-1.5 text-xs font-bold text-white bg-emerald-700 rounded-sm hover:bg-emerald-800 transition-colors cursor-pointer"
                 >
                   Confirmar Conclusão
                 </button>
