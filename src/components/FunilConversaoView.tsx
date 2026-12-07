@@ -211,7 +211,7 @@ export const FunilConversaoView: React.FC = () => {
       <div className="flex items-center justify-end pb-2">
         <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-sm border border-[#D9D6D0] shadow-2xs">
           <Users className="w-4 h-4 text-[#8F887E]" />
-          <span className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">Responsável:</span>
+          <span className="text-xs font-bold text-[#1A1A1A]">Responsável:</span>
           <select
             id="select-filtro-responsavel-funil"
             value={filtroResponsavel}
@@ -235,7 +235,7 @@ export const FunilConversaoView: React.FC = () => {
         {/* KPI 1: Taxa Geral de Conversão */}
         <div className="bg-white p-5 rounded-sm border border-[#D9D6D0] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E6E6E]">
+            <span className="text-xs font-bold text-[#6E6E6E]">
               Taxa Geral de Conversão
             </span>
             <div className="w-8 h-8 rounded-sm bg-[#EDF6F1] border border-[#C2DFCA] flex items-center justify-center text-[#2D5C43]">
@@ -260,7 +260,7 @@ export const FunilConversaoView: React.FC = () => {
         {/* KPI 2: Faturamento Realizado */}
         <div className="bg-[#1A1A1A] text-white p-5 rounded-sm border border-[#1A1A1A] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#D9D6D0]">
+            <span className="text-xs font-bold text-[#D9D6D0]">
               Faturamento Realizado
             </span>
             <div className="w-8 h-8 rounded-sm bg-white/10 flex items-center justify-center text-[#C5A265]">
@@ -280,7 +280,7 @@ export const FunilConversaoView: React.FC = () => {
         {/* KPI 3: Pipeline em Processo */}
         <div className="bg-white p-5 rounded-sm border border-[#D9D6D0] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E6E6E]">
+            <span className="text-xs font-bold text-[#6E6E6E]">
               Pipeline em Processo
             </span>
             <div className="w-8 h-8 rounded-sm bg-[#F4EFEA] border border-[#D9CBBF] flex items-center justify-center text-[#5C3A22]">
@@ -302,7 +302,7 @@ export const FunilConversaoView: React.FC = () => {
         {/* KPI 4: Taxa de Perda */}
         <div className="bg-white p-5 rounded-sm border border-[#D9D6D0] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E6E6E]">
+            <span className="text-xs font-bold text-[#6E6E6E]">
               Taxa de Perdas / Descarte
             </span>
             <div className="w-8 h-8 rounded-sm bg-[#F5EEED] border border-[#DAC0BD] flex items-center justify-center text-[#7A322C]">
@@ -331,7 +331,7 @@ export const FunilConversaoView: React.FC = () => {
       <div className="bg-white rounded-sm border border-[#D9D6D0] shadow-xs p-5 sm:p-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9D6D0] pb-4">
           <div>
-            <h2 className="text-sm sm:text-base font-bold tracking-wide text-[#1A1A1A] uppercase flex items-center gap-2">
+            <h2 className="font-display text-base sm:text-lg font-semibold text-[#1A1A1A] flex items-center gap-2">
               <span className="text-[#5C3A22]">01</span>
               <span>Passagem & Distribuição do Funil</span>
             </h2>
@@ -344,7 +344,7 @@ export const FunilConversaoView: React.FC = () => {
             <button
               type="button"
               onClick={() => setEtapaSelecionadaId(null)}
-              className="text-xs font-bold text-[#5C3A22] hover:text-[#1A1A1A] uppercase tracking-wider cursor-pointer"
+              className="text-xs font-bold text-[#5C3A22] hover:text-[#1A1A1A] cursor-pointer"
             >
               ✕ Mostrar todas as etapas
             </button>
@@ -378,20 +378,20 @@ export const FunilConversaoView: React.FC = () => {
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-xs sm:text-sm font-bold text-[#1A1A1A] uppercase tracking-wide">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#1A1A1A]">
                           {etapa.titulo}
                         </h3>
-                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold bg-white text-[#1A1A1A] border border-[#D9D6D0]">
+                        <span className="px-2 py-0.5 rounded-sm text-xs font-bold bg-white text-[#1A1A1A] border border-[#D9D6D0]">
                           {etapa.quantidade} {etapa.quantidade === 1 ? 'paciente' : 'pacientes'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#6E6E6E]">{etapa.subtitulo}</p>
+                      <p className="text-xs text-[#6E6E6E]">{etapa.subtitulo}</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-4 text-xs">
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-[#8F887E] block">
+                      <span className="text-xs font-bold text-[#8F887E] block">
                         Volume Potencial
                       </span>
                       <span className="font-bold text-[#1A1A1A] font-mono">
@@ -400,7 +400,7 @@ export const FunilConversaoView: React.FC = () => {
                     </div>
 
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-[#8F887E] block">
+                      <span className="text-xs font-bold text-[#8F887E] block">
                         % do Pipeline
                       </span>
                       <span className="font-bold text-[#5C3A22] font-mono">
@@ -431,14 +431,14 @@ export const FunilConversaoView: React.FC = () => {
       <div className="bg-white rounded-sm border border-[#D9D6D0] shadow-xs overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-[#D9D6D0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm sm:text-base font-bold tracking-wide text-[#1A1A1A] uppercase flex items-center gap-2">
+            <h2 className="font-display text-base sm:text-lg font-semibold text-[#1A1A1A] flex items-center gap-2">
               <span className="text-[#5C3A22]">02</span>
               <span>
                 {etapaSelecionadaId
                   ? `Pacientes em "${ETAPAS_FUNIL_METAS.find((m) => m.id === etapaSelecionadaId)?.titulo}"`
                   : 'Detalhamento Completo de Pacientes no Funil'}
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-[#F2EFEA] text-[#1A1A1A] border border-[#D9D6D0]">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-sm bg-[#F2EFEA] text-[#1A1A1A] border border-[#D9D6D0]">
                 {leadsDetalhamento.length} paciente(s)
               </span>
             </h2>
@@ -452,14 +452,14 @@ export const FunilConversaoView: React.FC = () => {
           <table className="w-full text-left border-collapse text-xs">
             <thead className="tabela-ar-thead">
               <tr>
-                <th className="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">Paciente</th>
-                <th className="py-3 px-3 font-bold uppercase tracking-wider text-[11px]">Situação</th>
-                <th className="py-3 px-3 font-bold uppercase tracking-wider text-[11px]">Interesse</th>
-                <th className="py-3 px-3 text-right font-bold uppercase tracking-wider text-[11px]">Possível Valor</th>
-                <th className="py-3 px-3 text-right font-bold uppercase tracking-wider text-[11px]">Total Realizado</th>
-                <th className="py-3 px-3 font-bold uppercase tracking-wider text-[11px]">Status da Venda</th>
-                <th className="py-3 px-3 font-bold uppercase tracking-wider text-[11px]">Responsável</th>
-                <th className="py-3 px-4 text-center font-bold uppercase tracking-wider text-[11px]">Ficha</th>
+                <th className="py-3 px-4 font-bold text-xs">Paciente</th>
+                <th className="py-3 px-3 font-bold text-xs">Situação</th>
+                <th className="py-3 px-3 font-bold text-xs">Interesse</th>
+                <th className="py-3 px-3 text-right font-bold text-xs">Possível Valor</th>
+                <th className="py-3 px-3 text-right font-bold text-xs">Total Realizado</th>
+                <th className="py-3 px-3 font-bold text-xs">Status da Venda</th>
+                <th className="py-3 px-3 font-bold text-xs">Responsável</th>
+                <th className="py-3 px-4 text-center font-bold text-xs">Ficha</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#D9D6D0]">
@@ -494,7 +494,7 @@ export const FunilConversaoView: React.FC = () => {
                         </button>
                       </td>
                       <td className="py-3 px-3">
-                        <span className="inline-block px-2 py-0.5 rounded-sm bg-white text-[#1A1A1A] border border-[#D9D6D0] text-[11px]">
+                        <span className="inline-block px-2 py-0.5 rounded-sm bg-white text-[#1A1A1A] border border-[#D9D6D0] text-xs">
                           {lead.situacao}
                         </span>
                       </td>
@@ -515,7 +515,7 @@ export const FunilConversaoView: React.FC = () => {
                       </td>
                       <td className="py-3 px-3">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-sm text-xs font-bold ${
                             lead.statusVenda === 'Venda feita'
                               ? 'bg-[#EDF5F0] text-[#1E4D30] border border-[#BED8C7]'
                               : lead.statusVenda === 'Perdido'
@@ -531,7 +531,7 @@ export const FunilConversaoView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => abrirFichaLead(lead.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1A1A1A] hover:bg-[#5C3A22] text-white font-bold text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1A1A1A] hover:bg-[#5C3A22] text-white font-bold text-xs transition-colors cursor-pointer"
                         >
                           <span>Ficha</span>
                           <ChevronRight className="w-3 h-3" />
