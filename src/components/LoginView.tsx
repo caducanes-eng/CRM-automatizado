@@ -39,9 +39,9 @@ export const LoginView: React.FC = () => {
       <LinhasFluidas cor="#FF5825" opacidade={0.5} />
       <div className="relative min-h-screen max-w-6xl mx-auto grid content-center gap-10 p-6 lg:grid-cols-[1fr_24rem] lg:items-center">
         <div className="text-white space-y-4">
-          <p className="text-5xl sm:text-7xl font-extrabold tracking-tight">OXY<span className="font-light">.crm</span></p>
+          <img src="/oxy-logo.png" alt="OXY Interclinics" className="w-64 sm:w-96 h-auto" />
           <p className="text-lg sm:text-2xl font-light max-w-md">Cada paciente no passo certo.</p>
-          <p className="text-sm font-medium text-[#F3E9E7]">OXY Interclinics</p>
+          <p className="text-sm font-medium text-[#F3E9E7]">OXY.crm, da OXY Interclinics</p>
         </div>
 
         <form onSubmit={handleSubmit} className="w-full rounded-2xl bg-white p-6 sm:p-8 space-y-5 shadow-2xl">

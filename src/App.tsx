@@ -64,7 +64,7 @@ export default function App() {
     return (
       <div className="relative min-h-screen overflow-hidden bg-[#651424] text-white flex items-center justify-center">
         <LinhasFluidas cor="#FF5825" opacidade={0.45} />
-        <p role="status" className="relative text-3xl font-bold">OXY.crm</p>
+        <img src="/oxy-logo.png" alt="Carregando OXY.crm" className="relative w-56 h-auto" />
       </div>
     );
   }
