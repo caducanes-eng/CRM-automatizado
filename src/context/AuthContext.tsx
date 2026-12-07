@@ -57,9 +57,11 @@ export interface UserSessionInfo {
   empresa_id?: string;
 }
 
+const semSenha = (chave: string, valor: unknown) => (chave === 'senhaPadrao' ? '' : valor);
+
 function generateUserId(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
-    return `user-${crypto.randomUUID()}`;
+    return crypto.randomUUID();
   }
   return `user-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 7)}`;
 }
@@ -101,7 +103,7 @@ interface AuthContextType {
   excluirColaborador: (usuarioId: string, hardDelete?: boolean) => Promise<boolean>;
   redefinirSenhaColaborador: (usuarioId: string, novaSenha: string) => Promise<boolean>;
   resetarUsuariosPadrao: () => Promise<void>;
-  validarSenhaGestor: (senha: string) => boolean;
+  validarSenhaGestor: (senha: string) => Promise<boolean>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -160,7 +162,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // Salvar usuários no cache local
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_USUARIOS_KEY, JSON.stringify(usuarios));
+      localStorage.setItem(STORAGE_USUARIOS_KEY, JSON.stringify(usuarios, semSenha));
     } catch (e) {
       console.warn('Erro ao salvar usuários no cache local:', e);
     }
@@ -194,20 +196,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
 
     if (usuariosRemotos.length > 0) {
-      setUsuarios((prev) => {
-        // Mesclar dados remotos preservando dados locais se a senha não estiver no banco
-        const combinados = usuariosRemotos.map((remoto) => {
-          const local = prev.find((p) => p.id === remoto.id || p.email.toLowerCase() === remoto.email.toLowerCase());
-          if (local?.senhaPadrao && (!remoto.senhaPadrao || remoto.senhaPadrao === 'Agda@2026' || remoto.senhaPadrao === '******')) {
-            return { ...remoto, senhaPadrao: local.senhaPadrao };
-          }
-          return remoto;
-        });
-        try {
-          localStorage.setItem(STORAGE_USUARIOS_KEY, JSON.stringify(combinados));
-        } catch (e) {}
-        return combinados;
-      });
+      setUsuarios(usuariosRemotos);
     }
   }, []);
 
@@ -244,6 +233,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         .select('*')
         .or(`email.eq.${emailSearch},id.eq.${authUser.id}`)
         .is('deleted_at', null)
+        .eq('ativo', true)
         .limit(1);
 
       if (!error && dbUsers && dbUsers.length > 0) {
@@ -255,7 +245,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           nome: u.nome,
           cargo: u.cargo,
           email: u.email,
-          senhaPadrao: u.senhaPadrao || 'Agda@2026',
+          senhaPadrao: '',
           iniciais: u.iniciais || gerarIniciais(u.nome),
           corBadge: u.corBadge || '#5C3A22',
           descricao: u.observacoes || '',
@@ -274,7 +264,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         setSessionPerfil(perfil);
         try {
-          localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(perfil));
+          localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(perfil, semSenha));
         } catch (e) {}
 
         // Atualiza a lista de usuarios com o perfil do banco
@@ -287,35 +277,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           }
           return [u, ...prev];
         });
-      } else {
-        // Fallback se o usuário existir no Supabase Auth mas ainda não tiver registro na tabela public.usuarios
-        const email = authUser.email || '';
-        const nome = authUser.user_metadata?.full_name || email.split('@')[0] || 'Usuário';
-        const perfilFallback: ResponsavelPerfil = {
-          id: authUser.id,
-          nome: nome.charAt(0).toUpperCase() + nome.slice(1),
-          cargo: 'Colaborador',
-          email,
-          senhaPadrao: 'Agda@2026',
-          iniciais: gerarIniciais(nome),
-          corBadge: '#5C3A22',
-          descricao: 'Sessão Supabase Auth',
-          role: 'GESTOR',
-          permissoes: PERMISSOES_PRESET_GESTOR,
-          ativo: true,
-          empresa_id: ID_EMPRESA_PADRAO,
-        };
-
-        setUser({
-          uid: authUser.id,
-          email,
-          displayName: perfilFallback.nome,
-          empresa_id: ID_EMPRESA_PADRAO,
-        });
-        setSessionPerfil(perfilFallback);
+      } else if (!error) {
+        // Sem cadastro ativo não há acesso. O signOut é adiado para não travar o listener do Supabase Auth.
+        setUser(null);
+        setSessionPerfil(null);
         try {
-          localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(perfilFallback));
+          localStorage.removeItem(STORAGE_SESSION_KEY);
         } catch (e) {}
+        setErroAuth('Seu acesso ainda não foi liberado. Fale com o gestor da clínica.');
+        setTimeout(() => { client.auth.signOut(); }, 0);
       }
     } catch (err) {
       console.error('Erro ao carregar perfil do usuário no Supabase:', err);
@@ -334,6 +304,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           if (session?.user) {
             carregarPerfilUsuarioSupabase(session.user).finally(() => setIsLoading(false));
           } else {
+            setUser(null);
+            setSessionPerfil(null);
             setIsLoading(false);
           }
         }).catch(() => {
@@ -422,7 +394,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         };
         setSessionPerfil(atualizado);
         try {
-          localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(atualizado));
+          localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(atualizado, semSenha));
         } catch (e) {}
       }
     }
@@ -459,8 +431,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         iniciais: (user.displayName || 'CL').substring(0, 2).toUpperCase(),
         corBadge: '#5C3A22',
         descricao: '',
-        role: 'GESTOR',
-        permissoes: PERMISSOES_PRESET_GESTOR,
+        role: 'RECEPCAO_COMERCIAL',
+        permissoes: PERMISSOES_PRESET_RECEPCAO,
         ativo: true,
         empresa_id: user.empresa_id || ID_EMPRESA_PADRAO,
       };
@@ -468,15 +440,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return null;
   }, [usuarioLogado, sessionPerfil, user]);
 
-  // Identificação de papel de Gestor
+  // Gestor: mesma regra aplicada pelo banco (private.is_gestor)
+  const perfilAtual = usuarioLogado || responsavelAtivo;
   const isGestor =
-    usuarioLogado?.role === 'GESTOR' ||
-    responsavelAtivo?.role === 'GESTOR' ||
-    usuarioLogado?.permissoes?.podeAcessarControleAcessos === true ||
-    responsavelAtivo?.permissoes?.podeAcessarControleAcessos === true ||
-    responsavelAtivo?.cargo?.toLowerCase().includes('gest') ||
-    responsavelAtivo?.nome?.toLowerCase().includes('gest') ||
-    false;
+    perfilAtual?.role === 'GESTOR' || perfilAtual?.permissoes?.podeAcessarControleAcessos === true;
 
   // Verificador de permissões
   const temPermissao = useCallback(
@@ -571,7 +538,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setSessionPerfil(responsavel);
 
       try {
-        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(responsavel));
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(responsavel, semSenha));
         localStorage.setItem('crm_empresa_ativa_id', empresaId);
       } catch (e) {}
     } catch (err) {
@@ -776,7 +743,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       empresa_id: empresaId,
       nome: payload.nome.trim(),
       email: payload.email.trim().toLowerCase(),
-      senhaPadrao: payload.senhaPadrao || 'Agda@2026',
+      senhaPadrao: '',
       cargo: payload.cargo.trim(),
       role: payload.role,
       permissoes: payload.permissoes,
@@ -792,15 +759,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       version: 1,
     };
 
-    setUsuarios((prev) => [novoUsuario, ...prev]);
-
+    // Só mostra na tela depois que o banco aceitar
     if (isSupabaseConfigured()) {
-      try {
-        await supabaseService.salvarUsuario(novoUsuario);
-      } catch (errSupabase) {
-        console.warn('Aviso: falha ao espelhar colaborador no Supabase:', errSupabase);
-      }
+      await supabaseService.salvarUsuario(novoUsuario);
     }
+    setUsuarios((prev) => [novoUsuario, ...prev]);
 
     if (novoUsuario) {
       firestoreService.salvarUsuario(novoUsuario).catch(() => {});
@@ -853,7 +816,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setUsuarios((prev) => {
       const novos = prev.map((u) => (u.id === usuarioId ? usuarioAtualizado : u));
       try {
-        localStorage.setItem(STORAGE_USUARIOS_KEY, JSON.stringify(novos));
+        localStorage.setItem(STORAGE_USUARIOS_KEY, JSON.stringify(novos, semSenha));
       } catch (e) {}
       return novos;
     });
@@ -875,7 +838,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       };
       setSessionPerfil(respAtual);
       try {
-        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(respAtual));
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(respAtual, semSenha));
       } catch (e) {}
     }
 
@@ -941,28 +904,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const resetarUsuariosPadrao = async (): Promise<void> => {
     setUsuarios(SEED_USUARIOS);
     try {
-      localStorage.setItem(STORAGE_USUARIOS_KEY, JSON.stringify(SEED_USUARIOS));
+      localStorage.setItem(STORAGE_USUARIOS_KEY, JSON.stringify(SEED_USUARIOS, semSenha));
     } catch (e) {
       console.warn('Erro ao resetar usuarios:', e);
     }
   };
 
-  const validarSenhaGestor = useCallback((senha: string): boolean => {
-    if (!senha || !senha.trim()) return false;
-    const senhaInformada = senha.trim();
-    const senhaLower = senhaInformada.toLowerCase();
-
-    if (usuarioLogado?.senhaPadrao && (usuarioLogado.senhaPadrao === senhaInformada || usuarioLogado.senhaPadrao.toLowerCase() === senhaLower)) return true;
-    if (responsavelAtivo?.senhaPadrao && (responsavelAtivo.senhaPadrao === senhaInformada || responsavelAtivo.senhaPadrao.toLowerCase() === senhaLower)) return true;
-
-    const gestores = usuarios.filter((u) => u.role === 'GESTOR' && u.ativo && !u.deleted_at);
-    if (gestores.some((g) => g.senhaPadrao === senhaInformada || g.senhaPadrao?.toLowerCase() === senhaLower)) return true;
-
-    const usuarioAtualLista = usuarios.find((u) => u.id === (responsavelAtivo?.id || usuarioLogado?.id));
-    if (usuarioAtualLista?.senhaPadrao && (usuarioAtualLista.senhaPadrao === senhaInformada || usuarioAtualLista.senhaPadrao.toLowerCase() === senhaLower)) return true;
-
-    return false;
-  }, [usuarioLogado, responsavelAtivo, usuarios]);
+  const validarSenhaGestor = useCallback(async (senha: string): Promise<boolean> => {
+    const client = getSupabaseClient();
+    if (!client || !senha || !isGestor) return false;
+    const { data } = await client.auth.getUser();
+    if (!data.user?.email) return false;
+    const { error } = await client.auth.signInWithPassword({ email: data.user.email, password: senha });
+    return !error;
+  }, [isGestor]);
 
   const responsavelNome = usuarioLogado?.nome || responsavelAtivo?.nome || user?.displayName || 'Equipe';
   const usuariosAtivos = useMemo(() => usuarios.filter((u) => !u.deleted_at), [usuarios]);

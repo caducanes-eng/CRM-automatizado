@@ -25,7 +25,21 @@
 
 @layer base {
   * {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Figtree', system-ui, sans-serif;
+  }
+
+  h1, h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cor-secundaria, #8A6142);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
   }
 
   body {
@@ -36,7 +50,7 @@
 
 /* Utilitários da Identidade Visual & Estética Customizável */
 .font-montserrat {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Figtree', system-ui, sans-serif;
 }
 
 /* Bloco de destaque oficial dinâmico: fundo de destaque + barra lateral esquerda primária */

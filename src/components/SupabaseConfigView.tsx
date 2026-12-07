@@ -56,7 +56,7 @@ import { useAuth } from '../context/AuthContext';
 
 export const SupabaseConfigView: React.FC = () => {
   const { leads, fichas, compras, procedimentos, limparTodosLeads } = useCrm();
-  const { config } = useEmpresa();
+  const { config, empresaAtivaId } = useEmpresa();
   const { usuarios, isGestor, responsavelAtivo, usuarioLogado, responsavelNome, validarSenhaGestor } = useAuth();
 
   // Estados de formulário
@@ -302,7 +302,7 @@ export const SupabaseConfigView: React.FC = () => {
     }
 
     setErroSenha(null);
-    const senhaValida = validarSenhaGestor(senhaConfirmacao);
+    const senhaValida = await validarSenhaGestor(senhaConfirmacao);
 
     if (!senhaValida) {
       setErroSenha('Senha de login incorreta. Acesso negado para exclusão de dados.');
@@ -314,7 +314,7 @@ export const SupabaseConfigView: React.FC = () => {
       const resLocal = await limparTodosLeads();
 
       if (isSupabaseConfigured() || url) {
-        await supabaseService.apagarDadosPacientesSupabase();
+        await supabaseService.apagarDadosPacientesSupabase(empresaAtivaId);
       }
 
       setModalApagarPacientesAberto(false);

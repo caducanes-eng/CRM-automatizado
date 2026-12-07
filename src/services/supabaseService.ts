@@ -453,13 +453,11 @@ export const supabaseMapper = {
   // USUARIO
   usuarioToDb: (usuario: UsuarioColaborador, empresaId: string = ID_EMPRESA_PADRAO) => {
     const eId = usuario.empresaId || (usuario as any).empresa_id || empresaId;
-    const senha = usuario.senhaPadrao || (usuario as any).senha || (usuario as any).senha_hash || 'Agda@2026';
     return {
       id: normalizarUuid(usuario.id),
       empresa_id: normalizarUuid(eId),
       nome: usuario.nome,
       email: usuario.email,
-      senha_hash: senha,
       cargo: usuario.cargo || 'Colaborador',
       role: usuario.role || 'RECEPCAO_COMERCIAL',
       permissoes: usuario.permissoes || {},
@@ -483,11 +481,7 @@ export const supabaseMapper = {
     empresa_id: row.empresa_id,
     nome: row.nome,
     email: row.email,
-    senhaPadrao:
-      row.senha_hash ||
-      row.senha_padrao ||
-      row.senha ||
-      (row.senhaPadrao && row.senhaPadrao !== '******' ? row.senhaPadrao : 'Agda@2026'),
+    senhaPadrao: '', // senhas ficam somente no Supabase Auth
     cargo: row.cargo,
     role: row.role,
     permissoes: row.permissoes || {},
@@ -1437,22 +1431,8 @@ export const supabaseService = {
     if (!client) return true;
 
     const row = supabaseMapper.usuarioToDb(usuario, empresaId);
-    let { error } = await client.from('usuarios').upsert(row, { onConflict: 'id' });
+    const { error } = await client.from('usuarios').upsert(row, { onConflict: 'id' });
     if (error) {
-      // Caso a coluna senha_hash não exista na tabela do banco, tenta com fallback sem a coluna
-      if (
-        error.message?.includes('senha_hash') ||
-        error.code === 'PGRST204' ||
-        error.message?.includes('column "senha_hash"')
-      ) {
-        const { senha_hash, ...rowSemHash } = row;
-        const resFallback = await client.from('usuarios').upsert(rowSemHash, { onConflict: 'id' });
-        if (resFallback.error) {
-          console.error('Erro ao salvar Usuário no Supabase (fallback):', resFallback.error);
-          throw resFallback.error;
-        }
-        return true;
-      }
       console.error('Erro ao salvar Usuário no Supabase:', error);
       throw error;
     }
@@ -1690,7 +1670,7 @@ export const supabaseService = {
    * Apaga permanentemente todos os registros de pacientes (leads, fichas e compras) no Supabase.
    */
   async apagarDadosPacientesSupabase(
-    _empresaId: string = ID_EMPRESA_PADRAO
+    empresaId: string
   ): Promise<{
     sucesso: boolean;
     mensagem: string;
@@ -1711,20 +1691,20 @@ export const supabaseService = {
       const { error: errC } = await client
         .from('compras')
         .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000');
+        .eq('empresa_id', normalizarUuid(empresaId));
       if (errC) erros.push(`Erro ao limpar compras: ${errC.message}`);
 
       const tableNameFichas = await getFichasTableName();
       let { error: errF } = await client
         .from(tableNameFichas)
         .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000');
+        .eq('empresa_id', normalizarUuid(empresaId));
       if (errF && (errF.code === 'PGRST205' || errF.message?.includes('fichas_leads'))) {
         cachedFichasTableName = 'fichas_lead';
         const resF = await client
           .from('fichas_lead')
           .delete()
-          .neq('id', '00000000-0000-0000-0000-000000000000');
+          .eq('empresa_id', normalizarUuid(empresaId));
         errF = resF.error;
       }
       if (errF) erros.push(`Erro ao limpar fichas: ${errF.message}`);
@@ -1732,7 +1712,7 @@ export const supabaseService = {
       const { error: errL } = await client
         .from('leads')
         .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000');
+        .eq('empresa_id', normalizarUuid(empresaId));
       if (errL) erros.push(`Erro ao limpar leads: ${errL.message}`);
 
       const sucessoGeral = erros.length === 0;

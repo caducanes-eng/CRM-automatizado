@@ -13,7 +13,6 @@ import {
   UserX,
   ShoppingBag,
   Filter,
-  ChevronRight,
   ShieldCheck,
   LogOut,
   SlidersHorizontal,
@@ -56,7 +55,7 @@ export const navigationItems: {
     ],
   },
   {
-    category: 'Etapas do Funil',
+    category: 'Jornada do paciente',
     items: [
       {
         id: 'em_captacao',
@@ -109,7 +108,7 @@ export const navigationItems: {
     ],
   },
   {
-    category: 'Gestão & Análise',
+    category: 'Gestão',
     items: [
       {
         id: 'leads_perdidos',
@@ -287,7 +286,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 {group.category && (
                   <div
                     style={{ color: c.corNavCategoriaTexto }}
-                    className="px-2.5 pb-0.5 text-[9px] font-bold uppercase tracking-wider opacity-90"
+                    className="px-3 pt-3 pb-1 text-xs font-semibold"
                   >
                     {group.category}
                   </div>
@@ -297,9 +296,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     const Icon = item.icon;
                     const isActive = activeSection === item.id;
                     const isHovered = hoveredItemId === item.id;
-                    const isPrimaryQuick = item.isPrimary;
-                    const isGestorExclusivo = item.restritoGestor;
-                    const isPlataformaExclusivo = item.exclusivoPlataforma;
 
                     // Estilização dinâmica com base nos estados configurados:
                     let itemStyle: React.CSSProperties = {
@@ -332,7 +328,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           onCloseMobile();
                         }}
                         style={itemStyle}
-                        className={`group w-full flex items-center justify-between px-2.5 py-1.5 rounded-sm text-xs font-medium transition-all duration-150 text-left cursor-pointer ${
+                        title={item.description}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`group w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 text-left cursor-pointer ${
                           isActive
                             ? 'font-semibold border-l-2 pl-2 shadow-xs'
                             : ''
@@ -347,62 +345,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 ? c.corNavTextoHover
                                 : c.corNavTextoInativo,
                             }}
-                            className="w-3.5 h-3.5 shrink-0 transition-colors"
+                            className="w-4 h-4 shrink-0 transition-colors"
                           />
-                          <span className="truncate text-[11.5px]">{item.label}</span>
+                          <span className="truncate">{item.label}</span>
                         </div>
 
-                        {isPrimaryQuick ? (
-                          <span
-                            className="text-[8.5px] uppercase font-bold tracking-wider px-1 py-0.5 rounded-sm"
-                            style={
-                              isActive
-                                ? { backgroundColor: '#FFFFFF', color: '#1A1A1A' }
-                                : {
-                                    backgroundColor: c.corNavBadgeBg,
-                                    color: c.corNavBadgeTexto,
-                                  }
-                            }
-                          >
-                            Padrão
-                          </span>
-                        ) : isPlataformaExclusivo ? (
-                          <span
-                            className="text-[8.5px] font-bold tracking-wider uppercase px-1 py-0.5 rounded-sm bg-amber-400/20 text-amber-300 border border-amber-400/30"
-                          >
-                            Master
-                          </span>
-                        ) : isGestorExclusivo ? (
-                          <span
-                            className="text-[8.5px] font-bold tracking-wider uppercase px-1 py-0.5 rounded-sm border border-white/10"
-                            style={{
-                              backgroundColor: c.corNavBadgeBg,
-                              color: c.corNavBadgeTexto,
-                              borderColor: isActive ? c.corNavAtivoBorda : 'rgba(255,255,255,0.1)',
-                            }}
-                          >
-                            Gestor
-                          </span>
-                        ) : item.id === 'tarefas' && indicadoresTarefas?.tarefasHoje > 0 ? (
-                          <span
-                            className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-amber-500 text-black shadow-2xs"
-                            title={`${indicadoresTarefas.tarefasHoje} tarefas agendadas para hoje`}
-                          >
+                        {item.id === 'tarefas' && indicadoresTarefas?.tarefasHoje > 0 && (
+                          <span className="text-xs font-bold px-2 rounded-full bg-amber-500 text-black"
+                            title={`${indicadoresTarefas.tarefasHoje} tarefas agendadas para hoje`}>
                             {indicadoresTarefas.tarefasHoje}
                           </span>
-                        ) : (
-                          <ChevronRight
-                            style={{
-                              color: isActive
-                                ? c.corNavAtivoTexto
-                                : isHovered
-                                ? c.corNavTextoHover
-                                : c.corNavTextoInativo,
-                            }}
-                            className={`w-3 h-3 transition-transform ${
-                              isActive || isHovered ? 'opacity-100' : 'opacity-0'
-                            }`}
-                          />
                         )}
                       </button>
                     );

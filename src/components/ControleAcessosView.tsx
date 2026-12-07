@@ -55,7 +55,6 @@ export const ControleAcessosView: React.FC = () => {
     atualizarColaborador,
     alternarStatusColaborador,
     excluirColaborador,
-    redefinirSenhaColaborador,
     resetarUsuariosPadrao,
     loginComResponsavel,
   } = useAuth();
@@ -77,12 +76,10 @@ export const ControleAcessosView: React.FC = () => {
   // Estados de Modais
   const [modalNovoUsuarioAberto, setModalNovoUsuarioAberto] = useState(false);
   const [usuarioEmEdicao, setUsuarioEmEdicao] = useState<UsuarioColaborador | null>(null);
-  const [usuarioRedefinirSenha, setUsuarioRedefinirSenha] = useState<UsuarioColaborador | null>(null);
   const [usuarioExcluir, setUsuarioExcluir] = useState<UsuarioColaborador | null>(null);
 
   // Estados de Feedback
   const [copiadoId, setCopiadoId] = useState<string | null>(null);
-  const [senhaVisivelId, setSenhaVisivelId] = useState<string | null>(null);
   const [feedbackSucesso, setFeedbackSucesso] = useState<string | null>(null);
 
   // Formulário de Criação / Edição
@@ -100,7 +97,7 @@ export const ControleAcessosView: React.FC = () => {
     nome: '',
     email: '',
     login: '',
-    senhaPadrao: 'Agda@2026',
+    senhaPadrao: '',
     cargo: '',
     role: 'RECEPCAO_COMERCIAL',
     telefone: '',
@@ -111,8 +108,6 @@ export const ControleAcessosView: React.FC = () => {
   const [formErro, setFormErro] = useState<string | null>(null);
   const [formSalvando, setFormSalvando] = useState(false);
 
-  // Nova senha temporária para modal de redefinição
-  const [novaSenhaTemp, setNovaSenhaTemp] = useState('Agda@2026');
 
   // Helper para copiar texto
   const copiarTexto = (texto: string, id: string) => {
@@ -133,7 +128,7 @@ export const ControleAcessosView: React.FC = () => {
       nome: '',
       email: '',
       login: '',
-      senhaPadrao: 'Agda@2026',
+      senhaPadrao: '',
       cargo: '',
       role: 'RECEPCAO_COMERCIAL',
       telefone: '',
@@ -210,11 +205,6 @@ export const ControleAcessosView: React.FC = () => {
       setFormErro('Informe o cargo ou função do colaborador na clínica.');
       return;
     }
-    if (!formData.senhaPadrao.trim() || formData.senhaPadrao.length < 6) {
-      setFormErro('A senha de acesso deve conter pelo menos 6 caracteres.');
-      return;
-    }
-
     setFormSalvando(true);
     try {
       const loginFinal = formData.login.trim() || formData.email.trim().split('@')[0];
@@ -272,17 +262,6 @@ export const ControleAcessosView: React.FC = () => {
     }
   };
 
-  // Confirmar Redefinição de Senha
-  const handleConfirmarRedefinirSenha = async () => {
-    if (!usuarioRedefinirSenha || !novaSenhaTemp.trim()) return;
-    try {
-      await redefinirSenhaColaborador(usuarioRedefinirSenha.id, novaSenhaTemp.trim());
-      dispararFeedback(`Nova senha configurada para "${usuarioRedefinirSenha.nome}".`);
-      setUsuarioRedefinirSenha(null);
-    } catch (e) {
-      console.error('Erro ao redefinir senha:', e);
-    }
-  };
 
   // Colaboradores Exclusivos da Clínica Ativa
   const usuariosDaClinica = useMemo(() => {
@@ -591,43 +570,6 @@ export const ControleAcessosView: React.FC = () => {
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60">
-                  <div className="flex items-center gap-1.5 text-slate-500">
-                    <span className="font-semibold text-slate-700">Senha:</span>
-                    <span className="font-mono text-slate-800 font-medium">
-                      {senhaVisivelId === user.id ? user.senhaPadrao : '••••••••'}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <button
-                      id={`btn-ver-senha-${user.id}`}
-                      type="button"
-                      onClick={() => setSenhaVisivelId(senhaVisivelId === user.id ? null : user.id)}
-                      className="p-1 text-slate-400 hover:text-slate-700 rounded transition-colors cursor-pointer"
-                      title={senhaVisivelId === user.id ? 'Ocultar senha' : 'Ver senha'}
-                    >
-                      {senhaVisivelId === user.id ? (
-                        <EyeOff className="w-3.5 h-3.5" />
-                      ) : (
-                        <Eye className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                    <button
-                      id={`btn-copiar-senha-${user.id}`}
-                      type="button"
-                      onClick={() => copiarTexto(user.senhaPadrao, `senha-${user.id}`)}
-                      className="p-1 text-slate-400 hover:text-slate-700 rounded transition-colors cursor-pointer"
-                      title="Copiar senha"
-                    >
-                      {copiadoId === `senha-${user.id}` ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-
                 {user.telefone && (
                   <div className="pt-1 border-t border-slate-200/60 text-slate-500 flex items-center justify-between">
                     <span className="font-semibold text-slate-700">WhatsApp:</span>
@@ -743,19 +685,6 @@ export const ControleAcessosView: React.FC = () => {
                     <Edit3 className="w-4 h-4" />
                   </button>
 
-                  <button
-                    id={`btn-redefinir-senha-${user.id}`}
-                    type="button"
-                    onClick={() => {
-                      setNovaSenhaTemp(user.senhaPadrao || 'Agda@2026');
-                      setUsuarioRedefinirSenha(user);
-                    }}
-                    className="p-1.5 text-slate-600 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer"
-                    title="Redefinir senha de acesso"
-                  >
-                    <KeyRound className="w-4 h-4" />
-                  </button>
-
                   {!isEu && (
                     <button
                       id={`btn-excluir-usuario-${user.id}`}
@@ -841,7 +770,7 @@ export const ControleAcessosView: React.FC = () => {
                     {usuarioEmEdicao ? 'Editar Colaborador & Permissões' : 'Criar Nova Credencial de Acesso'}
                   </h3>
                   <p className="text-xs text-slate-300">
-                    Defina identificação, senha de login e permissões nos módulos
+                    Defina identificação e permissões nos módulos
                   </p>
                 </div>
               </div>
@@ -928,18 +857,9 @@ export const ControleAcessosView: React.FC = () => {
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Senha de Primeiro Acesso *</label>
-                    <input
-                      id="input-senha-colaborador"
-                      type="text"
-                      required
-                      placeholder="Ex: Lumina@2026"
-                      value={formData.senhaPadrao}
-                      onChange={(e) => setFormData({ ...formData, senhaPadrao: e.target.value })}
-                      className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0B1F3A] focus:outline-hidden font-mono"
-                    />
-                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed self-end">
+                    A senha não é definida aqui. O login é criado no Supabase (Authentication) com este mesmo e-mail.
+                  </p>
 
                   <div className="sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Telefone</label>
@@ -1179,58 +1099,6 @@ export const ControleAcessosView: React.FC = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
-
-      {/* ==================================================== */}
-      {/* MODAL DE REDEFINIÇÃO RÁPIDA DE SENHA                 */}
-      {/* ==================================================== */}
-      {usuarioRedefinirSenha && (
-        <div
-          id="modal-redefinir-senha-backdrop"
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"
-        >
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                <KeyRound className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-[#0B1F3A]">Redefinir Senha de Acesso</h3>
-                <p className="text-xs text-slate-500">Colaborador: {usuarioRedefinirSenha.nome}</p>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-700">Nova Senha de Acesso</label>
-              <input
-                type="text"
-                value={novaSenhaTemp}
-                onChange={(e) => setNovaSenhaTemp(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono focus:bg-white focus:border-[#0B1F3A] focus:outline-hidden"
-              />
-              <p className="text-[11px] text-slate-500">
-                Copie a nova senha e envie ao colaborador para o próximo login.
-              </p>
-            </div>
-
-            <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => setUsuarioRedefinirSenha(null)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmarRedefinirSenha}
-                className="px-4 py-2 text-xs font-bold text-white bg-[#0B1F3A] hover:bg-[#152e52] rounded-xl shadow-xs cursor-pointer"
-              >
-                Atualizar Senha
-              </button>
-            </div>
           </div>
         </div>
       )}
