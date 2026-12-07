@@ -435,10 +435,13 @@ export const EmpresaProvider: React.FC<{
       ...(empresaAtiva.estetica || {}),
     };
 
-    const esteticasSalvasSeguras =
+    const salvas =
       empresaAtiva.esteticasSalvas && Array.isArray(empresaAtiva.esteticasSalvas) && empresaAtiva.esteticasSalvas.length > 0
         ? empresaAtiva.esteticasSalvas
         : ESTETICAS_PRESET;
+    // A paleta oficial OXY fica disponível mesmo para clínicas com lista já salva
+    const oxy = ESTETICAS_PRESET.find((e) => e.idPreset === 'oxy_oficial')!;
+    const esteticasSalvasSeguras = salvas.some((e) => e.idPreset === oxy.idPreset) ? salvas : [...salvas, oxy];
 
     return {
       nomeEmpresa: empresaAtiva.nome || padrao.nomeEmpresa,

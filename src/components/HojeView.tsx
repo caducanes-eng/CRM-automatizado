@@ -52,20 +52,20 @@ export const HojeView: React.FC = () => {
   const botao = botaoAcao;
 
   return (
-    <div className="max-w-5xl mx-auto p-4 sm:p-6 space-y-5 text-[#2A1D14]">
+    <div className="max-w-5xl mx-auto p-4 sm:p-6 space-y-5 text-[var(--cor-texto)]">
       <label className="relative block">
         <span className="sr-only">Buscar por nome ou telefone</span>
-        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B5D52]" />
+        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]" />
         <input type="search" value={busca} onChange={(e) => { setBusca(e.target.value); setLimite(POR_PAGINA); }}
           placeholder="Buscar por nome ou telefone"
-          className="w-full min-h-11 rounded-lg border border-[#D9D6D0] bg-white pl-9 pr-3 text-base" />
+          className="w-full min-h-11 rounded-lg border border-[var(--cor-borda)] bg-white pl-9 pr-3 text-base" />
       </label>
 
       {!termo && (<>
       <div role="group" aria-label="Filas" className="flex flex-wrap gap-2">
         {FILAS.map(([id, nome]) => (
           <button key={id} type="button" aria-pressed={fila === id} onClick={() => { setFila(id); setLimite(POR_PAGINA); }}
-            className={`${botao} ${fila === id ? '!bg-[#5C3A22] !border-[#5C3A22] text-white' : ''}`}>
+            className={`${botao} ${fila === id ? '!bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white' : ''}`}>
             {nome} ({itens.filter((i) => i.fila === id).length})
           </button>
         ))}
@@ -74,9 +74,9 @@ export const HojeView: React.FC = () => {
       <div role="group" aria-label="Etapas" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {TODAS_SITUACOES.map((s) => (
           <button key={s} type="button" aria-pressed={etapa === s} onClick={() => { setEtapa(etapa === s ? null : s); setLimite(POR_PAGINA); }}
-            className={`text-left rounded-lg px-3 py-2 cursor-pointer border ${etapa === s ? 'border-[#5C3A22] bg-white' : 'border-transparent bg-[#F5F0EB]'}`}>
+            className={`text-left rounded-lg px-3 py-2 cursor-pointer border ${etapa === s ? 'border-[var(--cor-primaria)] bg-white' : 'border-transparent bg-[var(--cor-fundo-destaque)]'}`}>
             <span className="block text-xl font-semibold">{daFila.filter((i) => i.lead.situacao === s).length}</span>
-            <span className="text-sm text-[#6B5D52]">{s}</span>
+            <span className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{s}</span>
           </button>
         ))}
       </div>
@@ -85,18 +85,18 @@ export const HojeView: React.FC = () => {
 
       <AvisoRegistro registro={registro} onFeito={setRegistro} />
 
-      {visiveis.length === 0 && <p className="text-sm text-[#6B5D52]">{termo ? 'Nenhum lead encontrado com esse nome ou telefone.' : 'Nenhum lead nesta fila.'}</p>}
+      {visiveis.length === 0 && <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{termo ? 'Nenhum lead encontrado com esse nome ou telefone.' : 'Nenhum lead nesta fila.'}</p>}
 
       <ul className="space-y-2">
         {visiveis.slice(0, limite).map(({ lead, quando }) => {
           const telefone = (obterFichaPorLead(lead.id)?.telefone || '').replace(/\D/g, '');
           const perdido = lead.statusVenda === 'Perdido';
           return (
-            <li key={lead.id} className="bg-white border border-[#E5DDD5] rounded-xl p-3 sm:p-4 space-y-3">
+            <li key={lead.id} className="bg-white border border-[var(--cor-borda)] rounded-xl p-3 sm:p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <button type="button" onClick={() => abrirFichaLead(lead.id)} className="text-left min-w-0 cursor-pointer">
                   <span className="block font-semibold truncate">{lead.nome}</span>
-                  <span className="text-sm text-[#6B5D52]">
+                  <span className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">
                     {lead.situacao} · <span className={quando < hoje && !lead.arquivadoEm && !perdido ? 'text-rose-700 font-semibold' : ''}>
                       {perdido ? 'perdido' : lead.arquivadoEm ? 'arquivado' : quando === hoje ? 'hoje' : dataBr(quando)}
                     </span>
@@ -106,7 +106,7 @@ export const HojeView: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   {telefone.length >= 10 ? (
                     <a href={`https://wa.me/${telefone.length <= 11 ? '55' : ''}${telefone}`} target="_blank" rel="noreferrer"
-                      className="min-h-10 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[#5C3A22] text-white text-sm font-semibold">
+                      className="min-h-10 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--cor-primaria)] text-white text-sm font-semibold">
                       <MessageCircle className="w-4 h-4" /> WhatsApp
                     </a>
                   ) : (

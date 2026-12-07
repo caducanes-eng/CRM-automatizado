@@ -8,9 +8,9 @@ import { Lead, OrigemLead, SituacaoLead, TODAS_ORIGENS, TODAS_SITUACOES } from '
 import { semAcento, soDigitos } from '../utils/busca';
 import { dataDaProximaAcao, paraIso } from '../utils/jornada';
 
-const campo = 'block w-full min-h-11 rounded-lg border border-[#D9D6D0] bg-white px-3 text-base font-normal';
+const campo = 'block w-full min-h-11 rounded-lg border border-[var(--cor-borda)] bg-white px-3 text-base font-normal';
 const rotulo = 'block text-sm font-semibold space-y-1';
-const botao = 'min-h-11 px-4 rounded-lg border border-[#D9D6D0] bg-white text-sm font-semibold hover:border-[#5C3A22] cursor-pointer disabled:opacity-50';
+const botao = 'min-h-11 px-4 rounded-lg border border-[var(--cor-borda)] bg-white text-sm font-semibold hover:border-[var(--cor-primaria)] cursor-pointer disabled:opacity-50';
 const dataBr = (iso: string) => iso.slice(0, 10).split('-').reverse().join('/');
 
 export const CadastroRapidoView: React.FC = () => {
@@ -82,9 +82,9 @@ export const CadastroRapidoView: React.FC = () => {
   };
 
   return (
-    <div className="w-full p-4 sm:p-6 space-y-6 text-[#2A1D14]">
+    <div className="w-full p-4 sm:p-6 space-y-6 text-[var(--cor-texto)]">
       <div className="max-w-2xl mx-auto space-y-6">
-        <form onSubmit={salvar} className="bg-white border border-[#E5DDD5] rounded-xl p-4 sm:p-6 space-y-4">
+        <form onSubmit={salvar} className="bg-white border border-[var(--cor-borda)] rounded-xl p-4 sm:p-6 space-y-4">
           <h2 className="text-xl font-semibold">Novo lead</h2>
           <label className={rotulo}>
             <span>Nome</span>
@@ -125,7 +125,7 @@ export const CadastroRapidoView: React.FC = () => {
           </div>
 
           <details>
-            <summary className="text-sm font-semibold text-[#5C3A22] cursor-pointer">Valor e responsável</summary>
+            <summary className="text-sm font-semibold text-[var(--cor-primaria)] cursor-pointer">Valor e responsável</summary>
             <div className="grid sm:grid-cols-2 gap-4 pt-3">
               <label className={rotulo}>
                 <span>Possível valor (R$)</span>
@@ -141,14 +141,14 @@ export const CadastroRapidoView: React.FC = () => {
           </details>
 
           {repetido && (
-            <p className="text-sm bg-[#F5F0EB] rounded-lg p-3">
+            <p className="text-sm bg-[var(--cor-fundo-destaque)] rounded-lg p-3">
               Já existe <strong>{repetido.nome}</strong> ({repetido.situacao}).{' '}
               <button type="button" onClick={() => abrirFichaLead(repetido.id)} className="underline font-semibold cursor-pointer">Abrir ficha</button>
             </p>
           )}
           {erro && <p role="alert" className="text-sm font-semibold text-rose-700">{erro}</p>}
 
-          <button type="submit" disabled={salvando} className={`${botao} w-full !bg-[#5C3A22] !border-[#5C3A22] text-white`}>
+          <button type="submit" disabled={salvando} className={`${botao} w-full !bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white`}>
             {salvando ? 'Salvando...' : 'Salvar lead'}
           </button>
 
@@ -165,12 +165,12 @@ export const CadastroRapidoView: React.FC = () => {
         {recentes.length > 0 && (
           <section className="space-y-2">
             <h3 className="text-base font-semibold">Últimos cadastros</h3>
-            <ul className="bg-white border border-[#E5DDD5] rounded-xl divide-y divide-[#E5DDD5]">
+            <ul className="bg-white border border-[var(--cor-borda)] rounded-xl divide-y divide-[var(--cor-borda)]">
               {recentes.map((l) => (
                 <li key={l.id}>
-                  <button type="button" onClick={() => abrirFichaLead(l.id)} className="w-full flex flex-wrap justify-between gap-2 px-4 py-3 text-left cursor-pointer hover:bg-[#F5F0EB]">
+                  <button type="button" onClick={() => abrirFichaLead(l.id)} className="w-full flex flex-wrap justify-between gap-2 px-4 py-3 text-left cursor-pointer hover:bg-[var(--cor-fundo-destaque)]">
                     <span className="font-semibold">{l.nome}</span>
-                    <span className="text-sm text-[#6B5D52]">{l.situacao}, {dataBr(l.dataEntrada)}</span>
+                    <span className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{l.situacao}, {dataBr(l.dataEntrada)}</span>
                   </button>
                 </li>
               ))}

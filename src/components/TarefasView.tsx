@@ -10,8 +10,8 @@ import { AcoesLead, AvisoRegistro, botaoAcao, Registro } from './AcoesLead';
 
 type Quando = 'atrasados' | 'hoje' | 'proximos' | 'concluidas';
 const FILTROS: [Quando, string][] = [['atrasados', 'Atrasados'], ['hoje', 'Hoje'], ['proximos', 'Próximos'], ['concluidas', 'Concluídas']];
-const campo = 'block w-full min-h-11 rounded-lg border border-[#D9D6D0] bg-white px-3 text-base font-normal';
-const primario = `${botaoAcao} !bg-[#5C3A22] !border-[#5C3A22] text-white`;
+const campo = 'block w-full min-h-11 rounded-lg border border-[var(--cor-borda)] bg-white px-3 text-base font-normal';
+const primario = `${botaoAcao} !bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white`;
 
 interface Item {
   id: string;
@@ -96,11 +96,11 @@ export const TarefasView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto w-full p-4 sm:p-6 space-y-4 text-[#2A1D14]">
+    <div className="max-w-5xl mx-auto w-full p-4 sm:p-6 space-y-4 text-[var(--cor-texto)]">
       <div className="flex flex-wrap gap-2">
         <label className="relative block flex-1 min-w-56">
           <span className="sr-only">Buscar por paciente ou tarefa</span>
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B5D52]" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]" />
           <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar por paciente ou tarefa" className={`${campo} pl-9`} />
         </label>
         <button type="button" aria-expanded={abrirNova} onClick={() => setAbrirNova(!abrirNova)} className={primario}>
@@ -109,7 +109,7 @@ export const TarefasView: React.FC = () => {
       </div>
 
       {abrirNova && (
-        <form onSubmit={criar} className="bg-white border border-[#E5DDD5] rounded-xl p-4 grid sm:grid-cols-2 gap-4">
+        <form onSubmit={criar} className="bg-white border border-[var(--cor-borda)] rounded-xl p-4 grid sm:grid-cols-2 gap-4">
           <label className="text-sm font-semibold space-y-1 sm:col-span-2"><span>O que fazer</span>
             <input required autoFocus value={nova.titulo} onChange={(e) => setNova({ ...nova, titulo: e.target.value })} className={campo} />
           </label>
@@ -134,7 +134,7 @@ export const TarefasView: React.FC = () => {
         <div role="group" aria-label="Período" className="flex flex-wrap gap-2">
           {FILTROS.map(([id, nome]) => (
             <button key={id} type="button" aria-pressed={filtro === id} onClick={() => setFiltro(id)}
-              className={`${botaoAcao} ${filtro === id ? '!bg-[#5C3A22] !border-[#5C3A22] text-white' : ''}`}>
+              className={`${botaoAcao} ${filtro === id ? '!bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white' : ''}`}>
               {nome} ({itens.filter((i) => i.grupo === id).length})
             </button>
           ))}
@@ -143,22 +143,22 @@ export const TarefasView: React.FC = () => {
 
       <AvisoRegistro registro={registro} onFeito={setRegistro} />
 
-      {visiveis.length === 0 && <p className="text-sm text-[#6B5D52]">{termo ? 'Nada encontrado.' : 'Nada neste período.'}</p>}
+      {visiveis.length === 0 && <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{termo ? 'Nada encontrado.' : 'Nada neste período.'}</p>}
 
       <ul className="space-y-2">
         {visiveis.map(({ id, data, hora, lead, tarefa, grupo }) => (
-          <li key={id} className="bg-white border border-[#E5DDD5] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <li key={id} className="bg-white border border-[var(--cor-borda)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-4 min-w-0">
               <div className="w-20 shrink-0 text-sm">
                 <span className={`block font-semibold ${grupo === 'atrasados' ? 'text-rose-700' : ''}`}>{data === hoje ? 'Hoje' : formatarDataBR(data).slice(0, 5)}</span>
-                <span className="text-[#6B5D52]">{hora}</span>
+                <span className="text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{hora}</span>
               </div>
               <div className="min-w-0">
-                <p className={`font-semibold ${tarefa?.status === 'concluida' ? 'line-through text-[#6B5D52]' : ''}`}>
+                <p className={`font-semibold ${tarefa?.status === 'concluida' ? 'line-through text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]' : ''}`}>
                   {tarefa ? tarefa.titulo : lead!.situacao === 'Consulta agendada' ? 'Consulta' : 'Procedimento'}
                 </p>
                 {lead && <button type="button" onClick={() => abrirFichaLead(lead.id)} className="text-sm underline cursor-pointer">{lead.nome}</button>}
-                {tarefa?.descricao && <p className="text-sm text-[#6B5D52]">{tarefa.descricao}</p>}
+                {tarefa?.descricao && <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{tarefa.descricao}</p>}
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -176,7 +176,7 @@ export const TarefasView: React.FC = () => {
                   )}
                 </>
               ) : grupo === 'proximos' ? (
-                <span className="text-sm text-[#6B5D52]">{lead!.statusConfirmacaoAgendamento || 'Agendada'}</span>
+                <span className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{lead!.statusConfirmacaoAgendamento || 'Agendada'}</span>
               ) : (
                 <AcoesLead lead={lead!} onRegistro={setRegistro} />
               )}

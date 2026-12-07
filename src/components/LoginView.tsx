@@ -4,9 +4,8 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
+import { LinhasFluidas } from './LinhasFluidas';
 import { useAuth } from '../context/AuthContext';
-
-const JORNADA = ['Captação', 'Negociação', 'Consulta', 'Procedimento', 'Retorno'];
 
 export const LoginView: React.FC = () => {
   const {
@@ -36,23 +35,19 @@ export const LoginView: React.FC = () => {
   };
 
   return (
-    <div id="tela-login-crm" className="min-h-screen grid lg:grid-cols-2 bg-white text-[#2A1D14]">
-      <aside className="hidden lg:flex flex-col justify-center gap-10 bg-[#3B2617] text-[#F6EFE8] p-16">
-        <h2 className="text-4xl leading-tight max-w-sm">Cada paciente no passo certo.</h2>
-        <ol className="space-y-2">
-          {JORNADA.map((etapa, i) => (
-            <li key={etapa} style={{ width: `${100 - i * 13}%` }} className="rounded-md bg-white/10 px-4 py-3 text-sm font-medium">
-              {etapa}
-            </li>
-          ))}
-        </ol>
-      </aside>
+    <div id="tela-login-crm" className="relative min-h-screen overflow-hidden bg-[#651424] text-[#2B1112]">
+      <LinhasFluidas cor="#FF5825" opacidade={0.5} />
+      <div className="relative min-h-screen max-w-6xl mx-auto grid content-center gap-10 p-6 lg:grid-cols-[1fr_24rem] lg:items-center">
+        <div className="text-white space-y-4">
+          <p className="text-5xl sm:text-7xl font-extrabold tracking-tight">OXY<span className="font-light">.crm</span></p>
+          <p className="text-lg sm:text-2xl font-light max-w-md">Cada paciente no passo certo.</p>
+          <p className="text-sm font-medium text-[#F3E9E7]">OXY Interclinics</p>
+        </div>
 
-      <main className="flex items-center justify-center p-6">
-        <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-5">
+        <form onSubmit={handleSubmit} className="w-full rounded-2xl bg-white p-6 sm:p-8 space-y-5 shadow-2xl">
           <div className="space-y-2">
-            <h1 className="text-3xl">Entrar no OXY.crm</h1>
-            <p className="text-sm text-[#6B5D52]">Use o e-mail e a senha que o gestor da clínica liberou.</p>
+            <h1 className="text-2xl font-bold">Entrar</h1>
+            <p className="text-sm text-[#7A5F62]">Use o e-mail e a senha que o gestor da clínica liberou.</p>
           </div>
 
           {erroAuth && (
@@ -66,7 +61,7 @@ export const LoginView: React.FC = () => {
             <span>E-mail</span>
             <input id="input-login" type="email" required autoComplete="username" value={loginInput}
               onChange={(e) => { setLoginInput(e.target.value); if (erroAuth) limparErro(); }}
-              className="w-full h-12 px-3.5 text-base rounded-lg border border-[#D9D6D0] bg-white focus:border-[#5C3A22] font-normal" />
+              className="w-full h-12 px-3.5 text-base rounded-lg border border-[#E6DCD9] bg-white focus:border-[#651424] font-normal" />
           </label>
 
           <div className="space-y-1.5">
@@ -74,20 +69,20 @@ export const LoginView: React.FC = () => {
             <div className="relative">
               <input id="input-senha" type={mostrarSenha ? 'text' : 'password'} required autoComplete="current-password" value={senhaInput}
                 onChange={(e) => { setSenhaInput(e.target.value); if (erroAuth) limparErro(); }}
-                className="w-full h-12 px-3.5 text-base rounded-lg border border-[#D9D6D0] bg-white focus:border-[#5C3A22] pr-12" />
+                className="w-full h-12 px-3.5 text-base rounded-lg border border-[#E6DCD9] bg-white focus:border-[#651424] pr-12" />
               <button type="button" onClick={() => setMostrarSenha(!mostrarSenha)} aria-label={mostrarSenha ? 'Ocultar senha' : 'Ver senha'}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-[#6B5D52] cursor-pointer">
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-[#7A5F62] cursor-pointer">
                 {mostrarSenha ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
           </div>
 
           <button id="btn-submeter-login" type="submit" disabled={isLoading || !loginInput.trim() || !senhaInput}
-            className="w-full h-12 rounded-lg bg-[#5C3A22] hover:bg-[#472C19] text-white font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+            className="w-full h-12 rounded-lg bg-[#651424] hover:bg-[#4C0F1B] text-white font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
             {isLoading ? 'Entrando...' : 'Entrar'}
           </button>
         </form>
-      </main>
+      </div>
     </div>
   );
 };

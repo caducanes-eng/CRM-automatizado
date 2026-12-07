@@ -1,3 +1,4 @@
+import { LinhasFluidas } from './LinhasFluidas';
 import React, { useState } from 'react';
 import {
   UserPlus,
@@ -204,6 +205,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           isOpenMobile ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
+        <LinhasFluidas cor={c.corNavAtivoBorda} opacidade={0.16} className="-z-10" />
         {/* TOPO: LOGO / IDENTIDADE DA CLÍNICA */}
         <div
           id="sidebar-brand"

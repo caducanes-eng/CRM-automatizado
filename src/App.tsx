@@ -12,6 +12,7 @@ import { LoginView } from './components/LoginView';
 import { Sidebar, navigationItems } from './components/Sidebar';
 import { Header } from './components/Header';
 import { PlaceholderView } from './components/PlaceholderView';
+import { LinhasFluidas } from './components/LinhasFluidas';
 import { HojeView } from './components/HojeView';
 import { CadastroRapidoView } from './components/CadastroRapidoView';
 import { TarefasView } from './components/TarefasView';
@@ -61,16 +62,9 @@ export default function App() {
   // 1. Tela de Carregamento Inicial
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center text-[#0F172A] space-y-3 font-sans">
-        <div className="w-12 h-12 rounded-xl bg-[#0F172A] text-white flex items-center justify-center font-bold text-xl shadow-md animate-pulse">
-          CRM
-        </div>
-        <div className="text-center space-y-1">
-          <p className="text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-            SISTEMA CRM DE GESTÃO
-          </p>
-          <p className="text-[11px] text-[#64748B]">Carregando ambiente seguro...</p>
-        </div>
+      <div className="relative min-h-screen overflow-hidden bg-[#651424] text-white flex items-center justify-center">
+        <LinhasFluidas cor="#FF5825" opacidade={0.45} />
+        <p role="status" className="relative text-3xl font-bold">OXY.crm</p>
       </div>
     );
   }
@@ -199,9 +193,12 @@ export default function App() {
           onNavigateToSection={(id) => setActiveSection(id)}
         />
 
-        <main id="main-content-scroll" className="flex-1 overflow-y-auto bg-[#F8F7F4]/40">
-          {renderSectionContent()}
-        </main>
+        <div className="relative flex-1 min-h-0 bg-[#FCFBF9]">
+          <LinhasFluidas opacidade={0.1} />
+          <main id="main-content-scroll" className="relative h-full overflow-y-auto">
+            {renderSectionContent()}
+          </main>
+        </div>
       </div>
 
       {/* Modal Global da Ficha do Lead */}

@@ -14,8 +14,8 @@ import { dataDaProximaAcao, paraIso } from '../utils/jornada';
 import { soDigitos } from '../utils/busca';
 import { AcoesLead, AvisoRegistro, botaoAcao, Registro } from './AcoesLead';
 
-const campo = 'block w-full min-h-11 rounded-lg border border-[#D9D6D0] bg-white px-3 text-base font-normal disabled:bg-[#F5F0EB]';
-const primario = `${botaoAcao} !bg-[#5C3A22] !border-[#5C3A22] text-white`;
+const campo = 'block w-full min-h-11 rounded-lg border border-[var(--cor-borda)] bg-white px-3 text-base font-normal disabled:bg-[var(--cor-fundo-destaque)]';
+const primario = `${botaoAcao} !bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white`;
 const JORNADA: [SituacaoLead, string][] = [
   ['Em captação', 'Captação'], ['Em negociação', 'Negociação'], ['Consulta agendada', 'Consulta'],
   ['Pós consulta', 'Pós consulta'], ['Procedimento agendado', 'Procedimento'], ['Pós procedimento', 'Pós proced.'],
@@ -180,14 +180,14 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-[#2A1D14]/50" onMouseDown={(e) => e.target === e.currentTarget && fechar()}>
+    <div className="fixed inset-0 z-50 flex justify-end bg-[var(--cor-texto)]/50" onMouseDown={(e) => e.target === e.currentTarget && fechar()}>
       <div role="dialog" aria-modal="true" aria-label={`Ficha de ${lead.nome}`}
-        className="relative w-full max-w-2xl h-full flex flex-col bg-[#FCFBF9] text-[#2A1D14] shadow-2xl">
-        <header className="shrink-0 bg-white border-b border-[#E5DDD5] px-4 sm:px-6 pt-4 space-y-3">
+        className="relative w-full max-w-2xl h-full flex flex-col bg-[#FCFBF9] text-[var(--cor-texto)] shadow-2xl">
+        <header className="shrink-0 bg-white border-b border-[var(--cor-borda)] px-4 sm:px-6 pt-4 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="text-2xl font-semibold break-words">{lead.nome}</h2>
-              <p className="text-sm text-[#6B5D52]">
+              <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">
                 {lead.arquivadoEm ? 'Arquivado' : lead.statusVenda}{lead.interesse ? `, interesse em ${lead.interesse}` : ''}
               </p>
             </div>
@@ -197,8 +197,8 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
           <ol aria-label="Jornada do paciente" className="grid grid-cols-6 gap-1">
             {JORNADA.map(([s, curto], i) => (
               <li key={s} aria-current={i === posicao ? 'step' : undefined} className="min-w-0">
-                <span className={`block h-1.5 rounded-full ${posicao >= 0 && i <= posicao ? 'bg-[#5C3A22]' : 'bg-[#E5DDD5]'}`} />
-                <span className={`block truncate text-xs pt-1 ${i === posicao ? 'font-semibold' : 'text-[#6B5D52] max-sm:invisible'}`}>{curto}</span>
+                <span className={`block h-1.5 rounded-full ${posicao >= 0 && i <= posicao ? 'bg-[var(--cor-primaria)]' : 'bg-[var(--cor-borda)]'}`} />
+                <span className={`block truncate text-xs pt-1 ${i === posicao ? 'font-semibold' : 'text-[color-mix(in_srgb,var(--cor-texto)_68%,white)] max-sm:invisible'}`}>{curto}</span>
               </li>
             ))}
           </ol>
@@ -206,7 +206,7 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
           <div role="tablist" className="flex gap-5">
             {([['dados', 'Dados'], ['compras', `Compras (${compras.length})`], ['tarefas', `Tarefas (${tarefas.length})`]] as const).map(([k, nome]) => (
               <button key={k} role="tab" aria-selected={aba === k} type="button" onClick={() => setAba(k)}
-                className={`pb-2 text-sm font-semibold border-b-2 cursor-pointer ${aba === k ? 'border-[#5C3A22]' : 'border-transparent text-[#6B5D52]'}`}>
+                className={`pb-2 text-sm font-semibold border-b-2 cursor-pointer ${aba === k ? 'border-[var(--cor-primaria)]' : 'border-transparent text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]'}`}>
                 {nome}
               </button>
             ))}
@@ -214,10 +214,10 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
         </header>
 
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3">
-          <section className="rounded-xl bg-[#F5F0EB] p-4 space-y-3">
+          <section className="rounded-xl bg-[var(--cor-fundo-destaque)] p-4 space-y-3">
             <div>
               <h3 className="text-lg font-semibold">{encerrado ? 'Fora da fila de contato' : posicao < 0 ? lead.situacao : 'Próximo passo'}</h3>
-              <p className="text-sm text-[#6B5D52]">
+              <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">
                 {encerrado
                   ? lead.motivoPerda || 'Reabra para voltar a acompanhar.'
                   : `${quando === hoje ? 'Hoje' : `${quando < hoje ? 'Atrasado desde' : 'Em'} ${formatarDataBR(quando)}`}${
@@ -267,7 +267,7 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
                         <button type="button" onClick={() => confirmarPresenca('Remarcada')} className={botaoAcao}>Pediu para remarcar</button>
                         <button type="button" onClick={() => confirmarPresenca('Cancelada')} className={botaoAcao}>Cancelou</button>
                       </div>
-                      <p className="text-sm text-[#6B5D52]">
+                      <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">
                         {lead.lembrete24hEnviado ? `Lembrete enviado em ${lead.dataEnvioLembrete24h || 'data não registrada'}.` : 'Lembrete ainda não enviado.'}
                       </p>
                     </div>
@@ -293,7 +293,7 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
                   <select {...ligar('responsavel')}>{opcoesEquipe(v('responsavel')).map((n) => <option key={n}>{n}</option>)}</select>
                 </Campo>
                 {procedimento && (
-                  <p className="text-sm text-[#6B5D52] self-end">
+                  <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)] self-end">
                     Tabela: {formatarMoeda(procedimento.valor)}{procedimento.formatosPagamento ? `, ${procedimento.formatosPagamento}` : ''}
                   </p>
                 )}
@@ -303,8 +303,8 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
                 <textarea rows={4} aria-label="Observações" {...ligar('observacoes')} className={`${campo} sm:col-span-2 py-2`} />
               </Secao>
 
-              <details className="border-t border-[#E5DDD5] pt-4">
-                <summary className="text-sm font-semibold text-[#5C3A22] cursor-pointer">Corrigir etapa ou status</summary>
+              <details className="border-t border-[var(--cor-borda)] pt-4">
+                <summary className="text-sm font-semibold text-[var(--cor-primaria)] cursor-pointer">Corrigir etapa ou status</summary>
                 <div className="grid sm:grid-cols-2 gap-4 pt-3">
                   <Campo rotulo="Etapa">
                     <select {...ligar('situacao')}>{TODAS_SITUACOES.map((s) => <option key={s}>{s}</option>)}</select>
@@ -341,7 +341,7 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
         </div>
 
         {alterados.length > 0 && !confirmar && (
-          <footer className="shrink-0 bg-white border-t border-[#E5DDD5] px-4 sm:px-6 py-3 flex justify-end gap-2">
+          <footer className="shrink-0 bg-white border-t border-[var(--cor-borda)] px-4 sm:px-6 py-3 flex justify-end gap-2">
             <button type="button" onClick={() => setRascunho({})} className={botaoAcao}>Descartar</button>
             <button type="submit" form="form-ficha" disabled={salvando} onClick={() => setAba('dados')} className={primario}>
               {salvando ? 'Salvando...' : 'Salvar alterações'}
@@ -379,12 +379,12 @@ const Compras: React.FC<{ leadId: string; compras: ReturnType<ReturnType<typeof 
     const [remover, setRemover] = useState<string | null>(null);
     return (
       <div className="space-y-4">
-        <p className="text-sm text-[#6B5D52]">Total realizado: <strong className="text-lg text-[#2A1D14]">{formatarMoeda(total)}</strong></p>
-        <ul className="bg-white border border-[#E5DDD5] rounded-xl divide-y divide-[#E5DDD5]">
-          {compras.length === 0 && <li className="p-4 text-sm text-[#6B5D52]">Nenhuma compra. Lance a primeira abaixo.</li>}
+        <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">Total realizado: <strong className="text-lg text-[var(--cor-texto)]">{formatarMoeda(total)}</strong></p>
+        <ul className="bg-white border border-[var(--cor-borda)] rounded-xl divide-y divide-[var(--cor-borda)]">
+          {compras.length === 0 && <li className="p-4 text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">Nenhuma compra. Lance a primeira abaixo.</li>}
           {compras.map((c) => (
             <li key={c.id} className="p-4 flex flex-wrap items-center justify-between gap-2">
-              <span><span className="block font-semibold">{c.procedimento}</span><span className="text-sm text-[#6B5D52]">{formatarDataBR(c.data)}</span></span>
+              <span><span className="block font-semibold">{c.procedimento}</span><span className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{formatarDataBR(c.data)}</span></span>
               <span className="flex items-center gap-3">
                 <strong>{formatarMoeda(c.valor)}</strong>
                 {podeExcluir && (
@@ -435,13 +435,13 @@ const Tarefas: React.FC<{ lead: Lead; tarefas: ReturnType<typeof useCrm>['tarefa
     const [remover, setRemover] = useState<string | null>(null);
     return (
       <div className="space-y-4">
-        <ul className="bg-white border border-[#E5DDD5] rounded-xl divide-y divide-[#E5DDD5]">
-          {tarefas.length === 0 && <li className="p-4 text-sm text-[#6B5D52]">Nenhuma tarefa. Agende a primeira abaixo.</li>}
+        <ul className="bg-white border border-[var(--cor-borda)] rounded-xl divide-y divide-[var(--cor-borda)]">
+          {tarefas.length === 0 && <li className="p-4 text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">Nenhuma tarefa. Agende a primeira abaixo.</li>}
           {tarefas.map((t) => (
             <li key={t.id} className="p-4 flex flex-wrap items-center justify-between gap-2">
               <span className="min-w-0">
-                <span className={`block font-semibold ${t.status === 'concluida' ? 'line-through text-[#6B5D52]' : ''}`}>{t.titulo}</span>
-                <span className="text-sm text-[#6B5D52]">{formatarDataBR(t.dataAgendada)}{t.horaAgendada ? ` às ${t.horaAgendada}` : ''}</span>
+                <span className={`block font-semibold ${t.status === 'concluida' ? 'line-through text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]' : ''}`}>{t.titulo}</span>
+                <span className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{formatarDataBR(t.dataAgendada)}{t.horaAgendada ? ` às ${t.horaAgendada}` : ''}</span>
                 {t.descricao && <span className="block text-sm">{t.descricao}</span>}
               </span>
               <span className="flex items-center gap-3">

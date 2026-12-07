@@ -3,7 +3,7 @@ import { useCrm } from '../context/CrmContext';
 import { AtualizarLeadPayload, Lead, MOTIVOS_PERDA_PADRAO } from '../types';
 import { aplicarResultado, dataDaProximaAcao, paraIso, pedeData, Resultado, resultadosPossiveis, ROTULOS } from '../utils/jornada';
 
-export const botaoAcao = 'min-h-10 px-3 rounded-lg border border-[#D9D6D0] bg-white text-sm font-semibold hover:border-[#5C3A22] cursor-pointer disabled:opacity-50';
+export const botaoAcao = 'min-h-10 px-3 rounded-lg border border-[var(--cor-borda)] bg-white text-sm font-semibold hover:border-[var(--cor-primaria)] cursor-pointer disabled:opacity-50';
 
 export interface Registro {
   mensagem: string;
@@ -61,7 +61,7 @@ export const AcoesLead: React.FC<{ lead: Lead; onRegistro: (r: Registro) => void
         </button>
       ))}
       {pendente && (
-        <form className="basis-full flex flex-wrap items-end gap-2 border-t border-[#E5DDD5] pt-3"
+        <form className="basis-full flex flex-wrap items-end gap-2 border-t border-[var(--cor-borda)] pt-3"
           onSubmit={(e) => { e.preventDefault(); gravar(pendente, pendente === 'recusou' ? { motivo: valor } : { data: valor }); }}>
           <label className="text-sm font-semibold space-y-1">
             <span className="block">{pendente === 'recusou' ? 'Motivo' : 'Data marcada'}</span>
@@ -74,7 +74,7 @@ export const AcoesLead: React.FC<{ lead: Lead; onRegistro: (r: Registro) => void
               <input type="date" required min={hoje} value={valor} onChange={(e) => setValor(e.target.value)} className={`${botaoAcao} font-normal`} />
             )}
           </label>
-          <button type="submit" disabled={salvando} className={`${botaoAcao} !bg-[#5C3A22] !border-[#5C3A22] text-white`}>Salvar</button>
+          <button type="submit" disabled={salvando} className={`${botaoAcao} !bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white`}>Salvar</button>
           <button type="button" onClick={() => setPendente(null)} className={botaoAcao}>Cancelar</button>
         </form>
       )}
