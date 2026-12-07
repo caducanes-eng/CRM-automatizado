@@ -359,7 +359,7 @@ export const ControleAcessosView: React.FC = () => {
                 <h2 className="text-base sm:text-lg font-bold text-[#0B1F3A]">
                   Equipe & Acessos — {empresaAtiva?.nome || config.nomeEmpresa}
                 </h2>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
                   Unidade Exclusiva
                 </span>
               </div>
@@ -501,7 +501,7 @@ export const ControleAcessosView: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <h3 className="text-base font-bold text-[#0B1F3A] truncate">{user.nome}</h3>
                       {isEu && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200 shrink-0">
+                        <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200 shrink-0">
                           Você
                         </span>
                       )}
@@ -536,7 +536,7 @@ export const ControleAcessosView: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-slate-500 truncate">
                     <span className="font-semibold text-slate-700">Login:</span>
-                    <span className="truncate text-slate-600 font-mono">
+                    <span className="truncate text-slate-600 ">
                       {user.login ? `${user.login} (${user.email})` : user.email}
                     </span>
                   </div>
@@ -568,7 +568,7 @@ export const ControleAcessosView: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-500">Nível de Acesso:</span>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                       user.role === 'GESTOR'
                         ? 'bg-[#0B1F3A] text-[#B8960C] border border-[#B8960C]/30'
                         : user.role === 'MEDICO'
@@ -591,52 +591,52 @@ export const ControleAcessosView: React.FC = () => {
                 {/* Badges de permissões ativas */}
                 <div className="flex flex-wrap gap-1 pt-1">
                   {user.permissoes.podeCadastrarLeads && (
-                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">
                       Cadastro Rápido
                     </span>
                   )}
                   {user.permissoes.podeAcessarEmCaptacao && (
-                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">
                       Em Captação
                     </span>
                   )}
                   {user.permissoes.podeAcessarPosConsulta && (
-                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">
                       Pós Consulta
                     </span>
                   )}
                   {user.permissoes.podeAcessarProcedimentoAgendado && (
-                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">
                       Procedimento Agendado
                     </span>
                   )}
                   {user.permissoes.podeAcessarPosProcedimento && (
-                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">
                       Pós Procedimento
                     </span>
                   )}
                   {user.permissoes.podeAcessarReativacao && (
-                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">
                       Reativação
                     </span>
                   )}
                   {user.permissoes.podeAcessarNutricao && (
-                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">
+                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">
                       Nutrição
                     </span>
                   )}
                   {user.permissoes.podeAcessarHistoricoCompras && (
-                    <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-semibold border border-emerald-200">
+                    <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
                       Histórico Compras
                     </span>
                   )}
                   {user.permissoes.podeAcessarKpisComissao && (
-                    <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-900 text-[10px] font-bold border border-amber-200">
+                    <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">
                       Comissão & KPIs
                     </span>
                   )}
                   {user.permissoes.podeAcessarControleAcessos && (
-                    <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-900 text-[10px] font-bold border border-amber-200">
+                    <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">
                       Controle Acessos
                     </span>
                   )}
@@ -825,7 +825,7 @@ export const ControleAcessosView: React.FC = () => {
                       placeholder="Ex: cadu, gestao, mariana"
                       value={formData.login}
                       onChange={(e) => setFormData({ ...formData, login: e.target.value })}
-                      className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0B1F3A] focus:outline-hidden font-mono"
+                      className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0B1F3A] focus:outline-hidden "
                     />
                   </div>
 
@@ -838,7 +838,7 @@ export const ControleAcessosView: React.FC = () => {
                       placeholder="Ex: nome@suaclinica.com.br"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0B1F3A] focus:outline-hidden font-mono"
+                      className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0B1F3A] focus:outline-hidden "
                     />
                   </div>
 
@@ -906,7 +906,7 @@ export const ControleAcessosView: React.FC = () => {
                           <p className="text-xs font-bold text-[#0B1F3A]">{preset.titulo}</p>
                           {isSelected && <CheckCircle2 className="w-4 h-4 text-[#0B1F3A]" />}
                         </div>
-                        <p className="text-[11px] text-slate-500 mt-1 leading-snug">{preset.desc}</p>
+                        <p className="text-xs text-slate-500 mt-1 leading-snug">{preset.desc}</p>
                       </button>
                     );
                   })}
@@ -921,7 +921,7 @@ export const ControleAcessosView: React.FC = () => {
                     <h4 className="text-sm font-bold text-[#0B1F3A]">3. Permissões Granulares por Módulo</h4>
                   </div>
                   {formData.role === 'PERSONALIZADO' && (
-                    <span className="text-[11px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                    <span className="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
                       Personalizado
                     </span>
                   )}
@@ -937,7 +937,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-slate-800">Cadastro Rápido de Leads</p>
-                      <p className="text-[11px] text-slate-500">Permite criar novos leads e fichas</p>
+                      <p className="text-xs text-slate-500">Permite criar novos leads e fichas</p>
                     </div>
                   </label>
 
@@ -950,7 +950,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-slate-800">Em Captação (Cadência Inicial)</p>
-                      <p className="text-[11px] text-slate-500">Cadência de 5 contatos para novos contatos</p>
+                      <p className="text-xs text-slate-500">Cadência de 5 contatos para novos contatos</p>
                     </div>
                   </label>
 
@@ -963,7 +963,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-slate-800">Pós Consulta (Cadência Avaliação)</p>
-                      <p className="text-[11px] text-slate-500">Acompanhamento de orçamentos</p>
+                      <p className="text-xs text-slate-500">Acompanhamento de orçamentos</p>
                     </div>
                   </label>
 
@@ -976,7 +976,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-slate-800">Procedimento Agendado</p>
-                      <p className="text-[11px] text-slate-500">Gestão e lembretes de procedimentos</p>
+                      <p className="text-xs text-slate-500">Gestão e lembretes de procedimentos</p>
                     </div>
                   </label>
 
@@ -989,7 +989,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-slate-800">Pós Procedimento (Retornos)</p>
-                      <p className="text-[11px] text-slate-500">Acompanhamento pós-tratamento</p>
+                      <p className="text-xs text-slate-500">Acompanhamento pós-tratamento</p>
                     </div>
                   </label>
 
@@ -1002,7 +1002,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-slate-800">Reativação de Clientes</p>
-                      <p className="text-[11px] text-slate-500">Resgate de leads inativos</p>
+                      <p className="text-xs text-slate-500">Resgate de leads inativos</p>
                     </div>
                   </label>
 
@@ -1015,7 +1015,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-slate-800">Nutrição & Transmissão VIP</p>
-                      <p className="text-[11px] text-slate-500">Gestão de leads em listas de conteúdo</p>
+                      <p className="text-xs text-slate-500">Gestão de leads em listas de conteúdo</p>
                     </div>
                   </label>
 
@@ -1028,7 +1028,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-slate-800">Histórico de Compras</p>
-                      <p className="text-[11px] text-slate-500">Visualizar faturamento e compras de leads</p>
+                      <p className="text-xs text-slate-500">Visualizar faturamento e compras de leads</p>
                     </div>
                   </label>
 
@@ -1041,7 +1041,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-bold text-amber-950">Comissão & KPIs (BON-001)</p>
-                      <p className="text-[11px] text-amber-800">Cálculo de metas, travas de segurança e bonificação</p>
+                      <p className="text-xs text-amber-800">Cálculo de metas, travas de segurança e bonificação</p>
                     </div>
                   </label>
 
@@ -1054,7 +1054,7 @@ export const ControleAcessosView: React.FC = () => {
                     />
                     <div>
                       <p className="font-semibold text-amber-900 font-bold">Controle de Acessos</p>
-                      <p className="text-[11px] text-slate-500">Exclusivo do Gestor Geral</p>
+                      <p className="text-xs text-slate-500">Exclusivo do Gestor Geral</p>
                     </div>
                   </label>
                 </div>

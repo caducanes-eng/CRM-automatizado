@@ -63,7 +63,7 @@
 /* Cabeçalho de tabela oficial de alto contraste: fundo escuro estrutural #1A1A1A e texto branco #FFFFFF */
 .tabela-ar-thead,
 .tabela-ar-thead th {
-  background-color: #5C3A22 !important;
+  background-color: var(--cor-primaria) !important;
   color: #FFFFFF !important;
 }
 

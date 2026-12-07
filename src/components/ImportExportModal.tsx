@@ -646,22 +646,22 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
   return (
     <div
       id="modal-import-export-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#1A1A1A]/70 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[var(--cor-texto)]/70 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150"
     >
       <div
         id="modal-import-export-container"
-        className="bg-white border border-[#D9D6D0] rounded-sm shadow-xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150 text-[#1A1A1A]"
+        className="bg-white border border-[var(--cor-borda)] rounded-lg shadow-xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150 text-[var(--cor-texto)]"
       >
         {/* Header do Modal */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[#D9D6D0] bg-[#FAF8F5]">
-          <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-[#1A1A1A]">
+        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[var(--cor-borda)] bg-[#FAF8F5]">
+          <h3 className="text-sm sm:text-base font-bold  tracking-wide text-[var(--cor-texto)]">
             Importar e Exportar Pacientes
           </h3>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-sm text-[#6E6E6E] hover:text-[#1A1A1A] hover:bg-[#F2EFEA] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#6E6E6E] hover:text-[var(--cor-texto)] hover:bg-[var(--cor-fundo-destaque)] transition-colors cursor-pointer"
             aria-label="Fechar"
           >
             <X className="w-5 h-5" />
@@ -669,20 +669,20 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
         </div>
 
         {/* Abas de Navegação */}
-        <div className="flex border-b border-[#D9D6D0] bg-[#F2EFEA]/40 px-4 sm:px-6 gap-2">
+        <div className="flex border-b border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/40 px-4 sm:px-6 gap-2">
           {/* Aba 1: Exportar */}
           <button
             type="button"
             onClick={() => setActiveTab('exportar')}
-            className={`py-3 px-3.5 text-xs font-bold uppercase tracking-wider border-b-2 flex items-center gap-2 transition-all cursor-pointer ${
+            className={`py-3 px-3.5 text-xs font-bold   border-b-2 flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'exportar'
-                ? 'border-[#5C3A22] text-[#5C3A22] bg-white font-extrabold'
-                : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A]'
+                ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-white font-extrabold'
+                : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)]'
             }`}
           >
             <Download className="w-4 h-4" />
             <span>1. Exportar Clientes</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-xs bg-[#EAE6DF] text-[#1A1A1A] font-mono">
+            <span className="text-xs px-1.5 py-0.2 rounded-lg bg-[#EAE6DF] text-[var(--cor-texto)] ">
               {leads.length}
             </span>
           </button>
@@ -691,10 +691,10 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('importar')}
-            className={`py-3 px-3.5 text-xs font-bold uppercase tracking-wider border-b-2 flex items-center gap-2 transition-all cursor-pointer ${
+            className={`py-3 px-3.5 text-xs font-bold   border-b-2 flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'importar'
-                ? 'border-[#5C3A22] text-[#5C3A22] bg-white font-extrabold'
-                : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A]'
+                ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-white font-extrabold'
+                : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)]'
             }`}
           >
             <Upload className="w-4 h-4" />
@@ -705,10 +705,10 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('modelo')}
-            className={`py-3 px-3.5 text-xs font-bold uppercase tracking-wider border-b-2 flex items-center gap-2 transition-all cursor-pointer ${
+            className={`py-3 px-3.5 text-xs font-bold   border-b-2 flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'modelo'
-                ? 'border-[#5C3A22] text-[#5C3A22] bg-white font-extrabold'
-                : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A]'
+                ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-white font-extrabold'
+                : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)]'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -725,7 +725,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
             <div className="space-y-6 animate-in fade-in duration-150">
               {/* Feedback de sucesso */}
               {feedbackExportado && (
-                <div className="p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-sm text-xs font-semibold flex items-center gap-2 animate-in fade-in">
+                <div className="p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-lg text-xs font-semibold flex items-center gap-2 animate-in fade-in">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{feedbackExportado}</span>
                 </div>
@@ -733,13 +733,13 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Escopo de Pacientes */}
-                <div className="p-4 rounded-sm border border-[#D9D6D0] bg-[#FAF8F5] space-y-3">
-                  <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
+                <div className="p-4 rounded-lg border border-[var(--cor-borda)] bg-[#FAF8F5] space-y-3">
+                  <label className="text-xs font-bold text-[var(--cor-texto)]   block">
                     1. Selecione quais pacientes exportar:
                   </label>
 
                   <div className="space-y-2">
-                    <label className="flex items-center gap-2.5 text-xs text-[#1A1A1A] cursor-pointer p-2 rounded-sm hover:bg-[#F2EFEA]">
+                    <label className="flex items-center gap-2.5 text-xs text-[var(--cor-texto)] cursor-pointer p-2 rounded-lg hover:bg-[var(--cor-fundo-destaque)]">
                       <input
                         type="radio"
                         name="exportarEscopo"
@@ -750,13 +750,13 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                       />
                       <div className="flex-1">
                         <span className="font-bold block">Todos os pacientes cadastrados</span>
-                        <span className="text-[11px] text-[#6E6E6E]">
+                        <span className="text-xs text-[#6E6E6E]">
                           Total completo de <strong>{leads.length}</strong> pacientes na base
                         </span>
                       </div>
                     </label>
 
-                    <label className="flex items-center gap-2.5 text-xs text-[#1A1A1A] cursor-pointer p-2 rounded-sm hover:bg-[#F2EFEA]">
+                    <label className="flex items-center gap-2.5 text-xs text-[var(--cor-texto)] cursor-pointer p-2 rounded-lg hover:bg-[var(--cor-fundo-destaque)]">
                       <input
                         type="radio"
                         name="exportarEscopo"
@@ -767,7 +767,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                       />
                       <div className="flex-1">
                         <span className="font-bold block">Apenas pacientes filtrados na tabela</span>
-                        <span className="text-[11px] text-[#6E6E6E]">
+                        <span className="text-xs text-[#6E6E6E]">
                           Total atual de <strong>{leadsFiltrados?.length || leads.length}</strong> pacientes filtrados
                         </span>
                       </div>
@@ -776,13 +776,13 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                 </div>
 
                 {/* Formato do Arquivo */}
-                <div className="p-4 rounded-sm border border-[#D9D6D0] bg-[#FAF8F5] space-y-3">
-                  <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
+                <div className="p-4 rounded-lg border border-[var(--cor-borda)] bg-[#FAF8F5] space-y-3">
+                  <label className="text-xs font-bold text-[var(--cor-texto)]   block">
                     2. Formato do Arquivo:
                   </label>
 
                   <div className="space-y-2">
-                    <label className="flex items-center gap-2.5 text-xs text-[#1A1A1A] cursor-pointer p-2 rounded-sm hover:bg-[#F2EFEA]">
+                    <label className="flex items-center gap-2.5 text-xs text-[var(--cor-texto)] cursor-pointer p-2 rounded-lg hover:bg-[var(--cor-fundo-destaque)]">
                       <input
                         type="radio"
                         name="exportarFormato"
@@ -793,13 +793,13 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                       />
                       <div className="flex-1">
                         <span className="font-bold block">CSV para Excel Brasil (Recomendado)</span>
-                        <span className="text-[11px] text-[#6E6E6E]">
+                        <span className="text-xs text-[#6E6E6E]">
                           Separador ponto e vírgula (;) com acentos e formatação pronta para Excel
                         </span>
                       </div>
                     </label>
 
-                    <label className="flex items-center gap-2.5 text-xs text-[#1A1A1A] cursor-pointer p-2 rounded-sm hover:bg-[#F2EFEA]">
+                    <label className="flex items-center gap-2.5 text-xs text-[var(--cor-texto)] cursor-pointer p-2 rounded-lg hover:bg-[var(--cor-fundo-destaque)]">
                       <input
                         type="radio"
                         name="exportarFormato"
@@ -810,13 +810,13 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                       />
                       <div className="flex-1">
                         <span className="font-bold block">CSV Padrão Internacional</span>
-                        <span className="text-[11px] text-[#6E6E6E]">
+                        <span className="text-xs text-[#6E6E6E]">
                           Separador vírgula (,) para Google Planilhas ou outros sistemas
                         </span>
                       </div>
                     </label>
 
-                    <label className="flex items-center gap-2.5 text-xs text-[#1A1A1A] cursor-pointer p-2 rounded-sm hover:bg-[#F2EFEA]">
+                    <label className="flex items-center gap-2.5 text-xs text-[var(--cor-texto)] cursor-pointer p-2 rounded-lg hover:bg-[var(--cor-fundo-destaque)]">
                       <input
                         type="radio"
                         name="exportarFormato"
@@ -827,7 +827,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                       />
                       <div className="flex-1">
                         <span className="font-bold block">JSON Estruturado</span>
-                        <span className="text-[11px] text-[#6E6E6E]">
+                        <span className="text-xs text-[#6E6E6E]">
                           Para integrações técnicas de banco de dados ou backups
                         </span>
                       </div>
@@ -837,8 +837,8 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
               </div>
 
               {/* Prévia das Colunas Inclusas */}
-              <div className="p-3.5 rounded-sm border border-[#D9D6D0] bg-white text-xs space-y-2">
-                <span className="font-bold text-[#1A1A1A] uppercase tracking-wider block text-[11px]">
+              <div className="p-3.5 rounded-lg border border-[var(--cor-borda)] bg-white text-xs space-y-2">
+                <span className="font-bold text-[var(--cor-texto)]   block text-xs">
                   📋 Colunas incluídas na exportação ({leadsParaExportar.length} registros):
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -858,7 +858,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                   ].map((col) => (
                     <span
                       key={col}
-                      className="px-2 py-0.5 rounded-xs bg-[#F2EFEA] text-[#5C3A22] border border-[#D9D6D0] text-[10px] font-semibold"
+                      className="px-2 py-0.5 rounded-lg bg-[var(--cor-fundo-destaque)] text-[var(--cor-primaria)] border border-[var(--cor-borda)] text-xs font-semibold"
                     >
                       {col}
                     </span>
@@ -867,11 +867,11 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
               </div>
 
               {/* Botão de Exportar */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#D9D6D0]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--cor-borda)]">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6E6E6E] hover:text-[#1A1A1A] cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold   text-[#6E6E6E] hover:text-[var(--cor-texto)] cursor-pointer"
                 >
                   Fechar
                 </button>
@@ -880,7 +880,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                   onClick={handleExecutarExportacao}
                   disabled={exportando || leadsParaExportar.length === 0}
                   style={{ backgroundColor: corPrimaria }}
-                  className="px-5 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-white shadow-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-lg text-xs font-bold   text-white shadow-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
                 >
                   <Download className="w-4 h-4" />
                   <span>Baixar Planilha de {leadsParaExportar.length} Pacientes</span>
@@ -896,7 +896,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
             <div className="space-y-5 animate-in fade-in duration-150">
               {/* Alerta / Erro */}
               {erroAnalise && (
-                <div className="p-3 bg-rose-50 border border-rose-300 text-rose-900 rounded-sm text-xs font-semibold flex items-center gap-2">
+                <div className="p-3 bg-rose-50 border border-rose-300 text-rose-900 rounded-lg text-xs font-semibold flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
                   <span>{erroAnalise}</span>
                 </div>
@@ -904,31 +904,31 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
 
               {/* Resultado pós-importação */}
               {resultadoImportacao && (
-                <div className="p-4 bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-sm text-xs space-y-2">
+                <div className="p-4 bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-lg text-xs space-y-2">
                   <div className="flex items-center gap-2 font-bold text-sm text-emerald-900">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                     <span>Importação concluída com sucesso!</span>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-emerald-200/80 font-mono text-[11px]">
-                    <div className="p-2 bg-white rounded-xs border border-emerald-200">
-                      <span className="text-[#6E6E6E] block text-[10px]">CRIADOS:</span>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-emerald-200/80  text-xs">
+                    <div className="p-2 bg-white rounded-lg border border-emerald-200">
+                      <span className="text-[#6E6E6E] block text-xs">CRIADOS:</span>
                       <strong className="text-emerald-800 text-base">{resultadoImportacao.totalCriados}</strong>
                     </div>
-                    <div className="p-2 bg-white rounded-xs border border-emerald-200">
-                      <span className="text-[#6E6E6E] block text-[10px]">ATUALIZADOS:</span>
+                    <div className="p-2 bg-white rounded-lg border border-emerald-200">
+                      <span className="text-[#6E6E6E] block text-xs">ATUALIZADOS:</span>
                       <strong className="text-amber-800 text-base">{resultadoImportacao.totalAtualizados}</strong>
                     </div>
-                    <div className="p-2 bg-white rounded-xs border border-emerald-200">
-                      <span className="text-[#6E6E6E] block text-[10px]">IGNORADOS:</span>
+                    <div className="p-2 bg-white rounded-lg border border-emerald-200">
+                      <span className="text-[#6E6E6E] block text-xs">IGNORADOS:</span>
                       <strong className="text-[#6E6E6E] text-base">{resultadoImportacao.totalIgnorados}</strong>
                     </div>
-                    <div className="p-2 bg-white rounded-xs border border-emerald-200">
-                      <span className="text-[#6E6E6E] block text-[10px]">ERROS:</span>
+                    <div className="p-2 bg-white rounded-lg border border-emerald-200">
+                      <span className="text-[#6E6E6E] block text-xs">ERROS:</span>
                       <strong className="text-rose-700 text-base">{resultadoImportacao.totalErros}</strong>
                     </div>
                   </div>
                   {resultadoImportacao.errosDetalhes && resultadoImportacao.errosDetalhes.length > 0 && (
-                    <div className="pt-2 text-[10px] text-rose-700 space-y-1">
+                    <div className="pt-2 text-xs text-rose-700 space-y-1">
                       <strong className="block">Avisos de processamento:</strong>
                       {resultadoImportacao.errosDetalhes.slice(0, 3).map((err, idx) => (
                         <div key={idx}>• {err}</div>
@@ -939,18 +939,18 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
               )}
 
               {/* Alternador de Método de Importação */}
-              <div className="flex items-center justify-between border-b border-[#D9D6D0] pb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">
+              <div className="flex items-center justify-between border-b border-[var(--cor-borda)] pb-2">
+                <span className="text-xs font-bold   text-[var(--cor-texto)]">
                   Escolha como deseja importar:
                 </span>
-                <div className="flex items-center gap-1 bg-[#F2EFEA] p-0.5 rounded-sm border border-[#D9D6D0]">
+                <div className="flex items-center gap-1 bg-[var(--cor-fundo-destaque)] p-0.5 rounded-lg border border-[var(--cor-borda)]">
                   <button
                     type="button"
                     onClick={() => setImportarModoInput('arquivo')}
-                    className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-xs transition-all cursor-pointer ${
+                    className={`px-3 py-1 text-xs font-bold   rounded-lg transition-all cursor-pointer ${
                       importarModoInput === 'arquivo'
-                        ? 'bg-white text-[#1A1A1A] shadow-xs'
-                        : 'text-[#6E6E6E] hover:text-[#1A1A1A]'
+                        ? 'bg-white text-[var(--cor-texto)] shadow-xs'
+                        : 'text-[#6E6E6E] hover:text-[var(--cor-texto)]'
                     }`}
                   >
                     📁 Arquivo .CSV / Excel
@@ -958,10 +958,10 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setImportarModoInput('texto')}
-                    className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-xs transition-all cursor-pointer ${
+                    className={`px-3 py-1 text-xs font-bold   rounded-lg transition-all cursor-pointer ${
                       importarModoInput === 'texto'
-                        ? 'bg-white text-[#1A1A1A] shadow-xs'
-                        : 'text-[#6E6E6E] hover:text-[#1A1A1A]'
+                        ? 'bg-white text-[var(--cor-texto)] shadow-xs'
+                        : 'text-[#6E6E6E] hover:text-[var(--cor-texto)]'
                     }`}
                   >
                     📝 Colar Linhas de Texto
@@ -974,7 +974,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                 <div className="space-y-3">
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-[#D9D6D0] hover:border-[#5C3A22] bg-[#FAF8F5] p-6 sm:p-8 rounded-sm text-center cursor-pointer transition-all space-y-2 group"
+                    className="border-2 border-dashed border-[var(--cor-borda)] hover:border-[var(--cor-primaria)] bg-[#FAF8F5] p-6 sm:p-8 rounded-lg text-center cursor-pointer transition-all space-y-2 group"
                   >
                     <input
                       ref={fileInputRef}
@@ -983,22 +983,22 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                       onChange={handleFileUpload}
                       className="hidden"
                     />
-                    <Upload className="w-8 h-8 mx-auto text-[#8F887E] group-hover:text-[#5C3A22] transition-colors" />
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">
+                    <Upload className="w-8 h-8 mx-auto text-[#8F887E] group-hover:text-[var(--cor-primaria)] transition-colors" />
+                    <div className="text-xs font-bold   text-[var(--cor-texto)]">
                       {arquivoNome ? (
-                        <span className="text-[#5C3A22] font-mono">Arquivo carregado: {arquivoNome}</span>
+                        <span className="text-[var(--cor-primaria)] ">Arquivo carregado: {arquivoNome}</span>
                       ) : (
                         <span>Clique para selecionar ou arraste sua planilha CSV</span>
                       )}
                     </div>
-                    <p className="text-[11px] text-[#6E6E6E]">
+                    <p className="text-xs text-[#6E6E6E]">
                       Suporta arquivos .CSV exportados do Excel, Google Sheets, outros CRMs ou a Tabela Modelo.
                     </p>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center justify-between">
+                  <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center justify-between">
                     <span>Cole as linhas copiadas do seu Excel ou arquivo:</span>
                     <button
                       type="button"
@@ -1008,7 +1008,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                         ).join('\n')}`;
                         setTextoColado(exemplo);
                       }}
-                      className="text-[10px] font-bold text-[#5C3A22] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-[var(--cor-primaria)] hover:underline cursor-pointer"
                     >
                       Inserir dados de teste
                     </button>
@@ -1021,20 +1021,20 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                       setResultadoImportacao(null);
                     }}
                     placeholder="Nome;Telefone;Interesse / Procedimento;Possivel Valor;Situacao;Status da Venda;Responsavel;Origem;Data de Entrada;Observacoes&#10;Mariana Souza;(11) 98765-4321;Toxina Botulínica;1200;Consulta agendada;Em processo;Secretária 1;Instagram;2026-08-06;Prefere tarde"
-                    className="w-full p-3 font-mono text-xs rounded-sm border border-[#D9D6D0] bg-[#FAF8F5] focus:bg-white focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                    className="w-full p-3  text-xs rounded-lg border border-[var(--cor-borda)] bg-[#FAF8F5] focus:bg-white focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                   />
                 </div>
               )}
 
               {/* Tratamento de Duplicados */}
-              <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#FAF8F5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-                <span className="font-bold text-[#1A1A1A] uppercase tracking-wider text-[11px] shrink-0">
+              <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[#FAF8F5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                <span className="font-bold text-[var(--cor-texto)]   text-xs shrink-0">
                   Regra para clientes já cadastrados (por nome ou telefone):
                 </span>
                 <select
                   value={modoDuplicados}
                   onChange={(e: any) => setModoDuplicados(e.target.value)}
-                  className="h-8 px-2.5 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] font-medium focus:border-[#5C3A22] focus:outline-hidden"
+                  className="h-8 px-2.5 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] font-medium focus:border-[var(--cor-primaria)] focus:outline-hidden"
                 >
                   <option value="ignorar_duplicados">Ignorar duplicados (manter cadastro atual)</option>
                   <option value="atualizar_duplicados">Atualizar dados do cliente existente</option>
@@ -1044,20 +1044,20 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
 
               {/* Pré-visualização dos Dados Identificados */}
               {leadsPreVisualizacao.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-[#D9D6D0]">
+                <div className="space-y-2 pt-2 border-t border-[var(--cor-borda)]">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#5C3A22]" />
+                    <span className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-[var(--cor-primaria)]" />
                       <span>Pré-visualização ({leadsPreVisualizacao.length} pacientes identificados)</span>
                     </span>
-                    <span className="text-[10px] text-[#6E6E6E]">
+                    <span className="text-xs text-[#6E6E6E]">
                       Exibindo primeiras {Math.min(4, leadsPreVisualizacao.length)} linhas
                     </span>
                   </div>
 
-                  <div className="border border-[#D9D6D0] rounded-sm overflow-x-auto max-h-48 text-[11px]">
+                  <div className="border border-[var(--cor-borda)] rounded-lg overflow-x-auto max-h-48 text-xs">
                     <table className="w-full text-left border-collapse">
-                      <thead className="bg-[#1A1A1A] text-white uppercase text-[10px] font-bold">
+                      <thead className="bg-[var(--cor-primaria)] text-white  text-xs font-bold">
                         <tr>
                           <th className="p-2 border-r border-[#333]">Nome</th>
                           <th className="p-2 border-r border-[#333]">Telefone</th>
@@ -1070,11 +1070,11 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                       <tbody className="divide-y divide-[#D9D6D0] bg-white font-medium">
                         {leadsPreVisualizacao.slice(0, 4).map((item, idx) => (
                           <tr key={idx} className="hover:bg-[#FAF8F5]">
-                            <td className="p-2 font-bold text-[#1A1A1A]">{item.nome}</td>
+                            <td className="p-2 font-bold text-[var(--cor-texto)]">{item.nome}</td>
                             <td className="p-2 text-[#6E6E6E]">{item.telefone || '-'}</td>
-                            <td className="p-2 text-[#5C3A22] font-semibold">{item.interesse || '-'}</td>
-                            <td className="p-2 font-mono">{formatarMoeda(item.possivelValor || 0)}</td>
-                            <td className="p-2 text-[#1A1A1A]">{item.situacao || 'Em captação'}</td>
+                            <td className="p-2 text-[var(--cor-primaria)] font-semibold">{item.interesse || '-'}</td>
+                            <td className="p-2 ">{formatarMoeda(item.possivelValor || 0)}</td>
+                            <td className="p-2 text-[var(--cor-texto)]">{item.situacao || 'Em captação'}</td>
                             <td className="p-2 text-[#6E6E6E]">{item.responsavel || '-'}</td>
                           </tr>
                         ))}
@@ -1085,11 +1085,11 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
               )}
 
               {/* Botões de Ação Importar */}
-              <div className="flex items-center justify-between pt-3 border-t border-[#D9D6D0]">
+              <div className="flex items-center justify-between pt-3 border-t border-[var(--cor-borda)]">
                 <button
                   type="button"
                   onClick={() => setActiveTab('modelo')}
-                  className="text-xs font-bold text-[#5C3A22] hover:underline cursor-pointer flex items-center gap-1"
+                  className="text-xs font-bold text-[var(--cor-primaria)] hover:underline cursor-pointer flex items-center gap-1"
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
                   <span>Ver colunas e baixar planilha modelo</span>
@@ -1099,7 +1099,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6E6E6E] hover:text-[#1A1A1A] cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold   text-[#6E6E6E] hover:text-[var(--cor-texto)] cursor-pointer"
                   >
                     Fechar
                   </button>
@@ -1108,7 +1108,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                     onClick={handleExecutarImportacao}
                     disabled={importando || leadsPreVisualizacao.length === 0}
                     style={{ backgroundColor: corPrimaria }}
-                    className="px-5 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-white shadow-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-lg text-xs font-bold   text-white shadow-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50"
                   >
                     {importando ? (
                       <>
@@ -1132,9 +1132,9 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
           {/* ================================================================= */}
           {activeTab === 'modelo' && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-sm bg-[#FAF8F5] border border-[#D9D6D0]">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-lg bg-[#FAF8F5] border border-[var(--cor-borda)]">
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1A1A1A]">
+                  <h4 className="text-xs sm:text-sm font-bold   text-[var(--cor-texto)]">
                     Planilha Modelo Oficial de Importação
                   </h4>
                   <p className="text-xs text-[#6E6E6E] mt-0.5">
@@ -1146,7 +1146,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                   <button
                     type="button"
                     onClick={handleCopiarModeloTexto}
-                    className="flex-1 sm:flex-none px-3.5 py-2 rounded-sm border border-[#D9D6D0] bg-white hover:bg-[#F2EFEA] text-xs font-bold uppercase tracking-wider text-[#1A1A1A] transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                    className="flex-1 sm:flex-none px-3.5 py-2 rounded-lg border border-[var(--cor-borda)] bg-white hover:bg-[var(--cor-fundo-destaque)] text-xs font-bold   text-[var(--cor-texto)] transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     {copiadoModelo ? (
                       <>
@@ -1165,7 +1165,7 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                     type="button"
                     onClick={handleBaixarTabelaModelo}
                     style={{ backgroundColor: corPrimaria }}
-                    className="flex-1 sm:flex-none px-4 py-2 rounded-sm text-xs font-bold uppercase tracking-wider text-white shadow-xs hover:opacity-90 transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold   text-white shadow-xs hover:opacity-90 transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     <span>Baixar Modelo (.csv)</span>
@@ -1175,13 +1175,13 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
 
               {/* Guia de Colunas Aceitas */}
               <div className="space-y-2">
-                <span className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[var(--cor-texto)]   block">
                   📖 Especificação das Colunas Suportadas:
                 </span>
 
-                <div className="border border-[#D9D6D0] rounded-sm overflow-hidden text-xs">
+                <div className="border border-[var(--cor-borda)] rounded-lg overflow-hidden text-xs">
                   <table className="w-full text-left border-collapse">
-                    <thead className="bg-[#1A1A1A] text-white uppercase text-[10px] font-bold">
+                    <thead className="bg-[var(--cor-primaria)] text-white  text-xs font-bold">
                       <tr>
                         <th className="p-2.5 border-r border-[#333]">Coluna</th>
                         <th className="p-2.5 border-r border-[#333]">Obrigatório?</th>
@@ -1189,68 +1189,68 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
                         <th className="p-2.5">Exemplo Prático</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#D9D6D0] bg-white text-[11px]">
+                    <tbody className="divide-y divide-[#D9D6D0] bg-white text-xs">
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Nome</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Nome</td>
                         <td className="p-2.5 text-rose-700 font-bold">Sim</td>
                         <td className="p-2.5 text-[#6E6E6E]">Nome completo do paciente</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">Mariana Souza Alves</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">Mariana Souza Alves</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Telefone</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Telefone</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">Com DDD (11) 99999-9999 ou só dígitos</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">(11) 98765-4321</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">(11) 98765-4321</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Interesse / Procedimento</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Interesse / Procedimento</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">Procedimentos cadastrados ou texto livre</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">Toxina Botulínica</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">Toxina Botulínica</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Possível Valor (R$)</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Possível Valor (R$)</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">Número inteiro ou com decimais (ex: 1200 ou 1.200,00)</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">1200.00</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">1200.00</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Situação</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Situação</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">
                           Em captação, Consulta agendada, Pós consulta, Procedimento agendado, Pós procedimento, Reativação, Nutrição
                         </td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">Consulta agendada</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">Consulta agendada</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Status da Venda</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Status da Venda</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">Em processo, Venda feita, Perdido</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">Em processo</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">Em processo</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Responsável</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Responsável</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">Nome da secretária, vendedora ou profissional</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">Secretária 1</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">Secretária 1</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Origem</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Origem</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">WhatsApp, Instagram, Indicação, Google Ads, Tráfego Pago, etc.</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">Instagram</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">Instagram</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Data de Entrada</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Data de Entrada</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">Formato YYYY-MM-DD ou DD/MM/YYYY</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">{obterDataHoje()}</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">{obterDataHoje()}</td>
                       </tr>
                       <tr className="hover:bg-[#FAF8F5]">
-                        <td className="p-2.5 font-bold text-[#1A1A1A]">Observações</td>
+                        <td className="p-2.5 font-bold text-[var(--cor-texto)]">Observações</td>
                         <td className="p-2.5 text-[#8F887E]">Opcional</td>
                         <td className="p-2.5 text-[#6E6E6E]">Histórico clínico e preferências de atendimento</td>
-                        <td className="p-2.5 font-mono text-[#5C3A22]">Tem interesse em aplicação facial.</td>
+                        <td className="p-2.5  text-[var(--cor-primaria)]">Tem interesse em aplicação facial.</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1258,12 +1258,12 @@ export const ImportExportModal: React.FC<ImportExportModalProps> = ({
               </div>
 
               {/* Botão de Prosseguir para Importar */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#D9D6D0]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--cor-borda)]">
                 <button
                   type="button"
                   onClick={() => setActiveTab('importar')}
                   style={{ backgroundColor: corPrimaria }}
-                  className="px-5 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider text-white shadow-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg text-xs font-bold   text-white shadow-xs hover:opacity-90 transition-all cursor-pointer flex items-center gap-2"
                 >
                   <span>Ir para o Importador de Pacientes</span>
                   <ChevronRight className="w-4 h-4" />

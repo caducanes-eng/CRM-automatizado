@@ -12,6 +12,7 @@ import { formatarDataBR, formatarMoeda } from '../utils/formatters';
 import { obterOpcoesCadenciaPorSituacao, obterProximaEtapa } from '../utils/cadencia';
 import { dataDaProximaAcao, paraIso } from '../utils/jornada';
 import { soDigitos } from '../utils/busca';
+import { MensagemLead } from './CartaoLead';
 import { AcoesLead, AvisoRegistro, botaoAcao, Registro } from './AcoesLead';
 
 const campo = 'block w-full min-h-11 rounded-lg border border-[var(--cor-borda)] bg-white px-3 text-base font-normal disabled:bg-[var(--cor-fundo-destaque)]';
@@ -225,13 +226,9 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              {temTelefone && (
-                <a href={linkWhatsApp(telefone)} target="_blank" rel="noreferrer" className={`${primario} inline-flex items-center gap-1.5`}>
-                  <MessageCircle className="w-4 h-4" /> WhatsApp
-                </a>
-              )}
               <AcoesLead lead={lead} onRegistro={setRegistro} />
             </div>
+            <MensagemLead key={`${lead.id}-${lead.situacao}`} lead={lead} />
           </section>
           <AvisoRegistro registro={registro} onFeito={setRegistro} />
 

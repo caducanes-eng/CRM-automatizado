@@ -195,7 +195,7 @@ export const KpiSecretariaView: React.FC = () => {
             <h1 className="text-xl font-bold text-slate-900 tracking-tight">
               Comissão & KPIs
             </h1>
-            <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
+            <span className="px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
               BON-001
             </span>
             {mesCongelado ? (
@@ -272,14 +272,14 @@ export const KpiSecretariaView: React.FC = () => {
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-900  ">
                   Filtro de Metrificação de Metas
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                   Data de Início da Gravação
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600">
+              <p className="text-xs text-slate-600">
                 Define a partir de qual data os registros são calculados para a apuração justa das metas.
               </p>
             </div>
@@ -356,7 +356,7 @@ export const KpiSecretariaView: React.FC = () => {
           {/* Custom Date Input se 'personalizado' */}
           {tipoCorte === 'personalizado' && (
             <div className="flex items-center gap-2 bg-white px-2.5 py-1 rounded-lg border border-amber-300">
-              <label htmlFor="input-data-inicio-corte" className="text-[11px] font-bold text-slate-700">
+              <label htmlFor="input-data-inicio-corte" className="text-xs font-bold text-slate-700">
                 Calcular a partir de:
               </label>
               <input
@@ -374,7 +374,7 @@ export const KpiSecretariaView: React.FC = () => {
             <button
               id="btn-toggle-meta-proporcional"
               onClick={() => setMetaProporcionalAtiva(!metaProporcionalAtiva)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-all border cursor-pointer flex items-center gap-1 ${
+              className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all border cursor-pointer flex items-center gap-1 ${
                 metaProporcionalAtiva
                   ? 'bg-amber-100 text-amber-900 border-amber-300'
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -407,25 +407,25 @@ export const KpiSecretariaView: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
           {/* Card Principal: Comissão Total */}
           <div className="md:col-span-1 bg-amber-900 text-white rounded-xl p-4 shadow-2xs flex flex-col justify-between space-y-2">
-            <span className="text-[11px] font-bold text-amber-200 uppercase tracking-wider flex items-center gap-1">
+            <span className="text-xs font-bold text-amber-200   flex items-center gap-1">
               <Award className="w-3.5 h-3.5 text-amber-300" />
               Comissão Estimada
             </span>
             <div>
-              <div className="text-2xl font-black text-white tracking-tight">
+              <div className="text-2xl font-bold text-white tracking-tight">
                 {formatarMoeda(kpiAtual.comissaoTotal)}
               </div>
-              <p className="text-[11px] text-amber-200 mt-0.5">
+              <p className="text-xs text-amber-200 mt-0.5">
                 Total apurado no período
               </p>
             </div>
             <div className="pt-2 border-t border-amber-800/80">
               {kpiAtual.travaComparecimentoOk ? (
-                <span className="text-[10px] font-bold text-emerald-300 flex items-center gap-1">
+                <span className="text-xs font-bold text-emerald-300 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" /> Trava Comparecimento OK
                 </span>
               ) : (
-                <span className="text-[10px] font-bold text-rose-300 flex items-center gap-1">
+                <span className="text-xs font-bold text-rose-300 flex items-center gap-1">
                   <AlertTriangle className="w-3 h-3" /> Trava Bloqueada (&lt;75%)
                 </span>
               )}
@@ -437,7 +437,7 @@ export const KpiSecretariaView: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-slate-800">1. Captação</span>
-                <p className="text-[10px] text-slate-400">Consultas com status "Realizada"</p>
+                <p className="text-xs text-slate-400">Consultas com status "Realizada"</p>
               </div>
               <span className="p-1 rounded bg-slate-100 text-slate-600">
                 <CalendarCheck className="w-3.5 h-3.5" />
@@ -447,7 +447,7 @@ export const KpiSecretariaView: React.FC = () => {
               <div className="text-xl font-bold text-slate-900">
                 {kpiAtual.consultasRealizadas} <span className="text-xs font-normal text-slate-500">de {kpiAtual.totalAgendamentos} agendadas</span>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 {kpiAtual.travaComparecimentoOk
                   ? `Bônus: ${formatarMoeda(kpiAtual.bonusCaptacao)}`
                   : 'Zerado (Trava <75%)'}
@@ -466,7 +466,7 @@ export const KpiSecretariaView: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-slate-800">2. Comparecimento</span>
-                <p className="text-[10px] text-slate-400">Realizadas vs. Total Agendadas</p>
+                <p className="text-xs text-slate-400">Realizadas vs. Total Agendadas</p>
               </div>
               <span className="p-1 rounded bg-slate-100 text-slate-600">
                 <Users className="w-3.5 h-3.5" />
@@ -476,7 +476,7 @@ export const KpiSecretariaView: React.FC = () => {
               <div className="text-xl font-bold text-slate-900">
                 {kpiAtual.taxaComparecimento}%
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 {kpiAtual.consultasRealizadas} de {kpiAtual.totalAgendamentos} ({kpiAtual.travaComparecimentoOk ? `Bônus: ${formatarMoeda(kpiAtual.bonusComparecimento)}` : 'Trava <75%'})
               </p>
             </div>
@@ -493,7 +493,7 @@ export const KpiSecretariaView: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-slate-800">3. Fechamento</span>
-                <p className="text-[10px] text-slate-400">Orçamentos aprovados</p>
+                <p className="text-xs text-slate-400">Orçamentos aprovados</p>
               </div>
               <span className="p-1 rounded bg-slate-100 text-slate-600">
                 <Target className="w-3.5 h-3.5" />
@@ -503,7 +503,7 @@ export const KpiSecretariaView: React.FC = () => {
               <div className="text-xl font-bold text-slate-900">
                 {kpiAtual.taxaFechamento}%
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Bônus: {formatarMoeda(kpiAtual.bonusFechamento)}
               </p>
             </div>
@@ -520,7 +520,7 @@ export const KpiSecretariaView: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-slate-800">4. Faturamento</span>
-                <p className="text-[10px] text-slate-400">Receita vs. Meta</p>
+                <p className="text-xs text-slate-400">Receita vs. Meta</p>
               </div>
               <span className="p-1 rounded bg-slate-100 text-slate-600">
                 <DollarSign className="w-3.5 h-3.5" />
@@ -530,7 +530,7 @@ export const KpiSecretariaView: React.FC = () => {
               <div className="text-xl font-bold text-slate-900">
                 {formatarMoeda(kpiAtual.faturamentoRealizado)}
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 {kpiAtual.percentualMetaFaturamento}% da meta ({formatarMoeda(kpiAtual.metaFaturamento)})
               </p>
             </div>
@@ -591,16 +591,16 @@ export const KpiSecretariaView: React.FC = () => {
                   <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                     <div className="flex items-center gap-2">
                       <CalendarCheck className="w-4 h-4 text-amber-800" />
-                      <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                      <h3 className="text-xs font-bold text-slate-900  ">
                         1. Captação & 2. Comparecimento
                       </h3>
                     </div>
                     {kpiAtual.travaComparecimentoOk ? (
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                         Trava Comparecimento OK (≥75%)
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                      <span className="text-xs font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
                         Trava Bloqueada (&lt;75%)
                       </span>
                     )}
@@ -610,22 +610,22 @@ export const KpiSecretariaView: React.FC = () => {
                     <div>
                       <span className="text-slate-500 block">Consultas Realizadas</span>
                       <strong className="text-slate-900 text-sm">{kpiAtual.consultasRealizadas}</strong>
-                      <span className="text-[10px] text-slate-400 block">Status "Realizada" na página Consultas</span>
+                      <span className="text-xs text-slate-400 block">Status "Realizada" na página Consultas</span>
                     </div>
                     <div>
                       <span className="text-slate-500 block">Bônus Captação</span>
                       <strong className="text-slate-900 text-sm">{formatarMoeda(kpiAtual.bonusCaptacao)}</strong>
-                      <span className="text-[10px] text-slate-400 block">{kpiAtual.consultasRealizadas >= 50 ? 'Nível 50 (R$ 500)' : kpiAtual.consultasRealizadas >= 40 ? 'Nível 40 (R$ 400)' : kpiAtual.consultasRealizadas >= 30 ? 'Nível 30 (R$ 300)' : 'Abaixo de 30'}</span>
+                      <span className="text-xs text-slate-400 block">{kpiAtual.consultasRealizadas >= 50 ? 'Nível 50 (R$ 500)' : kpiAtual.consultasRealizadas >= 40 ? 'Nível 40 (R$ 400)' : kpiAtual.consultasRealizadas >= 30 ? 'Nível 30 (R$ 300)' : 'Abaixo de 30'}</span>
                     </div>
                     <div>
                       <span className="text-slate-500 block">Taxa de Comparecimento</span>
                       <strong className="text-slate-900 text-sm">{kpiAtual.taxaComparecimento}%</strong>
-                      <span className="text-[10px] text-slate-400 block">({kpiAtual.consultasRealizadas} realizadas de {kpiAtual.totalAgendamentos} agendadas)</span>
+                      <span className="text-xs text-slate-400 block">({kpiAtual.consultasRealizadas} realizadas de {kpiAtual.totalAgendamentos} agendadas)</span>
                     </div>
                     <div>
                       <span className="text-slate-500 block">Bônus Comparecimento</span>
                       <strong className="text-slate-900 text-sm">{formatarMoeda(kpiAtual.bonusComparecimento)}</strong>
-                      <span className="text-[10px] text-slate-400 block">{kpiAtual.taxaComparecimento > 95 ? '> 95% (R$ 700)' : kpiAtual.taxaComparecimento >= 86 ? '86% a 95% (R$ 500)' : kpiAtual.taxaComparecimento >= 75 ? '75% a 85% (R$ 300)' : 'Abaixo de 75%'}</span>
+                      <span className="text-xs text-slate-400 block">{kpiAtual.taxaComparecimento > 95 ? '> 95% (R$ 700)' : kpiAtual.taxaComparecimento >= 86 ? '86% a 95% (R$ 500)' : kpiAtual.taxaComparecimento >= 75 ? '75% a 85% (R$ 300)' : 'Abaixo de 75%'}</span>
                     </div>
                   </div>
                 </div>
@@ -635,11 +635,11 @@ export const KpiSecretariaView: React.FC = () => {
                   <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                     <div className="flex items-center gap-2">
                       <Target className="w-4 h-4 text-amber-800" />
-                      <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                      <h3 className="text-xs font-bold text-slate-900  ">
                         3. Fechamento & 4. Faturamento
                       </h3>
                     </div>
-                    <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                    <span className="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
                       Meta Aplicada: {formatarMoeda(kpiAtual.metaFaturamento)}
                     </span>
                   </div>
@@ -648,22 +648,22 @@ export const KpiSecretariaView: React.FC = () => {
                     <div>
                       <span className="text-slate-500 block">Taxa de Fechamento</span>
                       <strong className="text-slate-900 text-sm">{kpiAtual.taxaFechamento}%</strong>
-                      <span className="text-[10px] text-slate-400 block">({kpiAtual.leadsVendaFeita} aprovados de {kpiAtual.leadsPosConsulta} em follow-up)</span>
+                      <span className="text-xs text-slate-400 block">({kpiAtual.leadsVendaFeita} aprovados de {kpiAtual.leadsPosConsulta} em follow-up)</span>
                     </div>
                     <div>
                       <span className="text-slate-500 block">Bônus Fechamento</span>
                       <strong className="text-slate-900 text-sm">{formatarMoeda(kpiAtual.bonusFechamento)}</strong>
-                      <span className="text-[10px] text-slate-400 block">{kpiAtual.taxaFechamento > 60 ? '> 60% (R$ 1.000)' : kpiAtual.taxaFechamento >= 46 ? '46% a 60% (R$ 700)' : kpiAtual.taxaFechamento >= 30 ? '30% a 45% (R$ 400)' : 'Abaixo de 30%'}</span>
+                      <span className="text-xs text-slate-400 block">{kpiAtual.taxaFechamento > 60 ? '> 60% (R$ 1.000)' : kpiAtual.taxaFechamento >= 46 ? '46% a 60% (R$ 700)' : kpiAtual.taxaFechamento >= 30 ? '30% a 45% (R$ 400)' : 'Abaixo de 30%'}</span>
                     </div>
                     <div>
                       <span className="text-slate-500 block">Faturamento Realizado</span>
                       <strong className="text-slate-900 text-sm">{formatarMoeda(kpiAtual.faturamentoRealizado)}</strong>
-                      <span className="text-[10px] text-slate-400 block">({kpiAtual.percentualMetaFaturamento}% da meta)</span>
+                      <span className="text-xs text-slate-400 block">({kpiAtual.percentualMetaFaturamento}% da meta)</span>
                     </div>
                     <div>
                       <span className="text-slate-500 block">Bônus Faturamento</span>
                       <strong className="text-slate-900 text-sm">{formatarMoeda(kpiAtual.bonusFaturamento)}</strong>
-                      <span className="text-[10px] text-slate-400 block">{kpiAtual.percentualBonusBaseFaturamento || (kpiAtual.percentualMetaFaturamento >= 120 ? 150 : kpiAtual.percentualMetaFaturamento >= 100 ? 100 : kpiAtual.percentualMetaFaturamento >= 86 ? 70 : kpiAtual.percentualMetaFaturamento >= 71 ? 50 : 0)}% do bônus-base</span>
+                      <span className="text-xs text-slate-400 block">{kpiAtual.percentualBonusBaseFaturamento || (kpiAtual.percentualMetaFaturamento >= 120 ? 150 : kpiAtual.percentualMetaFaturamento >= 100 ? 100 : kpiAtual.percentualMetaFaturamento >= 86 ? 70 : kpiAtual.percentualMetaFaturamento >= 71 ? 50 : 0)}% do bônus-base</span>
                     </div>
                   </div>
                 </div>
@@ -754,10 +754,10 @@ export const KpiSecretariaView: React.FC = () => {
                   </tbody>
                   <tfoot className="bg-slate-50 font-bold text-slate-900 border-t border-slate-200">
                     <tr>
-                      <td colSpan={3} className="p-2.5 text-right uppercase tracking-wider text-[11px] text-slate-500">
+                      <td colSpan={3} className="p-2.5 text-right   text-xs text-slate-500">
                         Total Geral da Comissão:
                       </td>
-                      <td className="p-2.5 text-right text-sm font-black text-amber-900">
+                      <td className="p-2.5 text-right text-sm font-bold text-amber-900">
                         {formatarMoeda(kpiAtual.comissaoTotal)}
                       </td>
                     </tr>
@@ -775,9 +775,9 @@ export const KpiSecretariaView: React.FC = () => {
                 <div className="bg-slate-100 px-3 py-2 border-b border-slate-200 font-bold text-slate-900 flex justify-between items-center">
                   <div>
                     <span className="block font-bold">Captação</span>
-                    <span className="text-[10px] text-slate-500 font-normal">Volume de consultas realizadas no mês</span>
+                    <span className="text-xs text-slate-500 font-normal">Volume de consultas realizadas no mês</span>
                   </div>
-                  <span className="text-[10px] text-rose-700 font-semibold bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">Trava Presença ≥ 75%</span>
+                  <span className="text-xs text-rose-700 font-semibold bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">Trava Presença ≥ 75%</span>
                 </div>
                 <table className="w-full text-left">
                   <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
@@ -800,9 +800,9 @@ export const KpiSecretariaView: React.FC = () => {
                 <div className="bg-slate-100 px-3 py-2 border-b border-slate-200 font-bold text-slate-900 flex justify-between items-center">
                   <div>
                     <span className="block font-bold">Comparecimento</span>
-                    <span className="text-[10px] text-slate-500 font-normal">% consultas com status Realizada vs. total agendadas</span>
+                    <span className="text-xs text-slate-500 font-normal">% consultas com status Realizada vs. total agendadas</span>
                   </div>
-                  <span className="text-[10px] text-amber-800 font-semibold bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">Trava de Segurança</span>
+                  <span className="text-xs text-amber-800 font-semibold bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">Trava de Segurança</span>
                 </div>
                 <table className="w-full text-left">
                   <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
@@ -824,7 +824,7 @@ export const KpiSecretariaView: React.FC = () => {
               <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
                 <div className="bg-slate-100 px-3 py-2 border-b border-slate-200 font-bold text-slate-900">
                   <span className="block font-bold">Fechamento</span>
-                  <span className="text-[10px] text-slate-500 font-normal">% de orçamentos aprovados após follow-up</span>
+                  <span className="text-xs text-slate-500 font-normal">% de orçamentos aprovados após follow-up</span>
                 </div>
                 <table className="w-full text-left">
                   <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
@@ -846,7 +846,7 @@ export const KpiSecretariaView: React.FC = () => {
               <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
                 <div className="bg-slate-100 px-3 py-2 border-b border-slate-200 font-bold text-slate-900">
                   <span className="block font-bold">Faturamento</span>
-                  <span className="text-[10px] text-slate-500 font-normal">Receita gerada vs. meta mensal</span>
+                  <span className="text-xs text-slate-500 font-normal">Receita gerada vs. meta mensal</span>
                 </div>
                 <table className="w-full text-left">
                   <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
@@ -892,7 +892,7 @@ export const KpiSecretariaView: React.FC = () => {
                       <td className="p-2.5">{h.consultasRealizadas || h.consultas_realizadas}</td>
                       <td className="p-2.5">
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded text-xs font-bold ${
                             (h.taxaComparecimento || h.taxa_comparecimento || 0) >= 75
                               ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                               : 'bg-rose-50 text-rose-700 border border-rose-200'
@@ -908,16 +908,16 @@ export const KpiSecretariaView: React.FC = () => {
                       <td className="p-2.5 font-bold text-amber-900">
                         {formatarMoeda(h.comissaoTotal || h.comissao_total || 0)}
                       </td>
-                      <td className="p-2.5 text-[11px] text-slate-500">
+                      <td className="p-2.5 text-xs text-slate-500">
                         {formatarDataBR(h.dataInicioMetrificacao || h.data_inicio_metrificacao) || '01/MM'}
                       </td>
                       <td className="p-2.5">
                         {h.fechado ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
                             <Lock className="w-3 h-3 text-slate-500" /> Congelado
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                             <Unlock className="w-3 h-3 text-emerald-600" /> Aberto
                           </span>
                         )}
@@ -980,7 +980,7 @@ export const KpiSecretariaView: React.FC = () => {
                   placeholder="80000"
                 />
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Padrão da política BON-001: R$ 80.000,00. O bônus de faturamento será recalculado automaticamente com base nesta meta.
               </p>
             </div>
@@ -1064,7 +1064,7 @@ export const KpiSecretariaView: React.FC = () => {
                 </div>
                 <div className="flex justify-between border-t border-slate-200 pt-1.5 text-xs font-bold text-slate-900">
                   <span>Comissão Total:</span>
-                  <span className="text-amber-900 font-black">{formatarMoeda(kpiAtual.comissaoTotal)}</span>
+                  <span className="text-amber-900 font-bold">{formatarMoeda(kpiAtual.comissaoTotal)}</span>
                 </div>
               </div>
             </div>
@@ -1093,7 +1093,7 @@ export const KpiSecretariaView: React.FC = () => {
       {feedbackToast && (
         <div
           id="toast-kpi-feedback"
-          className="fixed bottom-5 right-5 z-50 bg-[#1A1A1A] text-white px-4 py-3 rounded-lg shadow-xl flex items-center gap-3 border border-[#5C3A22]/40 text-xs animate-fade-in"
+          className="fixed bottom-5 right-5 z-50 bg-[var(--cor-primaria)] text-white px-4 py-3 rounded-lg shadow-xl flex items-center gap-3 border border-[var(--cor-primaria)]/40 text-xs animate-fade-in"
         >
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span className="font-medium">{feedbackToast}</span>

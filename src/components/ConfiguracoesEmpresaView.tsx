@@ -371,31 +371,31 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
       {/* Status Toast */}
       {mensagemStatus && (
         <div
-          className={`px-3 py-2 rounded-sm text-xs font-semibold flex items-center gap-2 border shadow-xs animate-fade-in ${
+          className={`px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 border shadow-xs animate-fade-in ${
             mensagemStatus.tipo === 'sucesso'
               ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
               : mensagemStatus.tipo === 'erro'
               ? 'bg-rose-50 border-rose-300 text-rose-800'
-              : 'bg-[#F2EFEA] border-[#D9D6D0] text-[#1A1A1A]'
+              : 'bg-[var(--cor-fundo-destaque)] border-[var(--cor-borda)] text-[var(--cor-texto)]'
           }`}
         >
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#5C3A22]" />
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--cor-primaria)]" />
           <span>{mensagemStatus.texto}</span>
         </div>
       )}
 
       {/* Banner de Ambiente Multi-Tenant */}
-      <div className="bg-white border border-[#D9D6D0] rounded-sm p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white border border-[var(--cor-borda)] rounded-lg p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-sm bg-[#5C3A22]/10 border border-[#5C3A22]/20 flex items-center justify-center text-[#5C3A22] font-black text-sm">
+          <div className="w-10 h-10 rounded-lg bg-[var(--cor-primaria)]/10 border border-[var(--cor-primaria)]/20 flex items-center justify-center text-[var(--cor-primaria)] font-bold text-sm">
             {config.monogramaIniciais || 'CL'}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#1A1A1A]">
+              <h2 className="text-sm font-bold   text-[var(--cor-texto)]">
                 {empresaAtiva?.nome || config.nomeEmpresa || 'Clínica Ativa'}
               </h2>
-              <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800">
+              <span className="text-xs font-bold  px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800">
                 Multi-Tenant Isolado
               </span>
             </div>
@@ -406,13 +406,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
         </div>
 
         {isPlataformaAdmin && empresas.length > 1 && (
-          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0 bg-[#F2EFEA] p-2 rounded-sm border border-[#D9D6D0]">
-            <span className="text-xs text-[#1A1A1A] font-bold">Unidade:</span>
+          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0 bg-[var(--cor-fundo-destaque)] p-2 rounded-lg border border-[var(--cor-borda)]">
+            <span className="text-xs text-[var(--cor-texto)] font-bold">Unidade:</span>
             <select
               id="select-configuracoes-empresa-ativa"
               value={empresaAtivaId}
               onChange={(e) => definirEmpresaAtivaId(e.target.value)}
-              className="text-xs bg-white border border-[#D9D6D0] rounded-sm px-2 py-1 text-[#1A1A1A] font-semibold focus:outline-hidden focus:border-[#5C3A22] cursor-pointer"
+              className="text-xs bg-white border border-[var(--cor-borda)] rounded-lg px-2 py-1 text-[var(--cor-texto)] font-semibold focus:outline-hidden focus:border-[var(--cor-primaria)] cursor-pointer"
             >
               {empresas.map((emp) => (
                 <option key={emp.id} value={emp.id}>
@@ -425,14 +425,14 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
       </div>
 
       {/* ABAS DE NAVEGAÇÃO */}
-      <div className="flex border-b border-[#D9D6D0] bg-white rounded-t-sm px-2 sm:px-4 pt-2 gap-1 overflow-x-auto">
+      <div className="flex border-b border-[var(--cor-borda)] bg-white rounded-t-sm px-2 sm:px-4 pt-2 gap-1 overflow-x-auto">
         <button
           type="button"
           onClick={() => setAbaAtiva('identidade')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold   border-b-2 transition-all cursor-pointer whitespace-nowrap ${
             abaAtiva === 'identidade'
-              ? 'border-[#5C3A22] text-[#5C3A22] bg-[#F2EFEA]/40'
-              : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A] hover:bg-[#F2EFEA]/20'
+              ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/40'
+              : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)] hover:bg-[var(--cor-fundo-destaque)]/20'
           }`}
         >
           <ImageIcon className="w-4 h-4" />
@@ -442,10 +442,10 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
         <button
           type="button"
           onClick={() => setAbaAtiva('dados')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold   border-b-2 transition-all cursor-pointer whitespace-nowrap ${
             abaAtiva === 'dados'
-              ? 'border-[#5C3A22] text-[#5C3A22] bg-[#F2EFEA]/40'
-              : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A] hover:bg-[#F2EFEA]/20'
+              ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/40'
+              : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)] hover:bg-[var(--cor-fundo-destaque)]/20'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -455,10 +455,10 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
         <button
           type="button"
           onClick={() => setAbaAtiva('estetica')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold   border-b-2 transition-all cursor-pointer whitespace-nowrap ${
             abaAtiva === 'estetica'
-              ? 'border-[#5C3A22] text-[#5C3A22] bg-[#F2EFEA]/40'
-              : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A] hover:bg-[#F2EFEA]/20'
+              ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/40'
+              : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)] hover:bg-[var(--cor-fundo-destaque)]/20'
           }`}
         >
           <Palette className="w-4 h-4" />
@@ -469,10 +469,10 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
           type="button"
           id="tab-btn-procedimentos-valores"
           onClick={() => setAbaAtiva('procedimentos')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold   border-b-2 transition-all cursor-pointer whitespace-nowrap ${
             abaAtiva === 'procedimentos'
-              ? 'border-[#5C3A22] text-[#5C3A22] bg-[#F2EFEA]/40'
-              : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A] hover:bg-[#F2EFEA]/20'
+              ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/40'
+              : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)] hover:bg-[var(--cor-fundo-destaque)]/20'
           }`}
         >
           <Briefcase className="w-4 h-4" />
@@ -483,23 +483,23 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
           type="button"
           id="tab-btn-supabase-integracao"
           onClick={() => setAbaAtiva('supabase')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold   border-b-2 transition-all cursor-pointer whitespace-nowrap ${
             abaAtiva === 'supabase'
-              ? 'border-[#5C3A22] text-[#5C3A22] bg-[#F2EFEA]/40'
-              : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A] hover:bg-[#F2EFEA]/20'
+              ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/40'
+              : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)] hover:bg-[var(--cor-fundo-destaque)]/20'
           }`}
         >
-          <Database className="w-4 h-4 text-[#5C3A22]" />
+          <Database className="w-4 h-4 text-[var(--cor-primaria)]" />
           <span>Banco de Dados Supabase</span>
         </button>
 
         <button
           type="button"
           onClick={() => setAbaAtiva('backup')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold   border-b-2 transition-all cursor-pointer whitespace-nowrap ${
             abaAtiva === 'backup'
-              ? 'border-[#5C3A22] text-[#5C3A22] bg-[#F2EFEA]/40'
-              : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A] hover:bg-[#F2EFEA]/20'
+              ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/40'
+              : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)] hover:bg-[var(--cor-fundo-destaque)]/20'
           }`}
         >
           <Sliders className="w-4 h-4" />
@@ -515,10 +515,10 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
         {abaAtiva === 'identidade' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Coluna Esquerda: Edição & Upload */}
-            <div className="lg:col-span-7 bg-white rounded-sm p-5 sm:p-6 border border-[#D9D6D0] shadow-xs space-y-6">
+            <div className="lg:col-span-7 bg-white rounded-lg p-5 sm:p-6 border border-[var(--cor-borda)] shadow-xs space-y-6">
               <div>
-                <h2 className="text-sm font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4 text-[#5C3A22]" />
+                <h2 className="text-sm font-bold text-[var(--cor-texto)]   flex items-center gap-2">
+                  <ImageIcon className="w-4 h-4 text-[var(--cor-primaria)]" />
                   <span>Logotipo da Barra de Navegação e Cabeçalhos</span>
                 </h2>
                 <p className="text-xs text-[#6E6E6E] mt-1">
@@ -527,24 +527,24 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
               </div>
 
               {/* CARD DE ORIENTAÇÕES DE PROPORÇÕES (DESTAQUE OBRIGATÓRIO) */}
-              <div className="bloco-destaque-ar p-4 rounded-sm space-y-2.5 border border-[#D9D6D0]">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
-                  <Info className="w-4 h-4 text-[#5C3A22]" />
+              <div className="bloco-destaque-ar p-4 rounded-lg space-y-2.5 border border-[var(--cor-borda)]">
+                <div className="flex items-center gap-2 text-xs font-bold text-[var(--cor-texto)]  ">
+                  <Info className="w-4 h-4 text-[var(--cor-primaria)]" />
                   <span>Dimensões Exatas em Pixels & Proporções no Cabeçalho</span>
                 </div>
-                <div className="text-xs text-[#1A1A1A] space-y-2 leading-relaxed">
+                <div className="text-xs text-[var(--cor-texto)] space-y-2 leading-relaxed">
                   <p>
-                    A barra lateral possui uma largura fixa de <strong>288 px</strong> (<code className="px-1 py-0.5 bg-black/5 rounded text-[11px] font-mono">w-72</code>). Para ocupar perfeitamente todo o topo da barra, utilize as seguintes especificações:
+                    A barra lateral possui uma largura fixa de <strong>288 px</strong> (<code className="px-1 py-0.5 bg-black/5 rounded text-xs ">w-72</code>). Para ocupar perfeitamente todo o topo da barra, utilize as seguintes especificações:
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#4A4A4A] bg-white/80 p-3 rounded-sm border border-[#D9D6D0]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#4A4A4A] bg-white/80 p-3 rounded-lg border border-[var(--cor-borda)]">
                     <div className="space-y-1">
-                      <span className="font-bold text-[#1A1A1A] block">📐 Proporção Horizontal Recomendada:</span>
+                      <span className="font-bold text-[var(--cor-texto)] block">📐 Proporção Horizontal Recomendada:</span>
                       <div>• <strong>288 × 80 px</strong> até <strong>288 × 96 px</strong> (preenchimento total 1x)</div>
                       <div>• <strong>576 × 160 px</strong> ou <strong>576 × 192 px</strong> (HD / Retina 2x para máxima nitidez)</div>
                       <div>• Proporção ideal: <strong>3:1 a 4:1</strong></div>
                     </div>
                     <div className="space-y-1">
-                      <span className="font-bold text-[#1A1A1A] block">💎 Logo Quadrada / Brasão:</span>
+                      <span className="font-bold text-[var(--cor-texto)] block">💎 Logo Quadrada / Brasão:</span>
                       <div>• <strong>200 × 200 px</strong> ou <strong>400 × 400 px</strong> (@2x)</div>
                       <div>• Formatos: <strong>PNG transparente</strong>, <strong>SVG</strong> ou <strong>WEBP</strong></div>
                       <div>• Ajuste de preenchimento configurável abaixo</div>
@@ -555,7 +555,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
               {/* Seletor de Tipo de Logo */}
               <div className="space-y-3">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   block">
                   Modo de Exibição do Topo
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -565,17 +565,17 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       setFormDados((prev) => ({ ...prev, tipoLogo: 'monograma' }));
                       atualizarConfig({ tipoLogo: 'monograma' });
                     }}
-                    className={`p-3.5 rounded-sm border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`p-3.5 rounded-lg border text-left transition-all cursor-pointer flex flex-col justify-between ${
                       config.tipoLogo === 'monograma'
-                        ? 'border-[#5C3A22] bg-[#F2EFEA]/50 ring-1 ring-[#5C3A22]'
-                        : 'border-[#D9D6D0] hover:bg-[#F2EFEA]/30'
+                        ? 'border-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/50 ring-1 ring-[var(--cor-primaria)]'
+                        : 'border-[var(--cor-borda)] hover:bg-[var(--cor-fundo-destaque)]/30'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold text-[#1A1A1A]">Monograma Tipográfico</span>
-                      {config.tipoLogo === 'monograma' && <Check className="w-4 h-4 text-[#5C3A22]" />}
+                      <span className="text-xs font-bold text-[var(--cor-texto)]">Monograma Tipográfico</span>
+                      {config.tipoLogo === 'monograma' && <Check className="w-4 h-4 text-[var(--cor-primaria)]" />}
                     </div>
-                    <p className="text-[11px] text-[#6E6E6E]">
+                    <p className="text-xs text-[#6E6E6E]">
                       Box minimalista com iniciais ({config.monogramaIniciais || 'AR'}) e tipografia oficial.
                     </p>
                   </button>
@@ -586,17 +586,17 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       setFormDados((prev) => ({ ...prev, tipoLogo: 'imagem' }));
                       atualizarConfig({ tipoLogo: 'imagem' });
                     }}
-                    className={`p-3.5 rounded-sm border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`p-3.5 rounded-lg border text-left transition-all cursor-pointer flex flex-col justify-between ${
                       config.tipoLogo === 'imagem'
-                        ? 'border-[#5C3A22] bg-[#F2EFEA]/50 ring-1 ring-[#5C3A22]'
-                        : 'border-[#D9D6D0] hover:bg-[#F2EFEA]/30'
+                        ? 'border-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/50 ring-1 ring-[var(--cor-primaria)]'
+                        : 'border-[var(--cor-borda)] hover:bg-[var(--cor-fundo-destaque)]/30'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold text-[#1A1A1A]">Logotipo em Imagem</span>
-                      {config.tipoLogo === 'imagem' && <Check className="w-4 h-4 text-[#5C3A22]" />}
+                      <span className="text-xs font-bold text-[var(--cor-texto)]">Logotipo em Imagem</span>
+                      {config.tipoLogo === 'imagem' && <Check className="w-4 h-4 text-[var(--cor-primaria)]" />}
                     </div>
-                    <p className="text-[11px] text-[#6E6E6E]">
+                    <p className="text-xs text-[#6E6E6E]">
                       Ajustado lateralmente ocupando o cabeçalho da barra.
                     </p>
                   </button>
@@ -605,7 +605,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
               {/* Área de Upload / Dropzone */}
               <div className="space-y-3">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   block">
                   Upload do Arquivo de Logo
                 </label>
                 <div
@@ -616,10 +616,10 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   onDragLeave={() => setIsDragging(false)}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`border-2 border-dashed rounded-sm p-6 text-center cursor-pointer transition-all ${
+                  className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-all ${
                     isDragging
-                      ? 'border-[#5C3A22] bg-[#5C3A22]/5'
-                      : 'border-[#D9D6D0] hover:border-[#5C3A22] bg-[#F2EFEA]/20'
+                      ? 'border-[var(--cor-primaria)] bg-[var(--cor-primaria)]/5'
+                      : 'border-[var(--cor-borda)] hover:border-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/20'
                   }`}
                 >
                   <input
@@ -630,14 +630,14 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                     onChange={handleFileChange}
                   />
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <div className="w-10 h-10 rounded-full bg-[#F2EFEA] border border-[#D9D6D0] flex items-center justify-center text-[#5C3A22]">
+                    <div className="w-10 h-10 rounded-full bg-[var(--cor-fundo-destaque)] border border-[var(--cor-borda)] flex items-center justify-center text-[var(--cor-primaria)]">
                       <Upload className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#1A1A1A]">
+                      <p className="text-xs font-bold text-[var(--cor-texto)]">
                         Clique para selecionar ou arraste sua logo aqui
                       </p>
-                      <p className="text-[11px] text-[#6E6E6E] mt-0.5">
+                      <p className="text-xs text-[#6E6E6E] mt-0.5">
                         Ajusta-se automaticamente à largura da barra lateral (PNG, SVG, WEBP até 2MB)
                       </p>
                     </div>
@@ -647,7 +647,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
               {/* Inserção por URL Direta */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   block">
                   Ou URL direta da imagem:
                 </label>
                 <div className="flex gap-2">
@@ -656,7 +656,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                     value={formDados.logoUrl}
                     onChange={(e) => setFormDados((prev) => ({ ...prev, logoUrl: e.target.value }))}
                     placeholder="https://sua-clinica.com.br/logo.png"
-                    className="flex-1 h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                    className="flex-1 h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                   />
                   <button
                     type="button"
@@ -669,7 +669,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                         mostrarMensagem('sucesso', 'URL da imagem aplicada com sucesso!');
                       }
                     }}
-                    className="h-9 px-4 rounded-sm bg-[#1A1A1A] hover:bg-[#5C3A22] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="h-9 px-4 rounded-lg bg-[var(--cor-texto)] hover:bg-[var(--cor-primaria)] text-white text-xs font-bold   transition-colors cursor-pointer"
                   >
                     Aplicar URL
                   </button>
@@ -678,17 +678,17 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
               {/* AJUSTES AVANÇADOS DA LOGO NO CABEÇALHO */}
               {config.tipoLogo === 'imagem' && (
-                <div className="space-y-4 pt-4 border-t border-[#D9D6D0] bg-[#F2EFEA]/30 p-4 rounded-sm border">
+                <div className="space-y-4 pt-4 border-t border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/30 p-4 rounded-lg border">
                   <div className="flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-[#5C3A22]" />
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">
+                    <Sliders className="w-4 h-4 text-[var(--cor-primaria)]" />
+                    <h3 className="text-xs font-bold   text-[var(--cor-texto)]">
                       Personalização do Encaixe no Cabeçalho
                     </h3>
                   </div>
 
                   {/* 1. Ajuste Lateral / Largura */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#1A1A1A] block">
+                    <label className="text-xs font-bold   text-[var(--cor-texto)] block">
                       Ajuste Lateral na Barra:
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -705,14 +705,14 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             setFormDados((prev) => ({ ...prev, logoAjusteLateral: item.id as any }));
                             atualizarConfig({ logoAjusteLateral: item.id as any });
                           }}
-                          className={`p-2.5 rounded-sm border text-left cursor-pointer transition-all ${
+                          className={`p-2.5 rounded-lg border text-left cursor-pointer transition-all ${
                             (config.logoAjusteLateral || 'total') === item.id
-                              ? 'border-[#5C3A22] bg-white ring-1 ring-[#5C3A22]'
-                              : 'border-[#D9D6D0] bg-white/60 hover:bg-white'
+                              ? 'border-[var(--cor-primaria)] bg-white ring-1 ring-[var(--cor-primaria)]'
+                              : 'border-[var(--cor-borda)] bg-white/60 hover:bg-white'
                           }`}
                         >
-                          <div className="text-xs font-bold text-[#1A1A1A]">{item.label}</div>
-                          <div className="text-[10px] text-[#6E6E6E]">{item.desc}</div>
+                          <div className="text-xs font-bold text-[var(--cor-texto)]">{item.label}</div>
+                          <div className="text-xs text-[#6E6E6E]">{item.desc}</div>
                         </button>
                       ))}
                     </div>
@@ -720,7 +720,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
                   {/* 2. Altura Máxima */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#1A1A1A] block">
+                    <label className="text-xs font-bold   text-[var(--cor-texto)] block">
                       Altura Máxima da Imagem no Topo:
                     </label>
                     <div className="grid grid-cols-5 gap-2">
@@ -738,14 +738,14 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             setFormDados((prev) => ({ ...prev, logoAltura: item.id as any }));
                             atualizarConfig({ logoAltura: item.id as any });
                           }}
-                          className={`p-2 rounded-sm border text-center cursor-pointer transition-all ${
+                          className={`p-2 rounded-lg border text-center cursor-pointer transition-all ${
                             (config.logoAltura || 'padrao') === item.id
-                              ? 'border-[#5C3A22] bg-white ring-1 ring-[#5C3A22]'
-                              : 'border-[#D9D6D0] bg-white/60 hover:bg-white'
+                              ? 'border-[var(--cor-primaria)] bg-white ring-1 ring-[var(--cor-primaria)]'
+                              : 'border-[var(--cor-borda)] bg-white/60 hover:bg-white'
                           }`}
                         >
-                          <div className="text-xs font-bold text-[#1A1A1A]">{item.label}</div>
-                          <div className="text-[10px] text-[#6E6E6E]">{item.h}</div>
+                          <div className="text-xs font-bold text-[var(--cor-texto)]">{item.label}</div>
+                          <div className="text-xs text-[#6E6E6E]">{item.h}</div>
                         </button>
                       ))}
                     </div>
@@ -753,7 +753,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
                   {/* 3. Fundo e Contraste */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-[#1A1A1A] block">
+                    <label className="text-xs font-bold   text-[var(--cor-texto)] block">
                       Fundo do Cabeçalho da Barra:
                     </label>
                     <div className="grid grid-cols-3 gap-2">
@@ -769,14 +769,14 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             setFormDados((prev) => ({ ...prev, logoFundoHeader: item.id as any }));
                             atualizarConfig({ logoFundoHeader: item.id as any });
                           }}
-                          className={`p-2.5 rounded-sm border text-left cursor-pointer transition-all ${
+                          className={`p-2.5 rounded-lg border text-left cursor-pointer transition-all ${
                             (config.logoFundoHeader || 'integrado') === item.id
-                              ? 'border-[#5C3A22] bg-white ring-1 ring-[#5C3A22]'
-                              : 'border-[#D9D6D0] bg-white/60 hover:bg-white'
+                              ? 'border-[var(--cor-primaria)] bg-white ring-1 ring-[var(--cor-primaria)]'
+                              : 'border-[var(--cor-borda)] bg-white/60 hover:bg-white'
                           }`}
                         >
-                          <div className="text-xs font-bold text-[#1A1A1A]">{item.label}</div>
-                          <div className="text-[10px] text-[#6E6E6E]">{item.desc}</div>
+                          <div className="text-xs font-bold text-[var(--cor-texto)]">{item.label}</div>
+                          <div className="text-xs text-[#6E6E6E]">{item.desc}</div>
                         </button>
                       ))}
                     </div>
@@ -785,8 +785,8 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
               )}
 
               {/* Configuração do Monograma */}
-              <div className="space-y-1.5 pt-2 border-t border-[#D9D6D0]">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
+              <div className="space-y-1.5 pt-2 border-t border-[var(--cor-borda)]">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   block">
                   Iniciais do Monograma (1 a 3 letras)
                 </label>
                 <div className="flex items-center gap-3">
@@ -800,7 +800,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                         monogramaIniciais: e.target.value.toUpperCase(),
                       }))
                     }
-                    className="w-24 h-9 px-3 text-xs font-bold text-center uppercase tracking-widest rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                    className="w-24 h-9 px-3 text-xs font-bold text-center   rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                   />
                   <button
                     type="button"
@@ -810,7 +810,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       });
                       mostrarMensagem('sucesso', 'Iniciais do monograma atualizadas!');
                     }}
-                    className="h-9 px-3 rounded-sm bg-[#F2EFEA] hover:bg-[#D9D6D0] text-[#1A1A1A] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer border border-[#D9D6D0]"
+                    className="h-9 px-3 rounded-lg bg-[var(--cor-fundo-destaque)] hover:bg-[var(--cor-borda)] text-[var(--cor-texto)] text-xs font-bold   transition-colors cursor-pointer border border-[var(--cor-borda)]"
                   >
                     Salvar Iniciais
                   </button>
@@ -820,23 +820,23 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
             {/* Coluna Direita: Preview em Tempo Real da Barra Lateral */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-white rounded-sm p-4 border border-[#D9D6D0] shadow-xs">
-                <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#D9D6D0]">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">
-                    <Eye className="w-4 h-4 text-[#5C3A22]" />
+              <div className="bg-white rounded-lg p-4 border border-[var(--cor-borda)] shadow-xs">
+                <div className="flex items-center justify-between mb-3 pb-2 border-b border-[var(--cor-borda)]">
+                  <div className="flex items-center gap-2 text-xs font-bold   text-[var(--cor-texto)]">
+                    <Eye className="w-4 h-4 text-[var(--cor-primaria)]" />
                     <span>Prévia da Barra Lateral</span>
                   </div>
-                  <span className="text-[10px] text-[#5C3A22] font-semibold uppercase tracking-wider">
+                  <span className="text-xs text-[var(--cor-primaria)] font-semibold  ">
                     {config.tipoLogo === 'imagem' ? 'Ajustado Lateralmente' : 'Monograma'}
                   </span>
                 </div>
 
                 {/* Simulador da barra lateral */}
                 <div
-                  className="rounded-sm text-white shadow-md border border-black/30 overflow-hidden"
+                  className="rounded-lg text-white shadow-md border border-black/30 overflow-hidden"
                   style={{ backgroundColor: config.estetica?.corSidebar || '#1A1A1A' }}
                 >
-                  <div className="text-[10px] uppercase font-bold tracking-wider text-[#8F887E] px-4 pt-3 pb-1">
+                  <div className="text-xs  font-bold  text-[#8F887E] px-4 pt-3 pb-1">
                     Cabeçalho da Barra de Navegação:
                   </div>
 
@@ -862,7 +862,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       <div
                         className={`w-full flex items-center justify-center ${
                           config.logoFundoHeader === 'fundo_claro'
-                            ? 'bg-white/95 rounded-xs p-2 shadow-xs border border-white/20'
+                            ? 'bg-white/95 rounded-lg p-2 shadow-xs border border-white/20'
                             : ''
                         }`}
                       >
@@ -885,17 +885,17 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                     ) : (
                       <div className="flex items-center gap-3">
                         <div
-                          className="w-10 h-10 rounded-sm flex items-center justify-center font-bold text-base tracking-wider border-b-2 shadow-xs bg-white text-[#1A1A1A] shrink-0"
+                          className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-base  border-b-2 shadow-xs bg-white text-[var(--cor-texto)] shrink-0"
                           style={{ borderBottomColor: config.estetica?.corPrimaria || '#5C3A22' }}
                         >
                           {config.monogramaIniciais || 'AR'}
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-xs font-bold tracking-wider text-white uppercase truncate">
+                          <h3 className="text-xs font-bold  text-white  truncate">
                             {config.nomeEmpresa || 'Dra. Agda Rodrigues'}
                           </h3>
                           <p
-                            className="text-[10px] font-semibold uppercase tracking-wider truncate"
+                            className="text-xs font-semibold   truncate"
                             style={{ color: config.estetica?.corSecundaria || '#8A6142' }}
                           >
                             {config.subtitulo || 'Harmonização Facial'}
@@ -908,18 +908,18 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   {/* Exemplo de item ativo na prévia */}
                   <div className="p-3 space-y-1.5 text-xs">
                     <div
-                      className="p-2 rounded-sm font-semibold flex items-center justify-between text-white shadow-xs"
+                      className="p-2 rounded-lg font-semibold flex items-center justify-between text-white shadow-xs"
                       style={{ backgroundColor: config.estetica?.corPrimaria || '#5C3A22' }}
                     >
                       <span>Cadastro rápido</span>
-                      <span className="text-[9px] bg-white text-[#1A1A1A] font-bold px-1.5 py-0.5 rounded-sm">
+                      <span className="text-xs bg-white text-[var(--cor-texto)] font-bold px-1.5 py-0.5 rounded-lg">
                         Ativo
                       </span>
                     </div>
 
-                    <div className="p-2 rounded-sm text-[#8F887E] hover:text-white flex items-center justify-between">
+                    <div className="p-2 rounded-lg text-[#8F887E] hover:text-white flex items-center justify-between">
                       <span>Em captação</span>
-                      <span className="text-[10px] text-[#8F887E]">Cadência</span>
+                      <span className="text-xs text-[#8F887E]">Cadência</span>
                     </div>
                   </div>
                 </div>
@@ -932,7 +932,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       setFormDados((prev) => ({ ...prev, logoUrl: '', tipoLogo: 'monograma' }));
                       mostrarMensagem('info', 'Logo removida. Restaurado para monograma tipográfico.');
                     }}
-                    className="mt-3 w-full py-2 rounded-sm text-xs font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-50 border border-rose-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                    className="mt-3 w-full py-2 rounded-lg text-xs font-bold   text-rose-700 hover:bg-rose-50 border border-rose-200 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Remover Imagem e Usar Monograma</span>
@@ -947,11 +947,11 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
         {abaAtiva === 'dados' && (
           <form
             onSubmit={handleSalvarDados}
-            className="bg-white rounded-sm p-5 sm:p-6 border border-[#D9D6D0] shadow-xs space-y-6"
+            className="bg-white rounded-lg p-5 sm:p-6 border border-[var(--cor-borda)] shadow-xs space-y-6"
           >
             <div>
-              <h2 className="text-sm font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#5C3A22]" />
+              <h2 className="text-sm font-bold text-[var(--cor-texto)]   flex items-center gap-2">
+                <FileText className="w-4 h-4 text-[var(--cor-primaria)]" />
                 <span>Dados Oficiais da Empresa & Responsável Técnico</span>
               </h2>
               <p className="text-xs text-[#6E6E6E] mt-1">
@@ -962,7 +962,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Nome da Empresa / Clínica */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>Nome da Clínica / Profissional Titular *</span>
                 </label>
@@ -972,13 +972,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   value={formDados.nomeEmpresa}
                   onChange={(e) => setFormDados((prev) => ({ ...prev, nomeEmpresa: e.target.value }))}
                   placeholder="Ex: Dra. Agda Rodrigues"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden font-semibold"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden font-semibold"
                 />
               </div>
 
               {/* Subtítulo / Especialidade */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <Briefcase className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>Especialidade / Subtítulo *</span>
                 </label>
@@ -988,13 +988,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   value={formDados.subtitulo}
                   onChange={(e) => setFormDados((prev) => ({ ...prev, subtitulo: e.target.value }))}
                   placeholder="Ex: Harmonização Facial"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                 />
               </div>
 
               {/* CRM / Registro Profissional */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>Registro Profissional / CRM / RQE</span>
                 </label>
@@ -1005,13 +1005,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                     setFormDados((prev) => ({ ...prev, registroProfissional: e.target.value }))
                   }
                   placeholder="Ex: CRM-SP 184.920 / RQE 92.410"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                 />
               </div>
 
               {/* CNPJ */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>CNPJ da Clínica</span>
                 </label>
@@ -1020,13 +1020,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   value={formDados.cnpj}
                   onChange={(e) => setFormDados((prev) => ({ ...prev, cnpj: e.target.value }))}
                   placeholder="Ex: 45.123.890/0001-34"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                 />
               </div>
 
               {/* WhatsApp / Telefone */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <Phone className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>Telefone Principal / WhatsApp Comercial</span>
                 </label>
@@ -1035,13 +1035,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   value={formDados.telefone}
                   onChange={(e) => setFormDados((prev) => ({ ...prev, telefone: e.target.value }))}
                   placeholder="Ex: (11) 98452-1920"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                 />
               </div>
 
               {/* E-mail Institucional */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>E-mail Institucional / Contato</span>
                 </label>
@@ -1050,13 +1050,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   value={formDados.email}
                   onChange={(e) => setFormDados((prev) => ({ ...prev, email: e.target.value }))}
                   placeholder="Ex: contato@agdarodrigues.med.br"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                 />
               </div>
 
               {/* Endereço Completo */}
               <div className="space-y-1.5 md:col-span-2">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>Endereço Completo da Clínica</span>
                 </label>
@@ -1065,13 +1065,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   value={formDados.endereco}
                   onChange={(e) => setFormDados((prev) => ({ ...prev, endereco: e.target.value }))}
                   placeholder="Ex: Av. Brigadeiro Faria Lima, 3477 - 12º andar - Itaim Bibi, São Paulo - SP, CEP 04538-133"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                 />
               </div>
 
               {/* Horário de Funcionamento */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>Horário de Funcionamento</span>
                 </label>
@@ -1082,13 +1082,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                     setFormDados((prev) => ({ ...prev, horarioFuncionamento: e.target.value }))
                   }
                   placeholder="Ex: Segunda a Sexta: 08h às 19h | Sábados: 08h às 13h"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                 />
               </div>
 
               {/* Unidade Padrão */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-[#8F887E]" />
                   <span>Nome da Unidade Principal</span>
                 </label>
@@ -1099,16 +1099,16 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                     setFormDados((prev) => ({ ...prev, unidadePadrao: e.target.value }))
                   }
                   placeholder="Ex: Consultório Principal - Itaim Bibi"
-                  className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
                 />
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#D9D6D0] flex justify-end">
+            <div className="pt-4 border-t border-[var(--cor-borda)] flex justify-end">
               <button
                 type="submit"
                 disabled={isCarregandoConfig}
-                className="h-10 px-6 rounded-sm bg-[#1A1A1A] hover:bg-[#5C3A22] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2 shadow-xs"
+                className="h-10 px-6 rounded-lg bg-[var(--cor-texto)] hover:bg-[var(--cor-primaria)] text-white text-xs font-bold   transition-colors cursor-pointer flex items-center gap-2 shadow-xs"
               >
                 <Save className="w-4 h-4" />
                 <span>Salvar Informações da Clínica</span>
@@ -1121,11 +1121,11 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
         {abaAtiva === 'estetica' && (
           <div className="space-y-6">
             {/* Galeria de Presets */}
-            <div className="bg-white rounded-sm p-5 sm:p-6 border border-[#D9D6D0] shadow-xs space-y-4">
+            <div className="bg-white rounded-lg p-5 sm:p-6 border border-[var(--cor-borda)] shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2">
-                    <Palette className="w-4 h-4 text-[#5C3A22]" />
+                  <h2 className="text-sm font-bold text-[var(--cor-texto)]   flex items-center gap-2">
+                    <Palette className="w-4 h-4 text-[var(--cor-primaria)]" />
                     <span>Estéticas & Temas Oficiais da Plataforma</span>
                   </h2>
                   <p className="text-xs text-[#6E6E6E] mt-0.5">
@@ -1136,7 +1136,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setModalSalvarEsteticaAberto(true)}
-                  className="h-9 px-4 rounded-sm bg-[#5C3A22] hover:bg-[#8A6142] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs shrink-0"
+                  className="h-9 px-4 rounded-lg bg-[var(--cor-primaria)] hover:bg-[var(--cor-secundaria)] text-white text-xs font-bold   transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Salvar Estética Atual</span>
@@ -1152,25 +1152,25 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   return (
                     <div
                       key={preset.idPreset}
-                      className={`p-4 rounded-sm border transition-all flex flex-col justify-between ${
+                      className={`p-4 rounded-lg border transition-all flex flex-col justify-between ${
                         isAtiva
-                          ? 'border-[#5C3A22] bg-[#F2EFEA]/40 ring-2 ring-[#5C3A22] shadow-xs'
-                          : 'border-[#D9D6D0] bg-white hover:border-[#8F887E]'
+                          ? 'border-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)]/40 ring-2 ring-[var(--cor-primaria)] shadow-xs'
+                          : 'border-[var(--cor-borda)] bg-white hover:border-[#8F887E]'
                       }`}
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <h3 className="text-xs font-bold text-[var(--cor-texto)]  ">
                             {preset.nomePreset}
                           </h3>
                           {isAtiva && (
-                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-sm bg-[#5C3A22] text-white">
+                            <span className="text-xs font-bold  px-2 py-0.5 rounded-lg bg-[var(--cor-primaria)] text-white">
                               Ativa
                             </span>
                           )}
                         </div>
 
-                        <p className="text-[11px] text-[#6E6E6E] leading-snug">
+                        <p className="text-xs text-[#6E6E6E] leading-snug">
                           {preset.descricao || 'Paleta de cores customizada.'}
                         </p>
 
@@ -1179,44 +1179,44 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                           <div className="flex items-center gap-1.5">
                             <span
                               title="Cor Primária"
-                              className="w-5 h-5 rounded-sm border border-black/10 shadow-2xs"
+                              className="w-5 h-5 rounded-lg border border-black/10 shadow-2xs"
                               style={{ backgroundColor: cPreset.corPrimaria }}
                             />
                             <span
                               title="Cor Secundária"
-                              className="w-5 h-5 rounded-sm border border-black/10 shadow-2xs"
+                              className="w-5 h-5 rounded-lg border border-black/10 shadow-2xs"
                               style={{ backgroundColor: cPreset.corSecundaria }}
                             />
                             <span
                               title="Fundo da Barra Lateral"
-                              className="w-5 h-5 rounded-sm border border-black/10 shadow-2xs"
+                              className="w-5 h-5 rounded-lg border border-black/10 shadow-2xs"
                               style={{ backgroundColor: cPreset.corSidebar }}
                             />
                             <span
                               title="Item Ativo / Clicado"
-                              className="w-5 h-5 rounded-sm border border-black/10 shadow-2xs"
+                              className="w-5 h-5 rounded-lg border border-black/10 shadow-2xs"
                               style={{ backgroundColor: cPreset.corNavAtivoBg }}
                             />
                             <span
                               title="Bloco Inferior da Barra"
-                              className="w-5 h-5 rounded-sm border border-black/10 shadow-2xs"
+                              className="w-5 h-5 rounded-lg border border-black/10 shadow-2xs"
                               style={{ backgroundColor: cPreset.corNavFooterBg }}
                             />
                           </div>
-                          <span className="text-[10px] text-[#8F887E] font-medium block">
+                          <span className="text-xs text-[#8F887E] font-medium block">
                             Paleta harmônica com alto contraste na barra e rodapé.
                           </span>
                         </div>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-[#D9D6D0]/60 flex items-center justify-between gap-2">
+                      <div className="mt-4 pt-3 border-t border-[var(--cor-borda)]/60 flex items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={() => handleSelecionarPreset(preset)}
-                          className={`flex-1 py-1.5 rounded-sm text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                          className={`flex-1 py-1.5 rounded-lg text-xs font-bold   transition-colors cursor-pointer ${
                             isAtiva
-                              ? 'bg-[#1A1A1A] text-white'
-                              : 'bg-[#F2EFEA] text-[#1A1A1A] hover:bg-[#D9D6D0]'
+                              ? 'bg-[var(--cor-primaria)] text-white'
+                              : 'bg-[var(--cor-fundo-destaque)] text-[var(--cor-texto)] hover:bg-[var(--cor-borda)]'
                           }`}
                         >
                           {isAtiva ? 'Em Uso' : 'Aplicar Estética'}
@@ -1227,7 +1227,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="button"
                             onClick={() => removerEsteticaSalva(preset.idPreset)}
                             title="Excluir estética salva"
-                            className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-sm transition-colors cursor-pointer"
+                            className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1240,11 +1240,11 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
             </div>
 
             {/* SELETOR DE CORES GERAIS DA PLATAFORMA */}
-            <div className="bg-white rounded-sm p-5 sm:p-6 border border-[#D9D6D0] shadow-xs space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9D6D0]">
+            <div className="bg-white rounded-lg p-5 sm:p-6 border border-[var(--cor-borda)] shadow-xs space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--cor-borda)]">
                 <div>
-                  <h2 className="text-sm font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-[#5C3A22]" />
+                  <h2 className="text-sm font-bold text-[var(--cor-texto)]   flex items-center gap-2">
+                    <Sliders className="w-4 h-4 text-[var(--cor-primaria)]" />
                     <span>Cores Gerais da Plataforma & Conteúdo</span>
                   </h2>
                   <p className="text-xs text-[#6E6E6E] mt-0.5">
@@ -1255,7 +1255,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSalvarCoresManuais}
-                  className="h-9 px-4 rounded-sm bg-[#5C3A22] hover:bg-[#8A6142] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2 shadow-xs shrink-0 self-start sm:self-auto"
+                  className="h-9 px-4 rounded-lg bg-[var(--cor-primaria)] hover:bg-[var(--cor-secundaria)] text-white text-xs font-bold   transition-colors cursor-pointer flex items-center gap-2 shadow-xs shrink-0 self-start sm:self-auto"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Salvar Cores no Banco</span>
@@ -1264,12 +1264,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {/* 1. Cor Primária */}
-                <div className="p-3.5 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                <div className="p-3.5 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
+                    <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                       Cor Primária (Acentos)
                     </label>
-                    <span className="text-[11px] font-mono text-[#6E6E6E]">
+                    <span className="text-xs  text-[#6E6E6E]">
                       {coresCustomizadas.corPrimaria}
                     </span>
                   </div>
@@ -1278,27 +1278,27 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       type="color"
                       value={coresCustomizadas.corPrimaria}
                       onChange={(e) => handleAtualizarCorManual('corPrimaria', e.target.value)}
-                      className="w-10 h-9 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                      className="w-10 h-9 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                     />
                     <input
                       type="text"
                       value={coresCustomizadas.corPrimaria}
                       onChange={(e) => handleAtualizarCorManual('corPrimaria', e.target.value)}
-                      className="flex-1 h-9 px-3 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                      className="flex-1 h-9 px-3 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                     />
                   </div>
-                  <p className="text-[10px] text-[#6E6E6E]">
+                  <p className="text-xs text-[#6E6E6E]">
                     Botões principais de ação, badges de destaque e barras laterais de POP.
                   </p>
                 </div>
 
                 {/* 2. Cor Secundária */}
-                <div className="p-3.5 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                <div className="p-3.5 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
+                    <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                       Cor Secundária (Apoio)
                     </label>
-                    <span className="text-[11px] font-mono text-[#6E6E6E]">
+                    <span className="text-xs  text-[#6E6E6E]">
                       {coresCustomizadas.corSecundaria}
                     </span>
                   </div>
@@ -1307,27 +1307,27 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       type="color"
                       value={coresCustomizadas.corSecundaria}
                       onChange={(e) => handleAtualizarCorManual('corSecundaria', e.target.value)}
-                      className="w-10 h-9 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                      className="w-10 h-9 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                     />
                     <input
                       type="text"
                       value={coresCustomizadas.corSecundaria}
                       onChange={(e) => handleAtualizarCorManual('corSecundaria', e.target.value)}
-                      className="flex-1 h-9 px-3 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                      className="flex-1 h-9 px-3 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                     />
                   </div>
-                  <p className="text-[10px] text-[#6E6E6E]">
+                  <p className="text-xs text-[#6E6E6E]">
                     Subtítulos, destaques de números de POP e ícones complementares.
                   </p>
                 </div>
 
                 {/* 3. Fundo de Destaques */}
-                <div className="p-3.5 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                <div className="p-3.5 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
+                    <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                       Fundo de Destaques
                     </label>
-                    <span className="text-[11px] font-mono text-[#6E6E6E]">
+                    <span className="text-xs  text-[#6E6E6E]">
                       {coresCustomizadas.corFundoDestaque}
                     </span>
                   </div>
@@ -1336,27 +1336,27 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       type="color"
                       value={coresCustomizadas.corFundoDestaque}
                       onChange={(e) => handleAtualizarCorManual('corFundoDestaque', e.target.value)}
-                      className="w-10 h-9 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                      className="w-10 h-9 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                     />
                     <input
                       type="text"
                       value={coresCustomizadas.corFundoDestaque}
                       onChange={(e) => handleAtualizarCorManual('corFundoDestaque', e.target.value)}
-                      className="flex-1 h-9 px-3 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                      className="flex-1 h-9 px-3 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                     />
                   </div>
-                  <p className="text-[10px] text-[#6E6E6E]">
+                  <p className="text-xs text-[#6E6E6E]">
                     Fundo de blocos de orientação POP e cards de métricas.
                   </p>
                 </div>
 
                 {/* 4. Bordas Neutras */}
-                <div className="p-3.5 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                <div className="p-3.5 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
+                    <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                       Cor de Bordas Neutras
                     </label>
-                    <span className="text-[11px] font-mono text-[#6E6E6E]">
+                    <span className="text-xs  text-[#6E6E6E]">
                       {coresCustomizadas.corBorda}
                     </span>
                   </div>
@@ -1365,27 +1365,27 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       type="color"
                       value={coresCustomizadas.corBorda}
                       onChange={(e) => handleAtualizarCorManual('corBorda', e.target.value)}
-                      className="w-10 h-9 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                      className="w-10 h-9 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                     />
                     <input
                       type="text"
                       value={coresCustomizadas.corBorda}
                       onChange={(e) => handleAtualizarCorManual('corBorda', e.target.value)}
-                      className="flex-1 h-9 px-3 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                      className="flex-1 h-9 px-3 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                     />
                   </div>
-                  <p className="text-[10px] text-[#6E6E6E]">
+                  <p className="text-xs text-[#6E6E6E]">
                     Linhas divisórias de tabelas, cartões e inputs.
                   </p>
                 </div>
 
                 {/* 5. Texto Principal */}
-                <div className="p-3.5 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2 sm:col-span-2">
+                <div className="p-3.5 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2 sm:col-span-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
+                    <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                       Texto Principal da Aplicação
                     </label>
-                    <span className="text-[11px] font-mono text-[#6E6E6E]">
+                    <span className="text-xs  text-[#6E6E6E]">
                       {coresCustomizadas.corTexto}
                     </span>
                   </div>
@@ -1394,16 +1394,16 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       type="color"
                       value={coresCustomizadas.corTexto}
                       onChange={(e) => handleAtualizarCorManual('corTexto', e.target.value)}
-                      className="w-10 h-9 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                      className="w-10 h-9 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                     />
                     <input
                       type="text"
                       value={coresCustomizadas.corTexto}
                       onChange={(e) => handleAtualizarCorManual('corTexto', e.target.value)}
-                      className="flex-1 h-9 px-3 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                      className="flex-1 h-9 px-3 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                     />
                   </div>
-                  <p className="text-[10px] text-[#6E6E6E]">
+                  <p className="text-xs text-[#6E6E6E]">
                     Tipografia de títulos de páginas, parágrafos e dados das tabelas clínicas.
                   </p>
                 </div>
@@ -1411,11 +1411,11 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
             </div>
 
             {/* NOVO PAINEL COMPLETO: CONFIGURAÇÃO DE CORES DA BARRA DE NAVEGAÇÃO */}
-            <div className="bg-white rounded-sm p-5 sm:p-6 border border-[#D9D6D0] shadow-xs space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9D6D0]">
+            <div className="bg-white rounded-lg p-5 sm:p-6 border border-[var(--cor-borda)] shadow-xs space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--cor-borda)]">
                 <div>
-                  <h2 className="text-sm font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2">
-                    <SlidersHorizontal className="w-4 h-4 text-[#5C3A22]" />
+                  <h2 className="text-sm font-bold text-[var(--cor-texto)]   flex items-center gap-2">
+                    <SlidersHorizontal className="w-4 h-4 text-[var(--cor-primaria)]" />
                     <span>Configurações de Cores da Barra de Navegação</span>
                   </h2>
                   <p className="text-xs text-[#6E6E6E] mt-0.5">
@@ -1427,7 +1427,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleAjustarContrasteAutomatico}
-                    className="h-9 px-3.5 rounded-sm bg-[#1A1A1A] hover:bg-[#333333] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2 shadow-xs"
+                    className="h-9 px-3.5 rounded-lg bg-[var(--cor-texto)] hover:bg-[#333333] text-white text-xs font-bold   transition-colors cursor-pointer flex items-center gap-2 shadow-xs"
                   >
                     <Contrast className="w-4 h-4 text-[#C8C3BC]" />
                     <span>Contraste Automático</span>
@@ -1436,7 +1436,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleSalvarCoresManuais}
-                    className="h-9 px-4 rounded-sm bg-[#5C3A22] hover:bg-[#8A6142] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2 shadow-xs"
+                    className="h-9 px-4 rounded-lg bg-[var(--cor-primaria)] hover:bg-[var(--cor-secundaria)] text-white text-xs font-bold   transition-colors cursor-pointer flex items-center gap-2 shadow-xs"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Salvar Cores</span>
@@ -1450,19 +1450,19 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 <div className="lg:col-span-7 space-y-6">
                   {/* SEÇÃO 1: ESTRUTURA DA BARRA */}
                   <div className="space-y-3">
-                    <h3 className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2 text-[#5C3A22]">
+                    <h3 className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-2 text-[var(--cor-primaria)]">
                       <Layers className="w-3.5 h-3.5" />
                       <span>1. Estrutura da Barra Lateral & Títulos de Grupos</span>
                     </h3>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {/* Cor da Sidebar */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Fundo da Barra Lateral
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corSidebar}
                           </span>
                         </div>
@@ -1471,13 +1471,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corSidebar}
                             onChange={(e) => handleAtualizarCorManual('corSidebar', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corSidebar}
                             onChange={(e) => handleAtualizarCorManual('corSidebar', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1486,12 +1486,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Títulos de Categorias */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Títulos de Categoria
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavCategoriaTexto || '#A8A196'}
                           </span>
                         </div>
@@ -1500,13 +1500,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavCategoriaTexto || '#A8A196'}
                             onChange={(e) => handleAtualizarCorManual('corNavCategoriaTexto', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavCategoriaTexto || '#A8A196'}
                             onChange={(e) => handleAtualizarCorManual('corNavCategoriaTexto', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1517,20 +1517,20 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   </div>
 
                   {/* SEÇÃO 2: ESTADOS DOS ITENS (ANTES/DEPOIS DO CURSOR, CLICADO/NÃO CLICADO) */}
-                  <div className="space-y-3 pt-2 border-t border-[#D9D6D0]">
-                    <h3 className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2 text-[#5C3A22]">
+                  <div className="space-y-3 pt-2 border-t border-[var(--cor-borda)]">
+                    <h3 className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-2 text-[var(--cor-primaria)]">
                       <MousePointer className="w-3.5 h-3.5" />
                       <span>2. Estados dos Itens (Antes e Depois do Cursor, Clicado e Não Clicado)</span>
                     </h3>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {/* Cor da Letra Antes do Cursor (Inativo / Não Clicado) */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Letra Antes do Cursor
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavTextoInativo || '#8F887E'}
                           </span>
                         </div>
@@ -1539,13 +1539,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavTextoInativo || '#8F887E'}
                             onChange={(e) => handleAtualizarCorManual('corNavTextoInativo', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavTextoInativo || '#8F887E'}
                             onChange={(e) => handleAtualizarCorManual('corNavTextoInativo', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1554,12 +1554,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Cor da Letra Depois do Cursor (Hover) */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Letra Depois do Cursor (Hover)
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavTextoHover || '#FFFFFF'}
                           </span>
                         </div>
@@ -1568,13 +1568,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavTextoHover || '#FFFFFF'}
                             onChange={(e) => handleAtualizarCorManual('corNavTextoHover', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavTextoHover || '#FFFFFF'}
                             onChange={(e) => handleAtualizarCorManual('corNavTextoHover', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1583,12 +1583,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Fundo do Item no Hover */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Fundo no Hover
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavHoverBg || 'rgba(255,255,255,0.08)'}
                           </span>
                         </div>
@@ -1597,7 +1597,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="text"
                             value={coresCustomizadas.corNavHoverBg || 'rgba(255,255,255,0.08)'}
                             onChange={(e) => handleAtualizarCorManual('corNavHoverBg', e.target.value)}
-                            className="w-full h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A]"
+                            className="w-full h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)]"
                             placeholder="rgba(255,255,255,0.08) ou #262626"
                           />
                         </div>
@@ -1607,12 +1607,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Fundo do Item Clicado / Ativo */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Fundo Quando Clicada (Ativo)
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavAtivoBg || coresCustomizadas.corPrimaria}
                           </span>
                         </div>
@@ -1621,13 +1621,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavAtivoBg || coresCustomizadas.corPrimaria}
                             onChange={(e) => handleAtualizarCorManual('corNavAtivoBg', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavAtivoBg || coresCustomizadas.corPrimaria}
                             onChange={(e) => handleAtualizarCorManual('corNavAtivoBg', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1636,12 +1636,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Letra do Item Clicado / Ativo */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Letra Quando Clicada (Ativo)
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavAtivoTexto || '#FFFFFF'}
                           </span>
                         </div>
@@ -1650,13 +1650,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavAtivoTexto || '#FFFFFF'}
                             onChange={(e) => handleAtualizarCorManual('corNavAtivoTexto', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavAtivoTexto || '#FFFFFF'}
                             onChange={(e) => handleAtualizarCorManual('corNavAtivoTexto', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1665,12 +1665,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Indicador / Borda Lateral do Item Clicado */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Indicador / Borda Clicada
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavAtivoBorda || coresCustomizadas.corSecundaria}
                           </span>
                         </div>
@@ -1679,13 +1679,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavAtivoBorda || coresCustomizadas.corSecundaria}
                             onChange={(e) => handleAtualizarCorManual('corNavAtivoBorda', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavAtivoBorda || coresCustomizadas.corSecundaria}
                             onChange={(e) => handleAtualizarCorManual('corNavAtivoBorda', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1696,25 +1696,25 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                   </div>
 
                   {/* SEÇÃO 3: BLOCO INFERIOR DA BARRA (RODAPÉ / RESPONSÁVEL & NUVEM) */}
-                  <div className="space-y-3 pt-2 border-t border-[#D9D6D0]">
+                  <div className="space-y-3 pt-2 border-t border-[var(--cor-borda)]">
                     <div className="space-y-1">
-                      <h3 className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2 text-[#5C3A22]">
+                      <h3 className="text-xs font-bold text-[var(--cor-texto)]   flex items-center gap-2 text-[var(--cor-primaria)]">
                         <Contrast className="w-3.5 h-3.5" />
                         <span>3. Bloco Inferior da Barra (Responsável, Nuvem & Informações)</span>
                       </h3>
-                      <p className="text-[11px] text-[#6E6E6E]">
+                      <p className="text-xs text-[#6E6E6E]">
                         O bloco inferior possui cores sempre contrastadas e harmonizadas na paleta do fundo para garantir que nome, cargo, status da nuvem e versão estejam 100% visíveis e legíveis.
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {/* Fundo do Bloco Inferior */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Fundo do Bloco Inferior
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavFooterBg || '#111111'}
                           </span>
                         </div>
@@ -1723,13 +1723,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavFooterBg?.startsWith('#') ? coresCustomizadas.corNavFooterBg : '#111111'}
                             onChange={(e) => handleAtualizarCorManual('corNavFooterBg', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavFooterBg || '#111111'}
                             onChange={(e) => handleAtualizarCorManual('corNavFooterBg', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1738,12 +1738,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Texto Principal do Rodapé (Nome do Responsável) */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Nome do Responsável
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavFooterTextoPrincipal || '#FFFFFF'}
                           </span>
                         </div>
@@ -1752,13 +1752,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavFooterTextoPrincipal || '#FFFFFF'}
                             onChange={(e) => handleAtualizarCorManual('corNavFooterTextoPrincipal', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavFooterTextoPrincipal || '#FFFFFF'}
                             onChange={(e) => handleAtualizarCorManual('corNavFooterTextoPrincipal', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1767,12 +1767,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Texto Secundário do Rodapé (Cargo, Nuvem & CRM) */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Cargo & Status da Nuvem
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavFooterTextoSecundario || '#C8C3BC'}
                           </span>
                         </div>
@@ -1781,13 +1781,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavFooterTextoSecundario || '#C8C3BC'}
                             onChange={(e) => handleAtualizarCorManual('corNavFooterTextoSecundario', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavFooterTextoSecundario || '#C8C3BC'}
                             onChange={(e) => handleAtualizarCorManual('corNavFooterTextoSecundario', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1796,12 +1796,12 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       </div>
 
                       {/* Ícone do Rodapé */}
-                      <div className="p-3 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/20 space-y-2">
+                      <div className="p-3 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/20 space-y-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+                          <label className="text-xs font-bold text-[var(--cor-texto)]  ">
                             Ícone de Logout & Ações
                           </label>
-                          <span className="text-[10.5px] font-mono text-[#6E6E6E]">
+                          <span className="text-[10.5px]  text-[#6E6E6E]">
                             {coresCustomizadas.corNavFooterIcone || '#D9D6D0'}
                           </span>
                         </div>
@@ -1810,13 +1810,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             type="color"
                             value={coresCustomizadas.corNavFooterIcone || '#D9D6D0'}
                             onChange={(e) => handleAtualizarCorManual('corNavFooterIcone', e.target.value)}
-                            className="w-9 h-8 rounded-sm border border-[#D9D6D0] cursor-pointer p-0.5 bg-white"
+                            className="w-9 h-8 rounded-lg border border-[var(--cor-borda)] cursor-pointer p-0.5 bg-white"
                           />
                           <input
                             type="text"
                             value={coresCustomizadas.corNavFooterIcone || '#D9D6D0'}
                             onChange={(e) => handleAtualizarCorManual('corNavFooterIcone', e.target.value)}
-                            className="flex-1 h-8 px-2.5 text-xs font-mono rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] uppercase"
+                            className="flex-1 h-8 px-2.5 text-xs  rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] "
                           />
                         </div>
                         <p className="text-[9.5px] text-[#6E6E6E]">
@@ -1829,18 +1829,18 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
                 {/* Coluna Direita: SIMULADOR INTERATIVO EM TEMPO REAL (5 Colunas) */}
                 <div className="lg:col-span-5 space-y-4">
-                  <div className="bg-[#F2EFEA]/40 rounded-sm p-4 border border-[#D9D6D0] space-y-3 sticky top-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#D9D6D0]">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">
-                        <Eye className="w-4 h-4 text-[#5C3A22]" />
+                  <div className="bg-[var(--cor-fundo-destaque)]/40 rounded-lg p-4 border border-[var(--cor-borda)] space-y-3 sticky top-4">
+                    <div className="flex items-center justify-between pb-2 border-b border-[var(--cor-borda)]">
+                      <div className="flex items-center gap-2 text-xs font-bold   text-[var(--cor-texto)]">
+                        <Eye className="w-4 h-4 text-[var(--cor-primaria)]" />
                         <span>Simulador Interativo da Barra</span>
                       </div>
-                      <span className="text-[10px] text-[#5C3A22] font-bold uppercase tracking-wider">
+                      <span className="text-xs text-[var(--cor-primaria)] font-bold  ">
                         Tempo Real
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-[#6E6E6E] leading-snug">
+                    <p className="text-xs text-[#6E6E6E] leading-snug">
                       Passe o cursor sobre os itens abaixo para testar a cor <strong>antes</strong> e <strong>depois</strong> do cursor, o estado clicado e a legibilidade do bloco inferior:
                     </p>
 
@@ -1850,23 +1850,23 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
                       return (
                         <div
-                          className="rounded-sm text-white shadow-lg border border-black/30 overflow-hidden flex flex-col justify-between"
+                          className="rounded-lg text-white shadow-lg border border-black/30 overflow-hidden flex flex-col justify-between"
                           style={{ backgroundColor: cSim.corSidebar }}
                         >
                           {/* Topo / Marca Simulado */}
                           <div className="p-3 border-b border-white/10 bg-black/25 flex items-center gap-2.5">
                             <div
-                              className="w-8 h-8 rounded-sm bg-white text-[#1A1A1A] flex items-center justify-center font-bold text-xs shrink-0 shadow-xs border-b-2"
+                              className="w-8 h-8 rounded-lg bg-white text-[var(--cor-texto)] flex items-center justify-center font-bold text-xs shrink-0 shadow-xs border-b-2"
                               style={{ borderBottomColor: cSim.corPrimaria }}
                             >
                               {config.monogramaIniciais || 'AR'}
                             </div>
                             <div className="min-w-0">
-                              <p className="text-[11px] font-bold tracking-wider text-white uppercase truncate">
+                              <p className="text-xs font-bold  text-white  truncate">
                                 {config.nomeEmpresa || 'Dra. Agda Rodrigues'}
                               </p>
                               <p
-                                className="text-[9px] font-semibold uppercase tracking-wider truncate"
+                                className="text-xs font-semibold   truncate"
                                 style={{ color: cSim.corSecundaria }}
                               >
                                 {config.subtitulo || 'Harmonização Facial'}
@@ -1879,7 +1879,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                             {/* Categoria */}
                             <div
                               style={{ color: cSim.corNavCategoriaTexto }}
-                              className="px-2 text-[9px] font-bold uppercase tracking-wider opacity-90"
+                              className="px-2 text-xs font-bold   opacity-90"
                             >
                               Etapas do Funil
                             </div>
@@ -1891,13 +1891,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                                 color: cSim.corNavAtivoTexto,
                                 borderLeftColor: cSim.corNavAtivoBorda,
                               }}
-                              className="p-2 rounded-sm font-semibold border-l-2 flex items-center justify-between text-xs shadow-xs cursor-default"
+                              className="p-2 rounded-lg font-semibold border-l-2 flex items-center justify-between text-xs shadow-xs cursor-default"
                             >
                               <div className="flex items-center gap-2">
                                 <Flame className="w-3.5 h-3.5" style={{ color: cSim.corNavAtivoTexto }} />
                                 <span className="text-[11.5px]">Em captação</span>
                               </div>
-                              <span className="text-[8.5px] uppercase font-bold tracking-wider px-1 py-0.5 rounded-sm bg-white/20 text-white">
+                              <span className="text-[8.5px]  font-bold  px-1 py-0.5 rounded-lg bg-white/20 text-white">
                                 Clicada
                               </span>
                             </div>
@@ -1916,13 +1916,13 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                                     ? cSim.corNavHoverBg
                                     : 'transparent',
                               }}
-                              className="p-2 rounded-sm flex items-center justify-between text-xs transition-all duration-150 cursor-pointer"
+                              className="p-2 rounded-lg flex items-center justify-between text-xs transition-all duration-150 cursor-pointer"
                             >
                               <div className="flex items-center gap-2">
                                 <Sparkles className="w-3.5 h-3.5 transition-colors" />
                                 <span className="text-[11.5px]">Pós consulta</span>
                               </div>
-                              <span className="text-[9px] opacity-75 font-mono">
+                              <span className="text-xs opacity-75 ">
                                 {simuladorHoverItemId === 'pos_consulta' ? 'Depois do Cursor' : 'Antes do Cursor'}
                               </span>
                             </div>
@@ -1941,7 +1941,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                                     ? cSim.corNavHoverBg
                                     : 'transparent',
                               }}
-                              className="p-2 rounded-sm flex items-center justify-between text-xs transition-all duration-150 cursor-pointer"
+                              className="p-2 rounded-lg flex items-center justify-between text-xs transition-all duration-150 cursor-pointer"
                             >
                               <div className="flex items-center gap-2">
                                 <UserPlus className="w-3.5 h-3.5 transition-colors" />
@@ -1962,14 +1962,14 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                               <div className="flex items-center gap-2 min-w-0">
                                 <div
                                   style={{ backgroundColor: cSim.corPrimaria, color: '#FFFFFF' }}
-                                  className="w-6 h-6 rounded-sm flex items-center justify-center font-bold text-[10px] shrink-0 shadow-xs ring-1 ring-white/15"
+                                  className="w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 shadow-xs ring-1 ring-white/15"
                                 >
                                   {config.monogramaIniciais || 'AR'}
                                 </div>
                                 <div className="min-w-0">
                                   <p
                                     style={{ color: cSim.corNavFooterTextoPrincipal }}
-                                    className="text-[11px] font-bold truncate leading-tight tracking-wide"
+                                    className="text-xs font-bold truncate leading-tight tracking-wide"
                                   >
                                     Dra. Agda Rodrigues
                                   </p>
@@ -1983,7 +1983,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                               </div>
                               <div
                                 style={{ color: cSim.corNavFooterIcone }}
-                                className="p-1 rounded-sm text-xs"
+                                className="p-1 rounded-lg text-xs"
                               >
                                 <LogOut className="w-3.5 h-3.5" />
                               </div>
@@ -1991,7 +1991,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
                             <div
                               style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}
-                              className="flex items-center justify-between pt-1.5 border-t text-[9px]"
+                              className="flex items-center justify-between pt-1.5 border-t text-xs"
                             >
                               <span
                                 style={{ color: cSim.corNavFooterTextoSecundario }}
@@ -2002,7 +2002,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                               </span>
                               <span
                                 style={{ color: cSim.corNavFooterTextoSecundario }}
-                                className="text-[8.5px] uppercase font-mono tracking-wider opacity-85 font-semibold"
+                                className="text-[8.5px]    opacity-85 font-semibold"
                               >
                                 {config.monogramaIniciais || 'AR'} CRM
                               </span>
@@ -2016,9 +2016,9 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleAjustarContrasteAutomatico}
-                        className="w-full py-2 rounded-sm border border-[#D9D6D0] bg-white hover:bg-[#F2EFEA] text-[#1A1A1A] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                        className="w-full py-2 rounded-lg border border-[var(--cor-borda)] bg-white hover:bg-[var(--cor-fundo-destaque)] text-[var(--cor-texto)] text-xs font-bold   transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                       >
-                        <Contrast className="w-3.5 h-3.5 text-[#5C3A22]" />
+                        <Contrast className="w-3.5 h-3.5 text-[var(--cor-primaria)]" />
                         <span>Otimizar Contraste da Paleta</span>
                       </button>
                     </div>
@@ -2031,10 +2031,10 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
         {/* ABA 4: BACKUP & RESTAURAÇÃO */}
         {abaAtiva === 'backup' && (
-          <div className="bg-white rounded-sm p-5 sm:p-6 border border-[#D9D6D0] shadow-xs space-y-6">
+          <div className="bg-white rounded-lg p-5 sm:p-6 border border-[var(--cor-borda)] shadow-xs space-y-6">
             <div>
-              <h2 className="text-sm font-bold text-[#1A1A1A] uppercase tracking-wider flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-[#5C3A22]" />
+              <h2 className="text-sm font-bold text-[var(--cor-texto)]   flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-[var(--cor-primaria)]" />
                 <span>Backup, Exportação & Restauração</span>
               </h2>
               <p className="text-xs text-[#6E6E6E] mt-0.5">
@@ -2044,10 +2044,10 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
               {/* Exportar JSON */}
-              <div className="p-4 rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/30 space-y-3 flex flex-col justify-between">
+              <div className="p-4 rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/30 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
-                    <Download className="w-4 h-4 text-[#5C3A22]" />
+                  <div className="flex items-center gap-2 text-xs font-bold text-[var(--cor-texto)]  ">
+                    <Download className="w-4 h-4 text-[var(--cor-primaria)]" />
                     <span>Exportar Configurações</span>
                   </div>
                   <p className="text-xs text-[#6E6E6E] leading-relaxed">
@@ -2057,7 +2057,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleExportarConfig}
-                  className="w-full py-2.5 rounded-sm bg-[#1A1A1A] hover:bg-[#5C3A22] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                  className="w-full py-2.5 rounded-lg bg-[var(--cor-texto)] hover:bg-[var(--cor-primaria)] text-white text-xs font-bold   transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-xs"
                 >
                   <Download className="w-4 h-4" />
                   <span>Baixar Arquivo JSON</span>
@@ -2065,9 +2065,9 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
               </div>
 
               {/* Limpar Leads Simulados / Zerar Base */}
-              <div className="p-4 rounded-sm border border-amber-300 bg-amber-50/40 space-y-3 flex flex-col justify-between">
+              <div className="p-4 rounded-lg border border-amber-300 bg-amber-50/40 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-amber-950 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-bold text-amber-950  ">
                     <Trash2 className="w-4 h-4 text-amber-700" />
                     <span>Limpar Banco de Pacientes ({leads.length})</span>
                   </div>
@@ -2078,7 +2078,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setModalLimparLeadsAberto(true)}
-                  className="w-full py-2.5 rounded-sm bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                  className="w-full py-2.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold   transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-xs"
                 >
                   <Trash2 className="w-4 h-4" />
                   <span>Zerar Banco de Leads</span>
@@ -2086,9 +2086,9 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
               </div>
 
               {/* Restaurar Padrão Oficial */}
-              <div className="p-4 rounded-sm border border-rose-200 bg-rose-50/40 space-y-3 flex flex-col justify-between">
+              <div className="p-4 rounded-lg border border-rose-200 bg-rose-50/40 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-rose-900 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-bold text-rose-900  ">
                     <AlertTriangle className="w-4 h-4 text-rose-600" />
                     <span>Restaurar Padrão Oficial</span>
                   </div>
@@ -2099,7 +2099,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleResetarGeral}
-                  className="w-full py-2.5 rounded-sm bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                  className="w-full py-2.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold   transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-xs"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Restaurar Identidade</span>
@@ -2116,24 +2116,24 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
       {/* MODAL DE CONFIRMAÇÃO DE LIMPEZA DE LEADS */}
       {modalLimparLeadsAberto && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-sm border border-amber-400 p-6 max-w-md w-full shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
+          <div className="bg-white rounded-lg border border-amber-400 p-6 max-w-md w-full shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center gap-3 border-b border-amber-200 pb-3 text-amber-900">
-              <div className="w-10 h-10 rounded-sm bg-amber-100 flex items-center justify-center text-amber-800 shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center text-amber-800 shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-amber-950">
+                <h3 className="text-sm font-bold   text-amber-950">
                   Zerar Banco de Pacientes / Leads
                 </h3>
                 <p className="text-xs text-amber-800 font-medium">Limpeza de dados de teste</p>
               </div>
             </div>
 
-            <div className="space-y-2 text-xs text-[#1A1A1A] leading-relaxed bg-[#F8F7F4] p-3.5 rounded-sm border border-[#D9D6D0]">
+            <div className="space-y-2 text-xs text-[var(--cor-texto)] leading-relaxed bg-[#F8F7F4] p-3.5 rounded-lg border border-[var(--cor-borda)]">
               <p className="text-[#6E6E6E]">
                 Esta ação apagará permanentemente todos os <strong>{leads.length}</strong> pacientes/leads atualmente cadastrados no CRM, assim como todas as suas anotações e históricos de compras.
               </p>
-              <p className="text-[11px] text-amber-900 font-semibold pt-1">
+              <p className="text-xs text-amber-900 font-semibold pt-1">
                 Utilize esta opção para deixar o banco completamente limpo e pronto para receber leads reais da clínica ou importações via planilha.
               </p>
             </div>
@@ -2143,7 +2143,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 type="button"
                 disabled={isLimpandoLeads}
                 onClick={() => setModalLimparLeadsAberto(false)}
-                className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6E6E6E] hover:bg-[#F2EFEA] rounded-sm transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-bold   text-[#6E6E6E] hover:bg-[var(--cor-fundo-destaque)] rounded-lg transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
@@ -2152,7 +2152,7 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 type="button"
                 disabled={isLimpandoLeads}
                 onClick={handleConfirmarLimpezaLeads}
-                className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white bg-amber-700 hover:bg-amber-800 rounded-sm transition-colors cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold   text-white bg-amber-700 hover:bg-amber-800 rounded-lg transition-colors cursor-pointer shadow-xs"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{isLimpandoLeads ? 'Limpando Base...' : 'Sim, Limpar Todos os Leads'}</span>
@@ -2165,23 +2165,23 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
       {/* MODAL SALVAR NOVA ESTÉTICA */}
       {modalSalvarEsteticaAberto && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-sm border border-[#D9D6D0] p-6 max-w-md w-full shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#D9D6D0]">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#1A1A1A] uppercase tracking-wider">
-                <Palette className="w-4 h-4 text-[#5C3A22]" />
+          <div className="bg-white rounded-lg border border-[var(--cor-borda)] p-6 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--cor-borda)]">
+              <div className="flex items-center gap-2 text-sm font-bold text-[var(--cor-texto)]  ">
+                <Palette className="w-4 h-4 text-[var(--cor-primaria)]" />
                 <span>Salvar Nova Estética</span>
               </div>
               <button
                 type="button"
                 onClick={() => setModalSalvarEsteticaAberto(false)}
-                className="text-[#6E6E6E] hover:text-[#1A1A1A] font-bold text-xs"
+                className="text-[#6E6E6E] hover:text-[var(--cor-texto)] font-bold text-xs"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
+              <label className="text-xs font-bold text-[var(--cor-texto)]   block">
                 Nome da Estética
               </label>
               <input
@@ -2189,25 +2189,25 @@ export const ConfiguracoesEmpresaView: React.FC = () => {
                 value={nomeNovaEstetica}
                 onChange={(e) => setNomeNovaEstetica(e.target.value)}
                 placeholder="Ex: Minha Clínica Ouro & Grafite"
-                className="w-full h-9 px-3 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden"
+                className="w-full h-9 px-3 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden"
               />
-              <p className="text-[11px] text-[#6E6E6E]">
+              <p className="text-xs text-[#6E6E6E]">
                 As 6 cores ajustadas no painel serão vinculadas a este nome e ficarão disponíveis na galeria.
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#D9D6D0]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[var(--cor-borda)]">
               <button
                 type="button"
                 onClick={() => setModalSalvarEsteticaAberto(false)}
-                className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#6E6E6E] hover:bg-[#F2EFEA] rounded-sm transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-bold   text-[#6E6E6E] hover:bg-[var(--cor-fundo-destaque)] rounded-lg transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={handleSalvarEsteticaPersonalizada}
-                className="px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#5C3A22] hover:bg-[#8A6142] text-white rounded-sm transition-colors cursor-pointer shadow-xs"
+                className="px-5 py-2 text-xs font-bold   bg-[var(--cor-primaria)] hover:bg-[var(--cor-secundaria)] text-white rounded-lg transition-colors cursor-pointer shadow-xs"
               >
                 Salvar & Ativar
               </button>

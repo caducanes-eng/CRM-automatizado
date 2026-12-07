@@ -44,9 +44,9 @@ const ETAPAS_FUNIL_METAS: EtapaFunilMeta[] = [
     subtitulo: 'Primeiro contato e qualificação do paciente',
     icone: Flame,
     situacoesAssociadas: ['Em captação', 'Em negociação'],
-    corBadge: 'bg-[#F4EFEA] text-[#5C3A22] border-[#D9CBBF]',
-    corBorda: 'border-[#5C3A22]',
-    corBarra: 'bg-[#5C3A22]',
+    corBadge: 'bg-[#F4EFEA] text-[var(--cor-primaria)] border-[#D9CBBF]',
+    corBorda: 'border-[var(--cor-primaria)]',
+    corBarra: 'bg-[var(--cor-primaria)]',
   },
   {
     id: 'consulta',
@@ -209,14 +209,14 @@ export const FunilConversaoView: React.FC = () => {
     >
       {/* BARRA DE FILTROS SUPERIOR */}
       <div className="flex items-center justify-end pb-2">
-        <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-sm border border-[#D9D6D0] shadow-2xs">
+        <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-[var(--cor-borda)] shadow-2xs">
           <Users className="w-4 h-4 text-[#8F887E]" />
-          <span className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">Responsável:</span>
+          <span className="text-xs font-bold text-[var(--cor-texto)]  ">Responsável:</span>
           <select
             id="select-filtro-responsavel-funil"
             value={filtroResponsavel}
             onChange={(e) => setFiltroResponsavel(e.target.value)}
-            className="text-xs font-semibold text-[#1A1A1A] bg-transparent border-0 focus:outline-hidden cursor-pointer"
+            className="text-xs font-semibold text-[var(--cor-texto)] bg-transparent border-0 focus:outline-hidden cursor-pointer"
           >
             <option value="todos">Toda a Clínica (Geral)</option>
             {responsaveisDisponiveis.map((resp) => (
@@ -233,18 +233,18 @@ export const FunilConversaoView: React.FC = () => {
          ========================================================================= */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Taxa Geral de Conversão */}
-        <div className="bg-white p-5 rounded-sm border border-[#D9D6D0] shadow-xs flex flex-col justify-between">
+        <div className="bg-white p-5 rounded-lg border border-[var(--cor-borda)] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E6E6E]">
+            <span className="text-xs font-bold   text-[#6E6E6E]">
               Taxa Geral de Conversão
             </span>
-            <div className="w-8 h-8 rounded-sm bg-[#EDF6F1] border border-[#C2DFCA] flex items-center justify-center text-[#2D5C43]">
+            <div className="w-8 h-8 rounded-lg bg-[#EDF6F1] border border-[#C2DFCA] flex items-center justify-center text-[#2D5C43]">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-black tracking-tight text-[#1A1A1A] font-mono">
+              <span className="text-3xl font-bold tracking-tight text-[var(--cor-texto)] ">
                 {metricasGerais.taxaConversaoGeral.toFixed(1)}%
               </span>
               <span className="text-xs font-bold text-[#2D5C43]">
@@ -258,38 +258,38 @@ export const FunilConversaoView: React.FC = () => {
         </div>
 
         {/* KPI 2: Faturamento Realizado */}
-        <div className="bg-[#1A1A1A] text-white p-5 rounded-sm border border-[#1A1A1A] shadow-xs flex flex-col justify-between">
+        <div className="bg-[var(--cor-primaria)] text-white p-5 rounded-lg border border-[var(--cor-texto)] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#D9D6D0]">
+            <span className="text-xs font-bold   text-[var(--cor-borda)]">
               Faturamento Realizado
             </span>
-            <div className="w-8 h-8 rounded-sm bg-white/10 flex items-center justify-center text-[#C5A265]">
+            <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-[#C5A265]">
               <Award className="w-4 h-4" />
             </div>
           </div>
           <div>
-            <span className="text-2xl sm:text-3xl font-black tracking-tight text-white block font-mono">
+            <span className="text-2xl sm:text-3xl font-bold tracking-tight text-white block ">
               {formatarMoeda(metricasGerais.totalFaturado)}
             </span>
-            <p className="text-xs text-[#D9D6D0] mt-1">
+            <p className="text-xs text-[var(--cor-borda)] mt-1">
               Ticket Médio: <strong className="text-white">{formatarMoeda(metricasGerais.ticketMedio)}</strong>
             </p>
           </div>
         </div>
 
         {/* KPI 3: Pipeline em Processo */}
-        <div className="bg-white p-5 rounded-sm border border-[#D9D6D0] shadow-xs flex flex-col justify-between">
+        <div className="bg-white p-5 rounded-lg border border-[var(--cor-borda)] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E6E6E]">
+            <span className="text-xs font-bold   text-[#6E6E6E]">
               Pipeline em Processo
             </span>
-            <div className="w-8 h-8 rounded-sm bg-[#F4EFEA] border border-[#D9CBBF] flex items-center justify-center text-[#5C3A22]">
+            <div className="w-8 h-8 rounded-lg bg-[#F4EFEA] border border-[#D9CBBF] flex items-center justify-center text-[var(--cor-primaria)]">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black tracking-tight text-[#5C3A22] font-mono">
+              <span className="text-2xl font-bold tracking-tight text-[var(--cor-primaria)] ">
                 {formatarMoeda(metricasGerais.pipelinePotencial)}
               </span>
             </div>
@@ -300,18 +300,18 @@ export const FunilConversaoView: React.FC = () => {
         </div>
 
         {/* KPI 4: Taxa de Perda */}
-        <div className="bg-white p-5 rounded-sm border border-[#D9D6D0] shadow-xs flex flex-col justify-between">
+        <div className="bg-white p-5 rounded-lg border border-[var(--cor-borda)] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E6E6E]">
+            <span className="text-xs font-bold   text-[#6E6E6E]">
               Taxa de Perdas / Descarte
             </span>
-            <div className="w-8 h-8 rounded-sm bg-[#F5EEED] border border-[#DAC0BD] flex items-center justify-center text-[#7A322C]">
+            <div className="w-8 h-8 rounded-lg bg-[#F5EEED] border border-[#DAC0BD] flex items-center justify-center text-[#7A322C]">
               <UserX className="w-4 h-4" />
             </div>
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-black tracking-tight text-[#7A322C] font-mono">
+              <span className="text-3xl font-bold tracking-tight text-[#7A322C] ">
                 {metricasGerais.taxaPerdaGeral.toFixed(1)}%
               </span>
               <span className="text-xs text-[#6E6E6E]">
@@ -328,11 +328,11 @@ export const FunilConversaoView: React.FC = () => {
       {/* =========================================================================
           REPRESENTAÇÃO VISUAL PROGRESSIVA DO FUNIL
          ========================================================================= */}
-      <div className="bg-white rounded-sm border border-[#D9D6D0] shadow-xs p-5 sm:p-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9D6D0] pb-4">
+      <div className="bg-white rounded-lg border border-[var(--cor-borda)] shadow-xs p-5 sm:p-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--cor-borda)] pb-4">
           <div>
-            <h2 className="text-sm sm:text-base font-bold tracking-wide text-[#1A1A1A] uppercase flex items-center gap-2">
-              <span className="text-[#5C3A22]">01</span>
+            <h2 className="text-sm sm:text-base font-bold tracking-wide text-[var(--cor-texto)]  flex items-center gap-2">
+              <span className="text-[var(--cor-primaria)]">01</span>
               <span>Passagem & Distribuição do Funil</span>
             </h2>
             <p className="text-xs text-[#6E6E6E]">
@@ -344,7 +344,7 @@ export const FunilConversaoView: React.FC = () => {
             <button
               type="button"
               onClick={() => setEtapaSelecionadaId(null)}
-              className="text-xs font-bold text-[#5C3A22] hover:text-[#1A1A1A] uppercase tracking-wider cursor-pointer"
+              className="text-xs font-bold text-[var(--cor-primaria)] hover:text-[var(--cor-texto)]   cursor-pointer"
             >
               ✕ Mostrar todas as etapas
             </button>
@@ -363,47 +363,47 @@ export const FunilConversaoView: React.FC = () => {
                 onClick={() =>
                   setEtapaSelecionadaId(isSelecionada ? null : etapa.id)
                 }
-                className={`p-4 rounded-sm border transition-all cursor-pointer ${
+                className={`p-4 rounded-lg border transition-all cursor-pointer ${
                   isSelecionada
-                    ? 'bg-[#F2EFEA] border-[#5C3A22] ring-1 ring-[#5C3A22] shadow-xs'
-                    : 'bg-[#F8F7F4]/50 border-[#D9D6D0] hover:bg-[#F2EFEA]/60'
+                    ? 'bg-[var(--cor-fundo-destaque)] border-[var(--cor-primaria)] ring-1 ring-[var(--cor-primaria)] shadow-xs'
+                    : 'bg-[#F8F7F4]/50 border-[var(--cor-borda)] hover:bg-[var(--cor-fundo-destaque)]/60'
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-2.5">
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-9 h-9 rounded-sm flex items-center justify-center border shadow-2xs ${etapa.corBadge}`}
+                      className={`w-9 h-9 rounded-lg flex items-center justify-center border shadow-2xs ${etapa.corBadge}`}
                     >
                       <Icone className="w-4 h-4" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-xs sm:text-sm font-bold text-[#1A1A1A] uppercase tracking-wide">
+                        <h3 className="text-xs sm:text-sm font-bold text-[var(--cor-texto)]  tracking-wide">
                           {etapa.titulo}
                         </h3>
-                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold bg-white text-[#1A1A1A] border border-[#D9D6D0]">
+                        <span className="px-2 py-0.5 rounded-lg text-xs font-bold bg-white text-[var(--cor-texto)] border border-[var(--cor-borda)]">
                           {etapa.quantidade} {etapa.quantidade === 1 ? 'paciente' : 'pacientes'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#6E6E6E]">{etapa.subtitulo}</p>
+                      <p className="text-xs text-[#6E6E6E]">{etapa.subtitulo}</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-4 text-xs">
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-[#8F887E] block">
+                      <span className="text-xs  font-bold text-[#8F887E] block">
                         Volume Potencial
                       </span>
-                      <span className="font-bold text-[#1A1A1A] font-mono">
+                      <span className="font-bold text-[var(--cor-texto)] ">
                         {formatarMoeda(etapa.valorPotencial)}
                       </span>
                     </div>
 
                     <div className="text-right">
-                      <span className="text-[10px] uppercase font-bold text-[#8F887E] block">
+                      <span className="text-xs  font-bold text-[#8F887E] block">
                         % do Pipeline
                       </span>
-                      <span className="font-bold text-[#5C3A22] font-mono">
+                      <span className="font-bold text-[var(--cor-primaria)] ">
                         {etapa.percentualDoTotal.toFixed(1)}%
                       </span>
                     </div>
@@ -428,17 +428,17 @@ export const FunilConversaoView: React.FC = () => {
       {/* =========================================================================
           TABELA DETALHADA DE PACIENTES POR ETAPA DO FUNIL
          ========================================================================= */}
-      <div className="bg-white rounded-sm border border-[#D9D6D0] shadow-xs overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-[#D9D6D0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-lg border border-[var(--cor-borda)] shadow-xs overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[var(--cor-borda)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm sm:text-base font-bold tracking-wide text-[#1A1A1A] uppercase flex items-center gap-2">
-              <span className="text-[#5C3A22]">02</span>
+            <h2 className="text-sm sm:text-base font-bold tracking-wide text-[var(--cor-texto)]  flex items-center gap-2">
+              <span className="text-[var(--cor-primaria)]">02</span>
               <span>
                 {etapaSelecionadaId
                   ? `Pacientes em "${ETAPAS_FUNIL_METAS.find((m) => m.id === etapaSelecionadaId)?.titulo}"`
                   : 'Detalhamento Completo de Pacientes no Funil'}
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-[#F2EFEA] text-[#1A1A1A] border border-[#D9D6D0]">
+              <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-[var(--cor-fundo-destaque)] text-[var(--cor-texto)] border border-[var(--cor-borda)]">
                 {leadsDetalhamento.length} paciente(s)
               </span>
             </h2>
@@ -452,14 +452,14 @@ export const FunilConversaoView: React.FC = () => {
           <table className="w-full text-left border-collapse text-xs">
             <thead className="tabela-ar-thead">
               <tr>
-                <th className="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">Paciente</th>
-                <th className="py-3 px-3 font-bold uppercase tracking-wider text-[11px]">Situação</th>
-                <th className="py-3 px-3 font-bold uppercase tracking-wider text-[11px]">Interesse</th>
-                <th className="py-3 px-3 text-right font-bold uppercase tracking-wider text-[11px]">Possível Valor</th>
-                <th className="py-3 px-3 text-right font-bold uppercase tracking-wider text-[11px]">Total Realizado</th>
-                <th className="py-3 px-3 font-bold uppercase tracking-wider text-[11px]">Status da Venda</th>
-                <th className="py-3 px-3 font-bold uppercase tracking-wider text-[11px]">Responsável</th>
-                <th className="py-3 px-4 text-center font-bold uppercase tracking-wider text-[11px]">Ficha</th>
+                <th className="py-3 px-4 font-bold   text-xs">Paciente</th>
+                <th className="py-3 px-3 font-bold   text-xs">Situação</th>
+                <th className="py-3 px-3 font-bold   text-xs">Interesse</th>
+                <th className="py-3 px-3 text-right font-bold   text-xs">Possível Valor</th>
+                <th className="py-3 px-3 text-right font-bold   text-xs">Total Realizado</th>
+                <th className="py-3 px-3 font-bold   text-xs">Status da Venda</th>
+                <th className="py-3 px-3 font-bold   text-xs">Responsável</th>
+                <th className="py-3 px-4 text-center font-bold   text-xs">Ficha</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#D9D6D0]">
@@ -468,7 +468,7 @@ export const FunilConversaoView: React.FC = () => {
                   <td colSpan={8} className="py-12 text-center text-[#8F887E]">
                     <div className="max-w-xs mx-auto space-y-2">
                       <Users className="w-8 h-8 mx-auto text-[#8F887E]" />
-                      <p className="text-xs font-semibold text-[#1A1A1A]">Nenhum paciente nesta etapa.</p>
+                      <p className="text-xs font-semibold text-[var(--cor-texto)]">Nenhum paciente nesta etapa.</p>
                     </div>
                   </td>
                 </tr>
@@ -476,37 +476,37 @@ export const FunilConversaoView: React.FC = () => {
                 leadsDetalhamento.map((lead, idx) => {
                   const totalComprado = comprasPorLead.get(lead.id) || 0;
                   const isEven = idx % 2 === 1;
-                  const rowBg = isEven ? 'bg-[#F2EFEA]/40' : 'bg-white';
+                  const rowBg = isEven ? 'bg-[var(--cor-fundo-destaque)]/40' : 'bg-white';
 
                   return (
                     <tr
                       key={lead.id}
-                      className={`${rowBg} hover:bg-[#F2EFEA] transition-colors border-b border-[#D9D6D0]/60`}
+                      className={`${rowBg} hover:bg-[var(--cor-fundo-destaque)] transition-colors border-b border-[var(--cor-borda)]/60`}
                     >
                       <td className="py-3 px-4 font-bold">
                         <button
                           type="button"
                           onClick={() => abrirFichaLead(lead.id)}
-                          className="text-left text-[#1A1A1A] hover:text-[#5C3A22] flex items-center gap-1.5 group cursor-pointer"
+                          className="text-left text-[var(--cor-texto)] hover:text-[var(--cor-primaria)] flex items-center gap-1.5 group cursor-pointer"
                         >
                           <span>{lead.nome}</span>
                           <ExternalLink className="w-3 h-3 text-[#8F887E] opacity-0 group-hover:opacity-100 transition-opacity" />
                         </button>
                       </td>
                       <td className="py-3 px-3">
-                        <span className="inline-block px-2 py-0.5 rounded-sm bg-white text-[#1A1A1A] border border-[#D9D6D0] text-[11px]">
+                        <span className="inline-block px-2 py-0.5 rounded-lg bg-white text-[var(--cor-texto)] border border-[var(--cor-borda)] text-xs">
                           {lead.situacao}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-[#1A1A1A] max-w-[160px] truncate">
+                      <td className="py-3 px-3 text-[var(--cor-texto)] max-w-[160px] truncate">
                         {lead.interesse || '-'}
                       </td>
-                      <td className="py-3 px-3 text-right font-medium text-[#1A1A1A] font-mono">
+                      <td className="py-3 px-3 text-right font-medium text-[var(--cor-texto)] ">
                         {lead.possivelValor > 0 ? formatarMoeda(lead.possivelValor) : '-'}
                       </td>
-                      <td className="py-3 px-3 text-right font-bold font-mono">
+                      <td className="py-3 px-3 text-right font-bold ">
                         {totalComprado > 0 ? (
-                          <span className="text-[#5C3A22] bg-[#F2EFEA] px-2 py-0.5 rounded-sm border border-[#5C3A22]/20">
+                          <span className="text-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)] px-2 py-0.5 rounded-lg border border-[var(--cor-primaria)]/20">
                             {formatarMoeda(totalComprado)}
                           </span>
                         ) : (
@@ -515,23 +515,23 @@ export const FunilConversaoView: React.FC = () => {
                       </td>
                       <td className="py-3 px-3">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider ${
+                          className={`inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold   ${
                             lead.statusVenda === 'Venda feita'
                               ? 'bg-[#EDF5F0] text-[#1E4D30] border border-[#BED8C7]'
                               : lead.statusVenda === 'Perdido'
                               ? 'bg-[#F5EEED] text-[#7A322C] border border-[#DAC0BD]'
-                              : 'bg-[#F4EFEA] text-[#5C3A22] border border-[#D9CBBF]'
+                              : 'bg-[#F4EFEA] text-[var(--cor-primaria)] border border-[#D9CBBF]'
                           }`}
                         >
                           {lead.statusVenda}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-[#1A1A1A]">{lead.responsavel}</td>
+                      <td className="py-3 px-3 text-[var(--cor-texto)]">{lead.responsavel}</td>
                       <td className="py-3 px-4 text-center">
                         <button
                           type="button"
                           onClick={() => abrirFichaLead(lead.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1A1A1A] hover:bg-[#5C3A22] text-white font-bold text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cor-texto)] hover:bg-[var(--cor-primaria)] text-white font-bold text-xs   transition-colors cursor-pointer"
                         >
                           <span>Ficha</span>
                           <ChevronRight className="w-3 h-3" />

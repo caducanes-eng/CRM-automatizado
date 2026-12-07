@@ -130,8 +130,8 @@ export function getStatusVendaEstilo(status: StatusVenda | string) {
     case 'Em processo':
     default:
       return {
-        badge: 'bg-[#F5EFEB] text-[#5C3A22] border-[#D9CDBF]',
-        dot: 'bg-[#8A6142]',
+        badge: 'bg-[#F5EFEB] text-[var(--cor-primaria)] border-[#D9CDBF]',
+        dot: 'bg-[var(--cor-secundaria)]',
         borderLeft: 'border-l-[#8A6142]',
         hoverBg: 'hover:bg-[#FAF6F2]',
         label: 'Em processo',
@@ -159,7 +159,7 @@ export function getSituacaoEstilo(situacao: SituacaoLead | string) {
     case 'Nutrição':
       return 'bg-[#F2F6ED] text-[#344D1E] border-[#CFDEC0]';
     default:
-      return 'bg-white text-[#1A1A1A] border-[#D9D6D0]';
+      return 'bg-white text-[var(--cor-texto)] border-[var(--cor-borda)]';
   }
 }
 
@@ -574,9 +574,9 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
   };
 
   return (
-    <div id="bloco-tabela-leads" className="bg-white rounded-sm border border-[#D9D6D0] shadow-xs overflow-hidden">
+    <div id="bloco-tabela-leads" className="bg-white rounded-lg border border-[var(--cor-borda)] shadow-xs overflow-hidden">
       {/* Indicadores Rápidos de Cadência e Contato */}
-      <div className="p-4 sm:p-5 border-b border-[#D9D6D0] bg-[#FAF8F5]/60">
+      <div className="p-4 sm:p-5 border-b border-[var(--cor-borda)] bg-[#FAF8F5]/60">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {/* Contatar Hoje */}
           <button
@@ -585,14 +585,14 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             onClick={() =>
               setFiltroCadencia(filtroCadencia === 'contatar_hoje' ? 'todos' : 'contatar_hoje')
             }
-            className={`p-3 rounded-sm border text-left transition-all cursor-pointer ${
+            className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
               filtroCadencia === 'contatar_hoje'
                 ? 'bg-amber-50 border-amber-600 ring-1 ring-amber-600 shadow-xs'
                 : 'bg-amber-50/40 border-amber-200 hover:bg-amber-50'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-amber-900 uppercase tracking-wider">
+              <span className="text-xs font-bold text-amber-900  ">
                 Contatar Hoje
               </span>
               <Calendar className="w-4 h-4 text-amber-700" />
@@ -607,19 +607,19 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             id="card-filtro-leads-em-dia"
             type="button"
             onClick={() => setFiltroCadencia(filtroCadencia === 'em_dia' ? 'todos' : 'em_dia')}
-            className={`p-3 rounded-sm border text-left transition-all cursor-pointer ${
+            className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
               filtroCadencia === 'em_dia'
-                ? 'bg-white border-[#5C3A22] ring-1 ring-[#5C3A22] shadow-xs'
-                : 'bg-white/80 border-[#D9D6D0] hover:bg-[#F2EFEA]'
+                ? 'bg-white border-[var(--cor-primaria)] ring-1 ring-[var(--cor-primaria)] shadow-xs'
+                : 'bg-white/80 border-[var(--cor-borda)] hover:bg-[var(--cor-fundo-destaque)]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-[#1A1A1A] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[var(--cor-texto)]  ">
                 Em Dia
               </span>
-              <CheckCircle2 className="w-4 h-4 text-[#5C3A22]" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--cor-primaria)]" />
             </div>
-            <p className="text-xl sm:text-2xl font-bold text-[#1A1A1A] mt-1">
+            <p className="text-xl sm:text-2xl font-bold text-[var(--cor-texto)] mt-1">
               {contagensCadencia.emDia}
             </p>
           </button>
@@ -629,14 +629,14 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             id="card-filtro-leads-atrasados"
             type="button"
             onClick={() => setFiltroCadencia(filtroCadencia === 'atrasados' ? 'todos' : 'atrasados')}
-            className={`p-3 rounded-sm border text-left transition-all cursor-pointer ${
+            className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
               filtroCadencia === 'atrasados'
                 ? 'bg-rose-50 border-rose-500 ring-1 ring-rose-500 shadow-xs'
                 : 'bg-rose-50/40 border-rose-200 hover:bg-rose-50'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-rose-800 uppercase tracking-wider">
+              <span className="text-xs font-bold text-rose-800  ">
                 Atrasados
               </span>
               <AlertCircle className="w-4 h-4 text-rose-600" />
@@ -651,19 +651,19 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             id="card-filtro-leads-adiantados"
             type="button"
             onClick={() => setFiltroCadencia(filtroCadencia === 'adiantados' ? 'todos' : 'adiantados')}
-            className={`p-3 rounded-sm border text-left transition-all cursor-pointer ${
+            className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
               filtroCadencia === 'adiantados'
-                ? 'bg-white border-[#5C3A22] ring-1 ring-[#5C3A22] shadow-xs'
-                : 'bg-white/80 border-[#D9D6D0] hover:bg-[#F2EFEA]'
+                ? 'bg-white border-[var(--cor-primaria)] ring-1 ring-[var(--cor-primaria)] shadow-xs'
+                : 'bg-white/80 border-[var(--cor-borda)] hover:bg-[var(--cor-fundo-destaque)]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-[#5C3A22] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[var(--cor-primaria)]  ">
                 Adiantados
               </span>
-              <TrendingUp className="w-4 h-4 text-[#5C3A22]" />
+              <TrendingUp className="w-4 h-4 text-[var(--cor-primaria)]" />
             </div>
-            <p className="text-xl sm:text-2xl font-bold text-[#5C3A22] mt-1">
+            <p className="text-xl sm:text-2xl font-bold text-[var(--cor-primaria)] mt-1">
               {contagensCadencia.adiantados}
             </p>
           </button>
@@ -673,19 +673,19 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             id="card-filtro-leads-sem-etapa"
             type="button"
             onClick={() => setFiltroCadencia(filtroCadencia === 'sem_etapa' ? 'todos' : 'sem_etapa')}
-            className={`p-3 rounded-sm border text-left transition-all cursor-pointer ${
+            className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
               filtroCadencia === 'sem_etapa'
                 ? 'bg-white border-[#8F887E] ring-1 ring-[#8F887E] shadow-xs'
-                : 'bg-white/80 border-[#D9D6D0] hover:bg-[#F2EFEA]'
+                : 'bg-white/80 border-[var(--cor-borda)] hover:bg-[var(--cor-fundo-destaque)]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-[#8F887E] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#8F887E]  ">
                 Sem Etapa
               </span>
               <AlertTriangle className="w-4 h-4 text-[#8F887E]" />
             </div>
-            <p className="text-xl sm:text-2xl font-bold text-[#1A1A1A] mt-1">
+            <p className="text-xl sm:text-2xl font-bold text-[var(--cor-texto)] mt-1">
               {contagensCadencia.semEtapa}
             </p>
           </button>
@@ -693,13 +693,13 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
       </div>
 
       {/* Header com Filtros */}
-      <div className="p-4 sm:p-5 border-b border-[#D9D6D0] space-y-3">
+      <div className="p-4 sm:p-5 border-b border-[var(--cor-borda)] space-y-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs sm:text-sm font-bold tracking-wide text-[#1A1A1A] uppercase">
+            <span className="text-xs sm:text-sm font-bold tracking-wide text-[var(--cor-texto)] ">
               Pacientes
             </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-[#F2EFEA] text-[#1A1A1A] border border-[#D9D6D0]">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-[var(--cor-fundo-destaque)] text-[var(--cor-texto)] border border-[var(--cor-borda)]">
               {leadsFiltradosEOrdenados.length} de {leads.length}
             </span>
           </div>
@@ -714,7 +714,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                   setFiltroStatusVenda('todos');
                   setFiltroCadencia('todos');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs text-[#5C3A22] hover:text-[#1A1A1A] font-bold uppercase tracking-wider transition-colors cursor-pointer mr-1"
+                className="inline-flex items-center gap-1.5 text-xs text-[var(--cor-primaria)] hover:text-[var(--cor-texto)] font-bold   transition-colors cursor-pointer mr-1"
               >
                 <X className="w-3.5 h-3.5" />
                 Limpar filtros
@@ -725,10 +725,10 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
               id="btn-reset-col-widths"
               type="button"
               onClick={handleResetarTodasLarguras}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-xs font-bold uppercase tracking-wider bg-white border border-[#D9D6D0] hover:border-[#5C3A22] hover:bg-[#FAF8F5] text-[#1A1A1A] shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold   bg-white border border-[var(--cor-borda)] hover:border-[var(--cor-primaria)] hover:bg-[#FAF8F5] text-[var(--cor-texto)] shadow-2xs transition-all cursor-pointer"
               title="Restaurar a largura padrão de todas as colunas da planilha"
             >
-              <RotateCcw className="w-3 h-3 text-[#5C3A22]" />
+              <RotateCcw className="w-3 h-3 text-[var(--cor-primaria)]" />
               <span>Ajuste Padrão de Colunas</span>
             </button>
 
@@ -736,10 +736,10 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
               id="btn-import-export-leads"
               type="button"
               onClick={() => setIsImportExportOpen(true)}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm text-xs font-bold uppercase tracking-wider bg-white border border-[#D9D6D0] hover:border-[#5C3A22] hover:bg-[#FAF8F5] text-[#1A1A1A] shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold   bg-white border border-[var(--cor-borda)] hover:border-[var(--cor-primaria)] hover:bg-[#FAF8F5] text-[var(--cor-texto)] shadow-2xs transition-all cursor-pointer"
               title="Exportar clientes, importar planilha ou baixar modelo oficial"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#5C3A22]" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[var(--cor-primaria)]" />
               <span>Importar / Exportar Clientes</span>
             </button>
           </div>
@@ -756,13 +756,13 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar por paciente, procedimento ou responsável..."
-              className="w-full h-9 pl-9 pr-8 text-xs rounded-sm border border-[#D9D6D0] bg-[#F2EFEA]/30 text-[#1A1A1A] focus:bg-white focus:outline-hidden focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] transition-all placeholder:text-[#8F887E]"
+              className="w-full h-9 pl-9 pr-8 text-xs rounded-lg border border-[var(--cor-borda)] bg-[var(--cor-fundo-destaque)]/30 text-[var(--cor-texto)] focus:bg-white focus:outline-hidden focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] transition-all placeholder:text-[#8F887E]"
             />
             {busca && (
               <button
                 type="button"
                 onClick={() => setBusca('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8F887E] hover:text-[#1A1A1A] cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8F887E] hover:text-[var(--cor-texto)] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -771,14 +771,14 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
 
           {/* Filtro por Situação (Menu Suspenso) */}
           <div className="lg:col-span-4 flex items-center gap-2">
-            <label htmlFor="filtro-situacao-select" className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider shrink-0">
+            <label htmlFor="filtro-situacao-select" className="text-xs font-bold text-[var(--cor-texto)]   shrink-0">
               Situação:
             </label>
             <select
               id="filtro-situacao-select"
               value={filtroSituacao}
               onChange={(e) => setFiltroSituacao(e.target.value)}
-              className="w-full h-9 px-2.5 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:outline-hidden focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] transition-all cursor-pointer font-medium"
+              className="w-full h-9 px-2.5 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:outline-hidden focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] transition-all cursor-pointer font-medium"
             >
               <option value="todos">Todas as Situações</option>
               {TODAS_SITUACOES.map((sit) => (
@@ -791,14 +791,14 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
 
           {/* Filtro por Status da Venda (Menu Suspenso com contagens) */}
           <div className="lg:col-span-3 flex items-center gap-2">
-            <label htmlFor="filtro-status-venda-select" className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider shrink-0">
+            <label htmlFor="filtro-status-venda-select" className="text-xs font-bold text-[var(--cor-texto)]   shrink-0">
               Status:
             </label>
             <select
               id="filtro-status-venda-select"
               value={filtroStatusVenda}
               onChange={(e) => setFiltroStatusVenda(e.target.value)}
-              className="w-full h-9 px-2.5 text-xs rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:outline-hidden focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] transition-all cursor-pointer font-medium"
+              className="w-full h-9 px-2.5 text-xs rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:outline-hidden focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] transition-all cursor-pointer font-medium"
             >
               <option value="todos">Todos ({contagensStatus.total})</option>
               <option value="Em processo">Em processo ({contagensStatus.emProcesso})</option>
@@ -829,7 +829,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             ))}
           </colgroup>
 
-          <thead className="tabela-ar-thead bg-[#1A1A1A] text-white select-none border-b border-black/30">
+          <thead className="tabela-ar-thead bg-[var(--cor-primaria)] text-white select-none border-b border-black/30">
             <tr>
               {COLUNAS_TABELA_LEADS.map((col, idx) => {
                 const isSorted = col.sortField && sortField === col.sortField;
@@ -848,7 +848,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                         handleSort(col.sortField);
                       }
                     }}
-                    className={`relative py-3 px-3 transition-colors group select-none font-bold uppercase tracking-wider text-[11px] text-white border-r border-white/10 ${
+                    className={`relative py-3 px-3 transition-colors group select-none font-bold   text-xs text-white border-r border-white/10 ${
                       col.sortField ? 'cursor-pointer hover:bg-[#2A2A2A]' : ''
                     } ${
                       col.align === 'right'
@@ -899,8 +899,8 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                 <td colSpan={COLUNAS_TABELA_LEADS.length} className="py-12 text-center text-[#8F887E]">
                   <div className="max-w-xs mx-auto space-y-2">
                     <User className="w-8 h-8 mx-auto text-[#8F887E]" />
-                    <p className="text-xs font-semibold text-[#1A1A1A]">Nenhum paciente encontrado.</p>
-                    <p className="text-[11px] text-[#6E6E6E]">Cadastre um novo paciente acima ou ajuste os filtros.</p>
+                    <p className="text-xs font-semibold text-[var(--cor-texto)]">Nenhum paciente encontrado.</p>
+                    <p className="text-xs text-[#6E6E6E]">Cadastre um novo paciente acima ou ajuste os filtros.</p>
                   </div>
                 </td>
               </tr>
@@ -913,20 +913,20 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
 
                 // Linhas alternadas branco e #F2EFEA com borda esquerda colorida discreta
                 const isEven = idx % 2 === 1;
-                const baseBgClass = isEven ? 'bg-[#F2EFEA]/40' : 'bg-white';
+                const baseBgClass = isEven ? 'bg-[var(--cor-fundo-destaque)]/40' : 'bg-white';
 
                 return (
                   <tr
                     key={lead.id}
                     id={`lead-row-${lead.id}`}
-                    className={`${baseBgClass} ${statusEstilo.hoverBg} ${statusEstilo.borderLeft} border-l-[3px] transition-colors border-b border-[#D9D6D0]/60`}
+                    className={`${baseBgClass} ${statusEstilo.hoverBg} ${statusEstilo.borderLeft} border-l-[3px] transition-colors border-b border-[var(--cor-borda)]/60`}
                   >
                     {/* Nome (Clicável para abrir ficha) */}
                     <td className="py-3 px-3 font-bold truncate">
                       <button
                         type="button"
                         onClick={() => handleOpenFichaClick(lead.id)}
-                        className="text-left font-bold text-[#1A1A1A] hover:text-[#5C3A22] flex items-center gap-1.5 group cursor-pointer max-w-full truncate"
+                        className="text-left font-bold text-[var(--cor-texto)] hover:text-[var(--cor-primaria)] flex items-center gap-1.5 group cursor-pointer max-w-full truncate"
                       >
                         <span className="truncate">{lead.nome}</span>
                         <ExternalLink className="w-3 h-3 text-[#8F887E] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
@@ -940,10 +940,10 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                         onChange={(e) =>
                           handleTrocaSituacao(lead.id, e.target.value as SituacaoLead)
                         }
-                        className={`w-full py-1 px-2 rounded-sm border text-xs font-semibold focus:border-[#5C3A22] focus:outline-hidden cursor-pointer shadow-2xs truncate ${situacaoClass}`}
+                        className={`w-full py-1 px-2 rounded-lg border text-xs font-semibold focus:border-[var(--cor-primaria)] focus:outline-hidden cursor-pointer shadow-2xs truncate ${situacaoClass}`}
                       >
                         {TODAS_SITUACOES.map((sit) => (
-                          <option key={sit} value={sit} className="bg-white text-[#1A1A1A]">
+                          <option key={sit} value={sit} className="bg-white text-[var(--cor-texto)]">
                             {sit}
                           </option>
                         ))}
@@ -953,7 +953,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                     {/* Próxima Etapa (Clicável para abrir: "Etapa realizada? Concluída ou cancelar") */}
                     <td className="py-3 px-3">
                       {etapaExibida === '-' ? (
-                        <span className="text-[#8F887E] font-mono text-center block w-6">-</span>
+                        <span className="text-[#8F887E]  text-center block w-6">-</span>
                       ) : (() => {
                         const etapaArmazenada = lead.etapaPorSituacao?.[lead.situacao];
                         const todasConcluidas = verificarSeTodasEtapasConcluidas(lead.situacao, etapaArmazenada);
@@ -962,17 +962,17 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                             id={`btn-etapa-lead-${lead.id}`}
                             type="button"
                             onClick={() => handleAbrirModalEtapa(lead)}
-                            className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-sm text-xs font-semibold border transition-all cursor-pointer shadow-2xs group max-w-full text-left ${
+                            className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer shadow-2xs group max-w-full text-left ${
                               todasConcluidas
                                 ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
-                                : 'bg-white text-[#1A1A1A] border-[#D9D6D0] hover:border-[#5C3A22] hover:bg-[#F2EFEA]'
+                                : 'bg-white text-[var(--cor-texto)] border-[var(--cor-borda)] hover:border-[var(--cor-primaria)] hover:bg-[var(--cor-fundo-destaque)]'
                             }`}
                             title="Clique para responder: Etapa realizada? Concluída ou cancelar"
                           >
                             {todasConcluidas ? (
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                             ) : (
-                              <Clock className="w-3.5 h-3.5 text-[#5C3A22] group-hover:text-emerald-700 shrink-0" />
+                              <Clock className="w-3.5 h-3.5 text-[var(--cor-primaria)] group-hover:text-emerald-700 shrink-0" />
                             )}
                             <span className="truncate">{etapaExibida}</span>
                           </button>
@@ -981,14 +981,14 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                     </td>
 
                     {/* Interesse */}
-                    <td className="py-3 px-3 text-[#1A1A1A] truncate">
+                    <td className="py-3 px-3 text-[var(--cor-texto)] truncate">
                       <span className="truncate block">
                         {lead.interesse || <span className="text-[#8F887E]">-</span>}
                       </span>
                     </td>
 
                     {/* Possível Valor */}
-                    <td className="py-3 px-3 text-right font-medium text-[#1A1A1A] font-mono whitespace-nowrap">
+                    <td className="py-3 px-3 text-right font-medium text-[var(--cor-texto)]  whitespace-nowrap">
                       {lead.possivelValor > 0 ? (
                         formatarMoeda(lead.possivelValor)
                       ) : (
@@ -997,9 +997,9 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                     </td>
 
                     {/* Total já comprado */}
-                    <td className="py-3 px-3 text-right font-bold font-mono whitespace-nowrap">
+                    <td className="py-3 px-3 text-right font-bold  whitespace-nowrap">
                       {totalComprado > 0 ? (
-                        <span className="text-[#5C3A22] bg-[#F2EFEA] px-2 py-0.5 rounded-sm border border-[#5C3A22]/20 font-bold">
+                        <span className="text-[var(--cor-primaria)] bg-[var(--cor-fundo-destaque)] px-2 py-0.5 rounded-lg border border-[var(--cor-primaria)]/20 font-bold">
                           {formatarMoeda(totalComprado)}
                         </span>
                       ) : (
@@ -1010,7 +1010,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                     {/* Status da venda com badge neutro e de alto contraste */}
                     <td className="py-3 px-3">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider border shadow-2xs whitespace-nowrap ${statusEstilo.badge}`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-bold   border shadow-2xs whitespace-nowrap ${statusEstilo.badge}`}
                       >
                         <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusEstilo.dot}`} />
                         <span>{lead.statusVenda}</span>
@@ -1023,7 +1023,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                     </td>
 
                     {/* Responsável */}
-                    <td className="py-3 px-3 text-[#1A1A1A] font-medium truncate">
+                    <td className="py-3 px-3 text-[var(--cor-texto)] font-medium truncate">
                       <span className="truncate block">{lead.responsavel}</span>
                     </td>
 
@@ -1032,7 +1032,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                       <button
                         type="button"
                         onClick={() => handleOpenFichaClick(lead.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-[#1A1A1A] hover:bg-[#5C3A22] text-white font-bold text-[10px] uppercase tracking-wider transition-all cursor-pointer shadow-2xs"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--cor-texto)] hover:bg-[var(--cor-primaria)] text-white font-bold text-xs   transition-all cursor-pointer shadow-2xs"
                       >
                         <span>Ficha</span>
                         <ChevronRight className="w-3 h-3" />
@@ -1047,20 +1047,20 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
       </div>
 
       {/* Footer da Tabela com Resumo */}
-      <div className="p-4 bg-[#F2EFEA] border-t border-[#D9D6D0] flex flex-col sm:flex-row items-center justify-between text-xs text-[#6E6E6E] gap-2">
+      <div className="p-4 bg-[var(--cor-fundo-destaque)] border-t border-[var(--cor-borda)] flex flex-col sm:flex-row items-center justify-between text-xs text-[#6E6E6E] gap-2">
         <div className="flex items-center gap-4">
           <span>
             Total em Procedimentos:{' '}
-            <strong className="text-[#5C3A22] font-bold">
+            <strong className="text-[var(--cor-primaria)] font-bold">
               {formatarMoeda(
                 compras.reduce((acc, curr) => acc + (curr.deleted_at ? 0 : curr.valor || 0), 0)
               )}
             </strong>
           </span>
-          <span className="hidden sm:inline text-[#D9D6D0]">|</span>
+          <span className="hidden sm:inline text-[var(--cor-borda)]">|</span>
           <span>
             Potencial em Processo:{' '}
-            <strong className="text-[#1A1A1A] font-bold">
+            <strong className="text-[var(--cor-texto)] font-bold">
               {formatarMoeda(
                 leads
                   .filter((l) => l.statusVenda === 'Em processo')
@@ -1070,7 +1070,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
           </span>
         </div>
 
-        <div className="text-[11px] text-[#6E6E6E]">
+        <div className="text-xs text-[#6E6E6E]">
           Exibindo {leadsFiltradosEOrdenados.length} de {leads.length} paciente(s)
         </div>
       </div>
@@ -1079,7 +1079,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
       {feedbackToast && (
         <div
           id="toast-feedback-etapa"
-          className="fixed bottom-6 right-6 z-50 bg-[#1A1A1A] text-white px-4 py-3 rounded-sm shadow-xl border border-[#5C3A22] text-xs font-semibold flex items-center gap-2 animate-in slide-in-from-bottom-2 duration-200"
+          className="fixed bottom-6 right-6 z-50 bg-[var(--cor-primaria)] text-white px-4 py-3 rounded-lg shadow-xl border border-[var(--cor-primaria)] text-xs font-semibold flex items-center gap-2 animate-in slide-in-from-bottom-2 duration-200"
         >
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{feedbackToast}</span>
@@ -1095,14 +1095,14 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
         >
           <div
             id="modal-confirmacao-etapa-container"
-            className="bg-white rounded-sm shadow-2xl border border-[#D9D6D0] w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-150"
+            className="bg-white rounded-lg shadow-2xl border border-[var(--cor-borda)] w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header Limpo */}
-            <div className="px-5 py-4 bg-[#1A1A1A] text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-[var(--cor-primaria)] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#C9A882]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+                <h3 className="text-sm font-bold   text-white">
                   Gerenciar Etapa do Paciente
                 </h3>
               </div>
@@ -1117,14 +1117,14 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             </div>
 
             {/* Abas: Avanço Rápido vs Seleção Manual */}
-            <div className="px-5 pt-3 border-b border-[#D9D6D0] bg-[#F8F7F4] flex items-center gap-4">
+            <div className="px-5 pt-3 border-b border-[var(--cor-borda)] bg-[#F8F7F4] flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => setAbaModalEtapa('avanco')}
-                className={`pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`pb-2.5 text-xs font-bold   border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
                   abaModalEtapa === 'avanco'
-                    ? 'border-[#5C3A22] text-[#5C3A22]'
-                    : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A]'
+                    ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)]'
+                    : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)]'
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1133,10 +1133,10 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
               <button
                 type="button"
                 onClick={() => setAbaModalEtapa('manual')}
-                className={`pb-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
+                className={`pb-2.5 text-xs font-bold   border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
                   abaModalEtapa === 'manual'
-                    ? 'border-[#5C3A22] text-[#5C3A22]'
-                    : 'border-transparent text-[#6E6E6E] hover:text-[#1A1A1A]'
+                    ? 'border-[var(--cor-primaria)] text-[var(--cor-primaria)]'
+                    : 'border-transparent text-[#6E6E6E] hover:text-[var(--cor-texto)]'
                 }`}
               >
                 <Edit3 className="w-3.5 h-3.5" />
@@ -1147,16 +1147,16 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             {/* Conteúdo */}
             <div className="p-5 space-y-4">
               {/* Identificação do Paciente */}
-              <div className="p-3 bg-[#F8F7F4] rounded-sm border border-[#D9D6D0] flex items-center justify-between gap-2">
+              <div className="p-3 bg-[#F8F7F4] rounded-lg border border-[var(--cor-borda)] flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-[10px] font-bold text-[#8F887E] uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-[#8F887E]   block">
                     Paciente
                   </span>
-                  <span className="text-sm font-bold text-[#1A1A1A] truncate block">
+                  <span className="text-sm font-bold text-[var(--cor-texto)] truncate block">
                     {modalEtapaLead.nome}
                   </span>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-white border border-[#D9D6D0] text-[#1A1A1A] shrink-0">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-lg bg-white border border-[var(--cor-borda)] text-[var(--cor-texto)] shrink-0">
                   {modalEtapaLead.situacao}
                 </span>
               </div>
@@ -1173,12 +1173,12 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
 
                   if (todasJaConcluidas) {
                     return (
-                      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-sm text-center space-y-2">
+                      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-center space-y-2">
                         <CheckCircle2 className="w-6 h-6 text-emerald-600 mx-auto" />
                         <p className="text-xs font-bold text-emerald-900">
                           Todas as etapas da cadência já foram concluídas!
                         </p>
-                        <p className="text-[11px] text-emerald-700">
+                        <p className="text-xs text-emerald-700">
                           Você pode reiniciar a sequência ou alternar para a aba "Editar Manualmente" para selecionar qualquer etapa.
                         </p>
                       </div>
@@ -1188,28 +1188,28 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                   return (
                     <div className="space-y-3">
                       {/* Etapa Atual */}
-                      <div className="p-3 bg-[#F2EFEA] border border-[#D9D6D0] rounded-sm">
-                        <span className="text-[10px] font-bold text-[#8A6142] uppercase tracking-wider block">
+                      <div className="p-3 bg-[var(--cor-fundo-destaque)] border border-[var(--cor-borda)] rounded-lg">
+                        <span className="text-xs font-bold text-[var(--cor-secundaria)]   block">
                           Etapa a ser concluída:
                         </span>
-                        <span className="text-sm font-bold text-[#1A1A1A] block mt-0.5">
+                        <span className="text-sm font-bold text-[var(--cor-texto)] block mt-0.5">
                           {etapaAtualCalculada}
                         </span>
                       </div>
 
                       {/* Intuito e Finalidade Limpos */}
-                      <div className="p-3.5 bg-[#FAF8F5] border border-[#D9D6D0] rounded-sm space-y-2.5">
+                      <div className="p-3.5 bg-[#FAF8F5] border border-[var(--cor-borda)] rounded-lg space-y-2.5">
                         <div>
-                          <span className="text-[10px] font-bold text-[#8A6142] uppercase tracking-wider block">
+                          <span className="text-xs font-bold text-[var(--cor-secundaria)]   block">
                             Intuito da Mensagem
                           </span>
-                          <p className="text-xs font-bold text-[#1A1A1A] mt-0.5">
+                          <p className="text-xs font-bold text-[var(--cor-texto)] mt-0.5">
                             {dadosIntencao.intencao}
                           </p>
                         </div>
 
                         <div className="border-t border-[#E8E5DF] pt-2">
-                          <span className="text-[10px] font-bold text-[#8F887E] uppercase tracking-wider block">
+                          <span className="text-xs font-bold text-[#8F887E]   block">
                             Finalidade
                           </span>
                           <p className="text-xs text-[#4A4A4A] mt-0.5 leading-relaxed">
@@ -1219,7 +1219,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                       </div>
 
                       {/* Próximo Passo */}
-                      <div className="text-[11px] text-[#6E6E6E] flex items-center justify-between p-2 rounded-sm bg-emerald-50/70 border border-emerald-200/60">
+                      <div className="text-xs text-[#6E6E6E] flex items-center justify-between p-2 rounded-lg bg-emerald-50/70 border border-emerald-200/60">
                         <span>Próxima etapa ao concluir:</span>
                         <strong className="text-emerald-800">{previsaoAvanco.proximaEtapa}</strong>
                       </div>
@@ -1238,7 +1238,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                       <div className="space-y-1.5">
                         <label
                           htmlFor="select-etapa-manual-lead"
-                          className="block text-[11px] font-bold uppercase tracking-wider text-[#1A1A1A]"
+                          className="block text-xs font-bold   text-[var(--cor-texto)]"
                         >
                           Escolha a etapa manualmente para {situacao}:
                         </label>
@@ -1246,7 +1246,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                           id="select-etapa-manual-lead"
                           value={etapaManualSelecionada}
                           onChange={(e) => setEtapaManualSelecionada(e.target.value)}
-                          className="w-full h-10 px-3 text-xs font-semibold rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] focus:border-[#5C3A22] focus:ring-1 focus:ring-[#5C3A22] focus:outline-hidden cursor-pointer shadow-2xs"
+                          className="w-full h-10 px-3 text-xs font-semibold rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] focus:border-[var(--cor-primaria)] focus:ring-1 focus:ring-[var(--cor-primaria)] focus:outline-hidden cursor-pointer shadow-2xs"
                         >
                           <option value="">Selecione uma etapa...</option>
                           {opcoesCadencia.map((op) => (
@@ -1258,24 +1258,24 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                             {ETAPAS_CONCLUIDAS_LABEL}
                           </option>
                         </select>
-                        <p className="text-[10px] text-[#6E6E6E]">
+                        <p className="text-xs text-[#6E6E6E]">
                           Define diretamente o status da cadência deste paciente sem passar por etapas intermediárias.
                         </p>
                       </div>
 
                       {etapaManualSelecionada && (
-                        <div className="p-3.5 bg-[#FAF8F5] border border-[#D9D6D0] rounded-sm space-y-2">
+                        <div className="p-3.5 bg-[#FAF8F5] border border-[var(--cor-borda)] rounded-lg space-y-2">
                           <div>
-                            <span className="text-[10px] font-bold text-[#8A6142] uppercase tracking-wider block">
+                            <span className="text-xs font-bold text-[var(--cor-secundaria)]   block">
                               Intuito: {etapaManualSelecionada}
                             </span>
-                            <p className="text-xs font-bold text-[#1A1A1A] mt-0.5">
+                            <p className="text-xs font-bold text-[var(--cor-texto)] mt-0.5">
                               {dadosIntencaoManual.intencao}
                             </p>
                           </div>
                           {dadosIntencaoManual.finalidade && (
                             <div className="border-t border-[#E8E5DF] pt-1.5">
-                              <span className="text-[10px] font-bold text-[#8F887E] uppercase tracking-wider block">
+                              <span className="text-xs font-bold text-[#8F887E]   block">
                                 Finalidade
                               </span>
                               <p className="text-xs text-[#4A4A4A] mt-0.5 leading-relaxed">
@@ -1292,12 +1292,12 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
             </div>
 
             {/* Ações */}
-            <div className="px-5 py-3.5 bg-[#F8F7F4] border-t border-[#D9D6D0] flex items-center justify-end gap-2">
+            <div className="px-5 py-3.5 bg-[#F8F7F4] border-t border-[var(--cor-borda)] flex items-center justify-end gap-2">
               <button
                 id="btn-cancelar-pergunta-etapa"
                 type="button"
                 onClick={() => setModalEtapaLead(null)}
-                className="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm border border-[#D9D6D0] bg-white text-[#1A1A1A] hover:bg-[#F2EFEA] transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-bold   rounded-lg border border-[var(--cor-borda)] bg-white text-[var(--cor-texto)] hover:bg-[var(--cor-fundo-destaque)] transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
@@ -1308,7 +1308,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                   type="button"
                   disabled={!etapaManualSelecionada}
                   onClick={handleSalvarEtapaManualLead}
-                  className="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm bg-[#5C3A22] hover:bg-[#4A2E1B] disabled:opacity-50 text-white transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold   rounded-lg bg-[var(--cor-primaria)] hover:bg-[#4A2E1B] disabled:opacity-50 text-white transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5 text-white" />
                   <span>Salvar Etapa</span>
@@ -1321,7 +1321,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                   id="btn-reiniciar-pergunta-etapa"
                   type="button"
                   onClick={handleReiniciarCadenciaLead}
-                  className="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm bg-[#5C3A22] hover:bg-[#4A2E1B] text-white transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold   rounded-lg bg-[var(--cor-primaria)] hover:bg-[#4A2E1B] text-white transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reiniciar</span>
@@ -1331,7 +1331,7 @@ export const LeadTableView: React.FC<LeadTableViewProps> = ({ onOpenFicha, onOpe
                   id="btn-confirmar-pergunta-etapa"
                   type="button"
                   onClick={handleConcluirEtapaLead}
-                  className="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold   rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white transition-colors cursor-pointer shadow-xs flex items-center gap-1.5"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 text-white" />
                   <span>Concluir</span>

@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { MessageCircle, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { semAcento, soDigitos } from '../utils/busca';
 import { useCrm } from '../context/CrmContext';
 import { useAuth } from '../context/AuthContext';
 import { SectionId, SituacaoLead, TODAS_SITUACOES } from '../types';
 import { dataDaProximaAcao, paraIso, somarDias } from '../utils/jornada';
-import { AcoesLead, AvisoRegistro, botaoAcao, Registro } from './AcoesLead';
+import { CartaoLead } from './CartaoLead';
+import { AvisoRegistro, botaoAcao, Registro } from './AcoesLead';
 
 const SECAO: Record<SituacaoLead, SectionId> = {
   'Em captação': 'em_captacao', 'Em negociação': 'em_negociacao', 'Consulta agendada': 'consulta_agendada',
@@ -19,7 +20,7 @@ const POR_PAGINA = 30;
 const dataBr = (iso: string) => iso.split('-').reverse().join('/');
 
 export const HojeView: React.FC = () => {
-  const { leads, abrirFichaLead, obterFichaPorLead } = useCrm();
+  const { leads, obterFichaPorLead } = useCrm();
   const { podeAcessarSecao } = useAuth();
   const [fila, setFila] = useState<Fila>('dia');
   const [etapa, setEtapa] = useState<SituacaoLead | null>(null);
@@ -89,33 +90,14 @@ export const HojeView: React.FC = () => {
 
       <ul className="space-y-2">
         {visiveis.slice(0, limite).map(({ lead, quando }) => {
-          const telefone = (obterFichaPorLead(lead.id)?.telefone || '').replace(/\D/g, '');
           const perdido = lead.statusVenda === 'Perdido';
           return (
-            <li key={lead.id} className="bg-white border border-[var(--cor-borda)] rounded-xl p-3 sm:p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <button type="button" onClick={() => abrirFichaLead(lead.id)} className="text-left min-w-0 cursor-pointer">
-                  <span className="block font-semibold truncate">{lead.nome}</span>
-                  <span className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">
-                    {lead.situacao} · <span className={quando < hoje && !lead.arquivadoEm && !perdido ? 'text-rose-700 font-semibold' : ''}>
-                      {perdido ? 'perdido' : lead.arquivadoEm ? 'arquivado' : quando === hoje ? 'hoje' : dataBr(quando)}
-                    </span>
-                    {lead.interesse ? ` · ${lead.interesse}` : ''}
-                  </span>
-                </button>
-                <div className="flex flex-wrap items-center gap-2">
-                  {telefone.length >= 10 ? (
-                    <a href={`https://wa.me/${telefone.length <= 11 ? '55' : ''}${telefone}`} target="_blank" rel="noreferrer"
-                      className="min-h-10 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--cor-primaria)] text-white text-sm font-semibold">
-                      <MessageCircle className="w-4 h-4" /> WhatsApp
-                    </a>
-                  ) : (
-                    <button type="button" onClick={() => abrirFichaLead(lead.id)} className={botao}>Incluir telefone</button>
-                  )}
-                  <AcoesLead lead={lead} onRegistro={setRegistro} />
-                </div>
-              </div>
-            </li>
+            <CartaoLead key={lead.id} lead={lead} onRegistro={setRegistro} detalhe={<>
+              {lead.situacao} · <span className={quando < hoje && !lead.arquivadoEm && !perdido ? 'text-rose-700 font-semibold' : ''}>
+                {perdido ? 'perdido' : lead.arquivadoEm ? 'arquivado' : quando === hoje ? 'hoje' : dataBr(quando)}
+              </span>
+              {lead.interesse ? ` · ${lead.interesse}` : ''}
+            </>} />
           );
         })}
       </ul>
