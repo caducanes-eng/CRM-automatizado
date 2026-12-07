@@ -1,5 +1,4 @@
 import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase';
-import { firestoreService } from './firestoreService';
 import {
   Lead,
   FichaLead,
@@ -608,7 +607,6 @@ export const supabaseService = {
       }
 
       const leadCriado = supabaseMapper.dbToLead(data);
-      firestoreService.salvarLead(leadCriado).catch(() => {});
 
       // Se houver dados de ficha no payload de criação, persiste no banco
       if ((dados as CriarLeadPayload).ficha) {
@@ -735,7 +733,6 @@ export const supabaseService = {
       }
 
       const leadAtualizado = supabaseMapper.dbToLead(data);
-      firestoreService.salvarLead(leadAtualizado).catch(() => {});
       return leadAtualizado;
     } catch (error) {
       console.error('Falha em atualizarLead:', error);
@@ -754,7 +751,6 @@ export const supabaseService = {
    * Alias de compatibilidade para salvar/upsert de lead
    */
   async salvarLead(lead: Lead, empresaId: string = ID_EMPRESA_PADRAO): Promise<boolean> {
-    firestoreService.salvarLead(lead).catch(() => {});
     const client = getSupabaseClient();
     if (!client) return true;
 
@@ -1035,7 +1031,6 @@ export const supabaseService = {
       }
 
       const fichaSalva = supabaseMapper.dbToFicha(data);
-      firestoreService.salvarFicha(fichaSalva).catch(() => {});
       return fichaSalva;
     } catch (error) {
       console.error('Falha em salvarFichaLead:', error);
@@ -1165,9 +1160,6 @@ export const supabaseService = {
       version: Number((empresa as any).version || 1),
     };
 
-    firestoreService.salvarEmpresa(empresaFormatada).catch((err) => {
-      console.warn('Erro ao espelhar empresa no Firestore:', err);
-    });
 
     const client = getSupabaseClient();
     if (!client) return true;
@@ -1335,7 +1327,6 @@ export const supabaseService = {
    * Salva ou atualiza uma Compra no Supabase
    */
   async salvarCompra(compra: Compra, empresaId: string = ID_EMPRESA_PADRAO): Promise<boolean> {
-    firestoreService.salvarCompra(compra).catch(() => {});
     const client = getSupabaseClient();
     if (!client) return true;
 
@@ -1390,7 +1381,6 @@ export const supabaseService = {
    * Salva ou atualiza um Procedimento no Supabase
    */
   async salvarProcedimento(proc: ProcedimentoClinica, empresaId: string = ID_EMPRESA_PADRAO): Promise<boolean> {
-    firestoreService.salvarProcedimento(proc).catch(() => {});
     const client = getSupabaseClient();
     if (!client) return true;
 
@@ -1426,7 +1416,6 @@ export const supabaseService = {
    * Salva ou atualiza um Usuário Colaborador no Supabase
    */
   async salvarUsuario(usuario: UsuarioColaborador, empresaId: string = ID_EMPRESA_PADRAO): Promise<boolean> {
-    firestoreService.salvarUsuario(usuario).catch(() => {});
     const client = getSupabaseClient();
     if (!client) return true;
 
@@ -2495,7 +2484,6 @@ export async function salvarSnapshotKpi(
 
   // Espelhamento resiliente no Firestore
   try {
-    await firestoreService.salvarSnapshotKpi(payload);
   } catch (e) {}
 
   try {
@@ -2614,19 +2602,6 @@ export async function fetchTarefasPorEmpresa(empresaId?: string): Promise<Tarefa
     }
   }
 
-  // 2. Busca e sincroniza do Firestore (banco de dados central)
-  try {
-    const tarefasFirestore = await firestoreService.fetchTarefas(empUuid);
-    if (tarefasFirestore && tarefasFirestore.length > 0) {
-      for (const tf of tarefasFirestore) {
-        if (!tarefasMap.has(tf.id)) {
-          tarefasMap.set(tf.id, tf);
-        }
-      }
-    }
-  } catch (e) {
-    console.warn('Erro ao buscar tarefas do Firestore:', e);
-  }
 
   // 3. Fallback seguro de cache local
   if (tarefasMap.size === 0) {
@@ -2721,7 +2696,6 @@ export async function criarTarefaSupabase(
 
   // 1. Gravação direta no Firestore (banco de dados em nuvem central)
   try {
-    await firestoreService.salvarTarefa(novaTarefa);
     console.log('✅ Tarefa gravada com sucesso no Firestore:', novaTarefa.id);
   } catch (errFirestore) {
     console.warn('Aviso ao persistir tarefa no Firestore:', errFirestore);
@@ -2828,7 +2802,6 @@ export async function atualizarStatusTarefaSupabase(
 
   // 1. Atualizar no Firestore
   try {
-    await firestoreService.atualizarStatusTarefa(tarefaId, status, observacaoConclusao, usuarioId);
   } catch (errFirestore) {
     console.warn('Aviso ao atualizar tarefa no Firestore:', errFirestore);
   }
@@ -2898,7 +2871,6 @@ export async function excluirTarefaSupabase(tarefaId: string): Promise<boolean> 
 
   // 1. Soft-delete no Firestore
   try {
-    await firestoreService.excluirTarefa(tarefaId);
   } catch (errFirestore) {
     console.warn('Aviso ao excluir tarefa no Firestore:', errFirestore);
   }

@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { supabaseService, supabaseMapper } from '../services/supabaseService';
-import { firestoreService } from '../services/firestoreService';
 import { isSupabaseConfigured, getSupabaseClient } from '../lib/supabase';
 import {
   UsuarioColaborador,
@@ -765,10 +764,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
     setUsuarios((prev) => [novoUsuario, ...prev]);
 
-    if (novoUsuario) {
-      firestoreService.salvarUsuario(novoUsuario).catch(() => {});
-    }
-
     return novoUsuario;
   };
 
@@ -850,7 +845,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
     }
 
-    firestoreService.salvarUsuario(usuarioAtualizado).catch(() => {});
 
     return usuarioAtualizado;
   };

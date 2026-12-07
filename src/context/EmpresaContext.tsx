@@ -29,7 +29,6 @@ import {
 } from '../data/seedData';
 import { obterCoresSidebarCompletas, aplicarVariaveisCss } from '../utils/estetica';
 import { supabaseService, supabaseMapper } from '../services/supabaseService';
-import { firestoreService } from '../services/firestoreService';
 import { isSupabaseConfigured, getSupabaseClient } from '../lib/supabase';
 import { useAuth } from './AuthContext';
 
@@ -158,7 +157,7 @@ export const EmpresaProvider: React.FC<{
     try {
       const salvo = localStorage.getItem(STORAGE_KEYS.EMPRESAS);
       if (salvo) {
-        const parsed = JSON.parse(salvo);
+        const parsed = JSON.parse(salvo).filter((e: Empresa) => e.id !== '00000000-0000-0000-0000-000000000002'); // demonstração removida
         if (Array.isArray(parsed) && parsed.length > 0) {
           const existentesIds = new Set(parsed.map((e: Empresa) => e.id));
           const faltantes = SEED_EMPRESAS.filter((s) => !existentesIds.has(s.id));
@@ -525,7 +524,6 @@ export const EmpresaProvider: React.FC<{
       setEmpresas((prev) => [novaEmpresa, ...prev]);
 
       // Salva no Firestore
-      firestoreService.salvarEmpresa(novaEmpresa).catch(() => {});
 
       if (isSupabaseConfigured()) {
         try {
@@ -552,7 +550,6 @@ export const EmpresaProvider: React.FC<{
           version: 1,
         };
         setEmpresaMembros((prev) => [membroAdmin, ...prev]);
-        firestoreService.salvarEmpresaMembro(membroAdmin).catch(() => {});
         if (isSupabaseConfigured()) {
           supabaseService.salvarEmpresaMembro(membroAdmin).catch(() => {});
         }
@@ -635,9 +632,6 @@ export const EmpresaProvider: React.FC<{
       });
 
       // Persistência assíncrona no Firestore
-      firestoreService.salvarEmpresa(empresaAtualizada).catch((err) => {
-        console.warn('Erro ao salvar empresa no Firestore:', err);
-      });
 
       // Persistência no Supabase com isolamento multi-tenant
       if (isSupabaseConfigured()) {
@@ -718,7 +712,6 @@ export const EmpresaProvider: React.FC<{
       };
 
       setEmpresaMembros((prev) => [novoMembro, ...prev]);
-      firestoreService.salvarEmpresaMembro(novoMembro).catch(() => {});
       if (isSupabaseConfigured()) {
         supabaseService.salvarEmpresaMembro(novoMembro).catch(() => {});
       }
@@ -740,7 +733,6 @@ export const EmpresaProvider: React.FC<{
             updated_at: timestamp,
             version: m.version + 1,
           };
-          firestoreService.salvarEmpresaMembro(atualizado).catch(() => {});
           return atualizado;
         })
       );
@@ -761,7 +753,6 @@ export const EmpresaProvider: React.FC<{
             updated_at: timestamp,
             version: m.version + 1,
           };
-          firestoreService.salvarEmpresaMembro(atualizado).catch(() => {});
           return atualizado;
         })
       );
@@ -790,7 +781,6 @@ export const EmpresaProvider: React.FC<{
         version: 1,
       };
       setPlataformaAdmins((prev) => [novoAdmin, ...prev]);
-      firestoreService.salvarPlataformaAdmin(novoAdmin).catch(() => {});
       return true;
     },
     []

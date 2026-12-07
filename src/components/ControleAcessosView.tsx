@@ -55,7 +55,6 @@ export const ControleAcessosView: React.FC = () => {
     atualizarColaborador,
     alternarStatusColaborador,
     excluirColaborador,
-    resetarUsuariosPadrao,
     loginComResponsavel,
   } = useAuth();
 
@@ -469,20 +468,6 @@ export const ControleAcessosView: React.FC = () => {
             <option value="INATIVO">Apenas Inativos</option>
           </select>
 
-          <button
-            id="btn-restaurar-padroes"
-            type="button"
-            onClick={() => {
-              if (window.confirm('Deseja recarregar a lista padrão de colaboradores da Lumina Estética?')) {
-                resetarUsuariosPadrao();
-                dispararFeedback('Colaboradores padrão restaurados!');
-              }
-            }}
-            title="Restaurar equipe de exemplo"
-            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer shrink-0 ml-auto md:ml-0"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
         </div>
       </div>
 
@@ -850,7 +835,7 @@ export const ControleAcessosView: React.FC = () => {
                       id="input-email-colaborador"
                       type="email"
                       required
-                      placeholder="Ex: mariana@lumina.med.br"
+                      placeholder="Ex: nome@suaclinica.com.br"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0B1F3A] focus:outline-hidden font-mono"
