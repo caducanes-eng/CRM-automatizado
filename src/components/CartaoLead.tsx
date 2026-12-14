@@ -63,7 +63,7 @@ export const CartaoLead: React.FC<Props> = ({ lead, detalhe, onRegistro, onEnvia
   const temTelefone = (obterFichaPorLead(lead.id)?.telefone || '').replace(/\D/g, '').length >= 10;
 
   return (
-    <li className="bg-white border border-[var(--cor-borda)] rounded-xl p-3 sm:p-4 space-y-3">
+    <li data-lead-id={lead.id} className="bg-white border border-[var(--cor-borda)] rounded-xl p-3 sm:p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" onClick={() => abrirFichaLead(lead.id)} className="text-left min-w-0 cursor-pointer">
           <span className="block font-semibold truncate">{lead.nome}</span>

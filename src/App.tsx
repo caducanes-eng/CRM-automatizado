@@ -26,6 +26,8 @@ import { KpiSecretariaView } from './components/KpiSecretariaView';
 import { ControleAcessosView } from './components/ControleAcessosView';
 import { ConfiguracoesEmpresaView } from './components/ConfiguracoesEmpresaView';
 import { PainelPlataformaView } from './components/PainelPlataformaView';
+import { TutorialView } from './components/TutorialView';
+import { TutorialGuia } from './components/TutorialGuia';
 import { FichaLeadModal } from './components/FichaLeadModal';
 
 // Helper to look up active item meta
@@ -49,6 +51,7 @@ export default function App() {
   const { config } = useEmpresa();
   const [activeSection, setActiveSection] = useState<SectionId>('hoje');
   const [isOpenMobile, setIsOpenMobile] = useState<boolean>(false);
+  const [tutorialAtivo, setTutorialAtivo] = useState<boolean>(false);
 
   // Inicia a escuta global em tempo real para sincronizar credenciais do Supabase alteradas pelo Gestor Master
   useEffect(() => {
@@ -78,6 +81,9 @@ export default function App() {
 
   const renderSectionContent = () => {
     switch (activeSection) {
+      case 'tutorial':
+        return <TutorialView ativo={tutorialAtivo} onIniciar={() => setTutorialAtivo(true)} />;
+
       case 'cadastro_rapido':
         return <CadastroRapidoView />;
 
@@ -203,6 +209,12 @@ export default function App() {
 
       {/* Modal Global da Ficha do Lead */}
       <FichaLeadModal />
+
+      <TutorialGuia
+        ativo={tutorialAtivo}
+        onSair={() => setTutorialAtivo(false)}
+        irPara={(id) => setActiveSection(id)}
+      />
     </div>
   );
 }
