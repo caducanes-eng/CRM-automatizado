@@ -5,7 +5,7 @@ import { useEmpresa } from '../context/EmpresaContext';
 import { Lead } from '../types';
 import { paraIso } from '../utils/jornada';
 import { linkWhatsApp, montarMensagem } from '../utils/mensagens';
-import { AcoesLead, botaoAcao, Registro } from './AcoesLead';
+import { AcoesLead, botaoAcao, MoverEtapa, Registro } from './AcoesLead';
 
 export const suave = 'text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]';
 export const primario = 'min-h-10 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--cor-primaria)] text-white text-sm font-semibold cursor-pointer';
@@ -75,6 +75,7 @@ export const CartaoLead: React.FC<Props> = ({ lead, detalhe, onRegistro, onEnvia
           </button>
           {!temTelefone && <button type="button" onClick={() => abrirFichaLead(lead.id)} className={botaoAcao}>Incluir telefone</button>}
           {!semAcoes && <AcoesLead lead={lead} onRegistro={onRegistro} />}
+          {!semAcoes && <MoverEtapa lead={lead} onRegistro={onRegistro} />}
           {acoes}
         </div>
       </div>

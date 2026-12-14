@@ -62,7 +62,7 @@ export const HojeView: React.FC = () => {
           className="w-full min-h-11 rounded-lg border border-[var(--cor-borda)] bg-white pl-9 pr-3 text-base" />
       </label>
 
-      {!termo && (<>
+      {!termo && (<div data-tut="filas" className="space-y-5">
       <div role="group" aria-label="Filas" className="flex flex-wrap gap-2">
         {FILAS.map(([id, nome]) => (
           <button key={id} type="button" aria-pressed={fila === id} onClick={() => { setFila(id); setLimite(POR_PAGINA); }}
@@ -72,6 +72,10 @@ export const HojeView: React.FC = () => {
         ))}
       </div>
 
+      <div className="flex items-center justify-between gap-3 -mb-2">
+        <p className="text-sm font-semibold">Filtrar por etapa</p>
+        {etapa && <button type="button" onClick={() => setEtapa(null)} className="text-sm font-semibold underline cursor-pointer">Mostrar todas as etapas</button>}
+      </div>
       <div role="group" aria-label="Etapas" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {TODAS_SITUACOES.map((s) => (
           <button key={s} type="button" aria-pressed={etapa === s} onClick={() => { setEtapa(etapa === s ? null : s); setLimite(POR_PAGINA); }}
@@ -82,11 +86,11 @@ export const HojeView: React.FC = () => {
         ))}
       </div>
 
-      </>)}
+      </div>)}
 
       <AvisoRegistro registro={registro} onFeito={setRegistro} />
 
-      {visiveis.length === 0 && <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{termo ? 'Nenhum lead encontrado com esse nome ou telefone.' : 'Nenhum lead nesta fila.'}</p>}
+      {visiveis.length === 0 && <p className="text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">{termo ? 'Nenhum lead encontrado com esse nome ou telefone.' : etapa ? `Nenhum lead em ${etapa} nesta fila.` : 'Nenhum lead nesta fila.'}</p>}
 
       <ul className="space-y-2">
         {visiveis.slice(0, limite).map(({ lead, quando }) => {
