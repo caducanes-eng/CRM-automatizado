@@ -7,10 +7,10 @@ interface Props {
 }
 
 const passos = [
-  { icone: UserPlus, titulo: 'Cadastrar', texto: 'Você cadastra um paciente fictício, só para treinar.' },
-  { icone: MessageCircle, titulo: 'Acompanhar', texto: 'Vê a mensagem pronta e marca o que aconteceu em cada contato.' },
-  { icone: CalendarClock, titulo: 'Percorrer a jornada', texto: 'O paciente passa da captação até o pós procedimento.' },
-  { icone: Trash2, titulo: 'Limpar', texto: 'No fim, o paciente fictício é excluído. Nada fica no sistema.' },
+  { icone: UserPlus, titulo: 'Como o lead entra', texto: 'Todo contato novo nasce em captação, com a primeira ação já marcada.' },
+  { icone: MessageCircle, titulo: 'O que acontece sem resposta', texto: 'A cadência de contatos, o limite de tentativas e o caminho até a Nutrição.' },
+  { icone: CalendarClock, titulo: 'O que acontece quando ele responde', texto: 'Negociação, consulta, orçamento, procedimento e o retorno depois de 150 dias.' },
+  { icone: Trash2, titulo: 'Quando o caso foge do roteiro', texto: 'Como mover o lead à mão, desfazer e acompanhar tudo em Hoje. No fim, o paciente fictício é excluído.' },
 ];
 
 export const TutorialView: React.FC<Props> = ({ ativo, onIniciar }) => (
@@ -19,9 +19,9 @@ export const TutorialView: React.FC<Props> = ({ ativo, onIniciar }) => (
       <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--cor-primaria)] text-white">
         <GraduationCap className="w-6 h-6" />
       </span>
-      <h2 className="text-2xl sm:text-3xl font-bold">Aprenda o sistema em 5 minutos</h2>
+      <h2 className="text-2xl sm:text-3xl font-bold">Entenda o caminho do lead</h2>
       <p className="text-base opacity-80 max-w-xl">
-        Um guia mostra cada tela e pede que você faça o primeiro passo. O paciente usado é fictício e é excluído no final. Você pode refazer quando quiser.
+        Um paciente fictício percorre o funil e você vê, a cada decisão, para onde ele vai e por quê. Ele é excluído no final, e você pode refazer quando quiser.
       </p>
     </div>
 

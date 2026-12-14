@@ -6,14 +6,14 @@ import { useAuth } from '../context/AuthContext';
 import { ID_EMPRESA_PADRAO, normalizarUuid, supabaseService } from '../services/supabaseService';
 import {
   AtualizarFichaPayload, AtualizarLeadPayload, FichaLead, Lead, MOTIVOS_PERDA_PADRAO, SituacaoLead, StatusConfirmacaoAgendamento,
-  TODAS_ORIGENS, TODAS_SITUACOES, TODOS_STATUS_CONFIRMACAO_AGENDAMENTO, TODOS_STATUS_VENDA,
+  TODAS_ORIGENS, TODOS_STATUS_CONFIRMACAO_AGENDAMENTO, TODOS_STATUS_VENDA,
 } from '../types';
 import { formatarDataBR, formatarMoeda } from '../utils/formatters';
 import { obterOpcoesCadenciaPorSituacao, obterProximaEtapa } from '../utils/cadencia';
 import { dataDaProximaAcao, paraIso } from '../utils/jornada';
 import { soDigitos } from '../utils/busca';
 import { MensagemLead } from './CartaoLead';
-import { AcoesLead, AvisoRegistro, botaoAcao, Registro } from './AcoesLead';
+import { AcoesLead, AvisoRegistro, botaoAcao, MoverEtapa, Registro } from './AcoesLead';
 
 const campo = 'block w-full min-h-11 rounded-lg border border-[var(--cor-borda)] bg-white px-3 text-base font-normal disabled:bg-[var(--cor-fundo-destaque)]';
 const primario = `${botaoAcao} !bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white`;
@@ -227,6 +227,7 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
             </div>
             <div className="flex flex-wrap gap-2">
               <AcoesLead lead={lead} onRegistro={setRegistro} />
+              <MoverEtapa lead={lead} onRegistro={setRegistro} tut="mover-ficha" />
             </div>
             <MensagemLead key={`${lead.id}-${lead.situacao}`} lead={lead} />
           </section>
@@ -301,11 +302,8 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
               </Secao>
 
               <details className="border-t border-[var(--cor-borda)] pt-4">
-                <summary className="text-sm font-semibold text-[var(--cor-primaria)] cursor-pointer">Corrigir etapa ou status</summary>
+                <summary className="text-sm font-semibold text-[var(--cor-primaria)] cursor-pointer">Corrigir cadência ou status</summary>
                 <div className="grid sm:grid-cols-2 gap-4 pt-3">
-                  <Campo rotulo="Etapa">
-                    <select {...ligar('situacao')}>{TODAS_SITUACOES.map((s) => <option key={s}>{s}</option>)}</select>
-                  </Campo>
                   <Campo rotulo="Contato da cadência">
                     <select {...ligar('etapa')}>
                       <option value="">Início</option>

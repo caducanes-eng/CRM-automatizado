@@ -1,4 +1,4 @@
-import { AtualizarLeadPayload, Lead, SituacaoLead } from '../types';
+import { AtualizarLeadPayload, Lead, SituacaoLead, TODAS_SITUACOES } from '../types';
 import { avancarProximaEtapa, obterDataEntradaEfetiva, obterOpcoesCadenciaPorSituacao } from './cadencia';
 
 export type Resultado = 'respondeu' | 'contato' | 'marcou' | 'compareceu' | 'faltou' | 'fechou' | 'realizado' | 'recusou' | 'reabrir';
@@ -93,4 +93,33 @@ export function aplicarResultado(
       return ir('Nutrição', hoje);
     }
   }
+}
+
+/** Etapas que pedem uma data marcada */
+export const ETAPAS_AGENDADAS: SituacaoLead[] = ['Consulta agendada', 'Procedimento agendado'];
+export const DESTINO_PERDIDO = 'Perdido' as const;
+export type Destino = SituacaoLead | typeof DESTINO_PERDIDO;
+export const DESTINOS: Destino[] = [...TODAS_SITUACOES, DESTINO_PERDIDO];
+
+/**
+ * Movimento manual: leva o lead para a etapa escolhida e deixa tudo coerente
+ * (cadência volta ao primeiro contato, data do próximo contato, status da venda).
+ */
+export function moverParaEtapa(
+  lead: Lead, destino: Destino, hoje: string, extra: { data?: string; motivo?: string } = {}
+): AtualizarLeadPayload {
+  if (destino === DESTINO_PERDIDO) return aplicarResultado(lead, 'recusou', hoje, extra);
+  const quando = extra.data || hoje;
+  const base: AtualizarLeadPayload = {
+    situacao: destino,
+    proximaAcaoEm: quando,
+    arquivadoEm: null,
+    etapaPorSituacao: { ...(lead.etapaPorSituacao as Record<string, string>), [destino]: obterOpcoesCadenciaPorSituacao(destino)[0] || '' },
+  };
+  if (ETAPAS_AGENDADAS.includes(destino)) {
+    Object.assign(base, { dataAgendamento: quando, statusConfirmacaoAgendamento: 'Agendada', lembrete24hEnviado: false });
+  }
+  if (destino === 'Procedimento agendado' || destino === 'Pós procedimento') base.statusVenda = 'Venda feita';
+  else if (['Em captação', 'Em negociação', 'Consulta agendada', 'Pós consulta'].includes(destino) || lead.statusVenda === 'Perdido') base.statusVenda = 'Em processo';
+  return base;
 }

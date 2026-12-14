@@ -57,7 +57,7 @@ export const navigationItems: {
       {
         id: 'tutorial',
         label: 'Tutorial',
-        description: 'Aprenda o sistema com um paciente fictício',
+        description: 'Entenda o caminho do lead no funil',
         icon: GraduationCap,
       },
       {

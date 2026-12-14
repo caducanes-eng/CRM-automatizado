@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useCrm } from '../context/CrmContext';
 import { AtualizarLeadPayload, Lead, MOTIVOS_PERDA_PADRAO } from '../types';
-import { aplicarResultado, dataDaProximaAcao, paraIso, pedeData, Resultado, resultadosPossiveis, ROTULOS } from '../utils/jornada';
+import { aplicarResultado, DESTINO_PERDIDO, Destino, DESTINOS, ETAPAS_AGENDADAS, dataDaProximaAcao, moverParaEtapa, paraIso, pedeData, Resultado, resultadosPossiveis, ROTULOS } from '../utils/jornada';
 
 export const botaoAcao = 'min-h-10 px-3 rounded-lg border border-[var(--cor-borda)] bg-white text-sm font-semibold hover:border-[var(--cor-primaria)] cursor-pointer disabled:opacity-50';
 
@@ -11,7 +11,7 @@ export interface Registro {
 }
 
 /** Valores que devolvem o lead ao ponto em que estava antes do clique */
-function estadoAnterior(lead: Lead, novo: AtualizarLeadPayload): AtualizarLeadPayload {
+export function estadoAnterior(lead: Lead, novo: AtualizarLeadPayload): AtualizarLeadPayload {
   const destino = novo.situacao || lead.situacao;
   const etapas = lead.etapaPorSituacao as Record<string, string>;
   return {
@@ -76,6 +76,70 @@ export const AcoesLead: React.FC<{ lead: Lead; onRegistro: (r: Registro) => void
           </label>
           <button type="submit" disabled={salvando} className={`${botaoAcao} !bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white`}>Salvar</button>
           <button type="button" onClick={() => setPendente(null)} className={botaoAcao}>Cancelar</button>
+        </form>
+      )}
+    </>
+  );
+};
+
+/** Mover o lead para outra etapa, à mão, quando o fluxo automático não cobre o caso */
+export const MoverEtapa: React.FC<{ lead: Lead; onRegistro: (r: Registro) => void; tut?: string }> = ({ lead, onRegistro, tut }) => {
+  const { atualizarLead } = useCrm();
+  const hoje = paraIso(new Date());
+  const [aberto, setAberto] = useState(false);
+  const [destino, setDestino] = useState<Destino | ''>('');
+  const [data, setData] = useState('');
+  const [motivo, setMotivo] = useState('');
+  const [salvando, setSalvando] = useState(false);
+  const agenda = destino !== '' && ETAPAS_AGENDADAS.includes(destino as never);
+  const perdido = destino === DESTINO_PERDIDO;
+  const atual = lead.statusVenda === 'Perdido' ? DESTINO_PERDIDO : lead.situacao;
+
+  const fechar = () => { setAberto(false); setDestino(''); setData(''); setMotivo(''); };
+  const salvar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!destino) return;
+    setSalvando(true);
+    const mudanca = moverParaEtapa(lead, destino, hoje, { data: data || undefined, motivo });
+    const volta = estadoAnterior(lead, mudanca);
+    const salvo = await atualizarLead(lead.id, mudanca);
+    setSalvando(false);
+    fechar();
+    onRegistro(salvo
+      ? { mensagem: `${lead.nome}: movido para ${destino === DESTINO_PERDIDO ? 'leads perdidos' : destino}.`, desfazer: async () => Boolean(await atualizarLead(lead.id, volta)) }
+      : { mensagem: `Não foi possível mover ${lead.nome}. Recarregue a página e tente de novo.` });
+  };
+
+  return (
+    <>
+      <button type="button" data-tut={tut} aria-expanded={aberto} onClick={() => (aberto ? fechar() : setAberto(true))} className={botaoAcao}>Mover etapa</button>
+      {aberto && (
+        <form onSubmit={salvar} className="basis-full flex flex-wrap items-end gap-2 border-t border-[var(--cor-borda)] pt-3">
+          <label className="text-sm font-semibold space-y-1">
+            <span className="block">Mover para</span>
+            <select required value={destino} onChange={(e) => setDestino(e.target.value as Destino)} className={`${botaoAcao} font-normal`}>
+              <option value="">Escolha a etapa</option>
+              {DESTINOS.filter((d) => d !== atual).map((d) => <option key={d} value={d}>{d === DESTINO_PERDIDO ? 'Perdido (encerrar)' : d}</option>)}
+            </select>
+          </label>
+          {destino !== '' && !perdido && (
+            <label className="text-sm font-semibold space-y-1">
+              <span className="block">{agenda ? 'Data marcada' : 'Próximo contato'}</span>
+              <input type="date" required={agenda} min={agenda ? hoje : undefined} value={data} onChange={(e) => setData(e.target.value)} className={`${botaoAcao} font-normal`} />
+            </label>
+          )}
+          {perdido && (
+            <label className="text-sm font-semibold space-y-1">
+              <span className="block">Motivo</span>
+              <select required value={motivo} onChange={(e) => setMotivo(e.target.value)} className={`${botaoAcao} font-normal`}>
+                <option value="">Escolha</option>
+                {MOTIVOS_PERDA_PADRAO.map((m) => <option key={m}>{m}</option>)}
+              </select>
+            </label>
+          )}
+          <button type="submit" disabled={salvando || !destino} className={`${botaoAcao} !bg-[var(--cor-primaria)] !border-[var(--cor-primaria)] text-white`}>Mover</button>
+          <button type="button" onClick={fechar} className={botaoAcao}>Cancelar</button>
+          {destino !== '' && !perdido && !agenda && <p className="basis-full text-sm text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">Sem data, o contato fica para hoje e a cadência recomeça do primeiro contato.</p>}
         </form>
       )}
     </>
