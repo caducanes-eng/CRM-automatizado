@@ -20,6 +20,7 @@ import {
   Crown,
   Building2,
   Award,
+  GraduationCap,
 } from 'lucide-react';
 import { SectionId, NavigationItem } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -52,6 +53,12 @@ export const navigationItems: {
         description: 'Entrada ultra rápida de novos pacientes',
         icon: UserPlus,
         isPrimary: true,
+      },
+      {
+        id: 'tutorial',
+        label: 'Tutorial',
+        description: 'Aprenda o sistema com um paciente fictício',
+        icon: GraduationCap,
       },
       {
         id: 'tarefas',

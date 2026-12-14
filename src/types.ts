@@ -1,4 +1,5 @@
 export type SectionId =
+  | 'tutorial'
   | 'hoje'
   | 'cadastro_rapido'
   | 'tarefas'
