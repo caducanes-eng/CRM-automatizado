@@ -3,7 +3,7 @@ import { MessageCircle, Trash2, X } from 'lucide-react';
 import { useCrm } from '../context/CrmContext';
 import { useEmpresa } from '../context/EmpresaContext';
 import { useAuth } from '../context/AuthContext';
-import { ID_EMPRESA_PADRAO, normalizarUuid, supabaseService } from '../services/supabaseService';
+import { ContatoFeito, ID_EMPRESA_PADRAO, listarContatosFeitosSupabase, normalizarUuid, supabaseService } from '../services/supabaseService';
 import {
   AtualizarFichaPayload, AtualizarLeadPayload, FichaLead, Lead, MOTIVOS_PERDA_PADRAO, SituacaoLead, StatusConfirmacaoAgendamento,
   TODAS_ORIGENS, TODOS_STATUS_CONFIRMACAO_AGENDAMENTO, TODOS_STATUS_VENDA,
@@ -40,6 +40,29 @@ const Secao: React.FC<{ titulo: string; children: React.ReactNode }> = ({ titulo
     <div className="grid sm:grid-cols-2 gap-4">{children}</div>
   </section>
 );
+
+const ContatosFeitos: React.FC<{ leadId: string; atualizar: string }> = ({ leadId, atualizar }) => {
+  const [itens, setItens] = useState<ContatoFeito[]>([]);
+  useEffect(() => {
+    let vivo = true;
+    listarContatosFeitosSupabase(leadId).then((l) => vivo && setItens(l));
+    return () => { vivo = false; };
+  }, [leadId, atualizar]);
+  const quando = (iso: string) => {
+    const d = new Date(iso);
+    return `${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+  };
+  return (
+    <details className="rounded-xl border border-[var(--cor-borda)] px-4 py-3">
+      <summary className="text-sm font-semibold cursor-pointer">Contatos feitos ({itens.length})</summary>
+      {itens.length === 0
+        ? <p className="text-sm pt-2 text-[color-mix(in_srgb,var(--cor-texto)_68%,white)]">Nenhum contato registrado ainda. Use o botão "Contato feito" depois de falar com o paciente.</p>
+        : <ul className="pt-2 space-y-1 text-sm">
+            {itens.map((c) => <li key={c.id}><strong>{quando(c.dataHora)}</strong> · {c.descricao}{c.usuario ? ` · ${c.usuario}` : ''}</li>)}
+          </ul>}
+    </details>
+  );
+};
 
 export const FichaLeadModal: React.FC = () => {
   const { leadFichaAbertoId, isFichaLeadOpen, leadSelecionadoModal, obterLeadPorId } = useCrm();
@@ -232,6 +255,7 @@ const Ficha: React.FC<{ lead: Lead }> = ({ lead }) => {
             <MensagemLead key={`${lead.id}-${lead.situacao}`} lead={lead} />
           </section>
           <AvisoRegistro registro={registro} onFeito={setRegistro} />
+          <ContatosFeitos leadId={lead.id} atualizar={`${registro?.mensagem}|${lead.updated_at}`} />
 
           {aba === 'dados' && (
             <form id="form-ficha" onSubmit={salvar} className="space-y-6">

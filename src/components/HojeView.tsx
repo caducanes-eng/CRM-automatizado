@@ -72,7 +72,7 @@ export const HojeView: React.FC = () => {
         ))}
       </div>
 
-      <div className="flex items-center justify-between gap-3 -mb-2">
+      <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-semibold">Filtrar por etapa</p>
         {etapa && <button type="button" onClick={() => setEtapa(null)} className="text-sm font-semibold underline cursor-pointer">Mostrar todas as etapas</button>}
       </div>
