@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
 import { useCrm } from '../context/CrmContext';
+import { useAuth } from '../context/AuthContext';
+import { useEmpresa } from '../context/EmpresaContext';
+import { desfazerContatoFeitoSupabase, registrarContatoFeitoSupabase } from '../services/supabaseService';
+import { obterProximaEtapa } from '../utils/cadencia';
 import { AtualizarLeadPayload, Lead, MOTIVOS_PERDA_PADRAO } from '../types';
 import { aplicarResultado, DESTINO_PERDIDO, Destino, DESTINOS, ETAPAS_AGENDADAS, dataDaProximaAcao, moverParaEtapa, paraIso, pedeData, Resultado, resultadosPossiveis, ROTULOS } from '../utils/jornada';
 
@@ -20,6 +24,7 @@ export function estadoAnterior(lead: Lead, novo: AtualizarLeadPayload): Atualiza
     etapaPorSituacao: { ...etapas, [destino]: etapas?.[destino] || '' },
     dataEntradaSituacao: lead.dataEntradaSituacao,
     dataUltimoContatoPorSituacao: lead.dataUltimoContatoPorSituacao,
+    dataUltimoContato: lead.dataUltimoContato,
     proximaAcaoEm: dataDaProximaAcao(lead),
     arquivadoEm: lead.arquivadoEm || null,
     dataAgendamento: lead.dataAgendamento || '',
@@ -33,6 +38,8 @@ export function estadoAnterior(lead: Lead, novo: AtualizarLeadPayload): Atualiza
 /** Botões "o que aconteceu?", usados na tela Hoje e na ficha */
 export const AcoesLead: React.FC<{ lead: Lead; onRegistro: (r: Registro) => void }> = ({ lead, onRegistro }) => {
   const { atualizarLead } = useCrm();
+  const { usuarioLogado } = useAuth();
+  const { empresaAtivaId } = useEmpresa();
   const [pendente, setPendente] = useState<Resultado | null>(null);
   const [valor, setValor] = useState('');
   const [salvando, setSalvando] = useState(false);
@@ -43,22 +50,45 @@ export const AcoesLead: React.FC<{ lead: Lead; onRegistro: (r: Registro) => void
     setSalvando(true);
     const mudanca = aplicarResultado(lead, r, hoje, extra);
     const volta = estadoAnterior(lead, mudanca);
+    const etapa = obterProximaEtapa(lead.situacao, lead.etapaPorSituacao?.[lead.situacao]);
     const salvo = await atualizarLead(lead.id, mudanca);
     setSalvando(false);
     setPendente(null);
     setValor('');
-    onRegistro(salvo
-      ? { mensagem: `${lead.nome}: ${ROTULOS[r].toLowerCase()} registrado.`, desfazer: async () => Boolean(await atualizarLead(lead.id, volta)) }
-      : { mensagem: `Não foi possível salvar ${lead.nome}. Recarregue a página e tente de novo.` });
+    if (!salvo) return onRegistro({ mensagem: `Não foi possível salvar ${lead.nome}. Recarregue a página e tente de novo.` });
+    if (r !== 'contato') {
+      return onRegistro({ mensagem: `${lead.nome}: ${ROTULOS[r].toLowerCase()} registrado.`, desfazer: async () => Boolean(await atualizarLead(lead.id, volta)) });
+    }
+    // Contato feito: fica no histórico do lead, com data, hora e quem fez
+    const idContato = await registrarContatoFeitoSupabase({
+      empresaId: empresaAtivaId || '', leadId: lead.id, situacao: lead.situacao,
+      usuario: usuarioLogado?.nome || '', descricao: etapa && etapa !== '-' ? `${etapa} · ${lead.situacao}` : lead.situacao,
+    });
+    const proximo = mudanca.proximaAcaoEm ? ` Próximo contato em ${mudanca.proximaAcaoEm.split('-').reverse().join('/')}.` : '';
+    const nota = idContato ? '' : ' O histórico não pôde ser gravado.';
+    onRegistro({
+      mensagem: `${lead.nome}: contato feito registrado.${proximo}${nota}`,
+      desfazer: async () => {
+        const ok = Boolean(await atualizarLead(lead.id, volta));
+        if (idContato) await desfazerContatoFeitoSupabase(idContato);
+        return ok;
+      },
+    });
   };
 
   return (
     <>
       {opcoes.map((r) => (
-        <button key={r} type="button" disabled={salvando} className={botaoAcao}
-          onClick={() => (r === 'recusou' || pedeData(r, lead.situacao) ? (setPendente(r), setValor('')) : gravar(r))}>
-          {r === 'contato' && (lead.situacao === 'Pós procedimento' || lead.situacao === 'Nutrição') ? 'Contato feito' : ROTULOS[r]}
-        </button>
+        <React.Fragment key={r}>
+          {r !== 'contato' && opcoes[0] === 'contato' && r === opcoes[1] && (
+            <span className="text-xs font-semibold text-[color-mix(in_srgb,var(--cor-texto)_68%,white)] px-1">Reação do lead:</span>
+          )}
+          <button type="button" disabled={salvando} aria-describedby={undefined}
+            className={r === 'contato' ? `${botaoAcao} !border-[var(--cor-primaria)] !text-[var(--cor-primaria)]` : botaoAcao}
+            onClick={() => (r === 'recusou' || pedeData(r, lead.situacao) ? (setPendente(r), setValor('')) : gravar(r))}>
+            {r === 'contato' ? 'Contato feito' : ROTULOS[r]}
+          </button>
+        </React.Fragment>
       ))}
       {pendente && (
         <form className="basis-full flex flex-wrap items-end gap-2 border-t border-[var(--cor-borda)] pt-3"

@@ -2515,6 +2515,49 @@ export async function salvarSnapshotKpi(
 // ============================================================================
 const STORAGE_KEY_TAREFAS = 'estetica_crm_tarefas';
 
+export interface ContatoFeito { id: string; descricao: string; dataHora: string; usuario: string }
+
+/** Grava que a equipe fez um contato, independentemente da reação do lead. Devolve o id para poder desfazer. */
+export async function registrarContatoFeitoSupabase(p: {
+  empresaId: string; leadId: string; descricao: string; usuario: string; situacao: string;
+}): Promise<string | null> {
+  const client = getSupabaseClient();
+  if (!client) return null;
+  try {
+    const id = crypto.randomUUID();
+    const agora = new Date().toISOString();
+    const { error } = await client.from('historico_atendimentos').insert([{
+      id, empresa_id: normalizarUuid(p.empresaId), lead_id: normalizarUuid(p.leadId),
+      tipo: 'CONTATO', canal: 'WhatsApp', descricao: p.descricao,
+      metadata: { usuario: p.usuario, situacao: p.situacao },
+      data_hora: agora, status: 'CONCLUIDO', created_at: agora, updated_at: agora, version: 1,
+    }]);
+    return error ? null : id;
+  } catch { return null; }
+}
+
+export async function desfazerContatoFeitoSupabase(id: string): Promise<boolean> {
+  const client = getSupabaseClient();
+  if (!client) return false;
+  try {
+    const agora = new Date().toISOString();
+    const { error } = await client.from('historico_atendimentos').update({ deleted_at: agora, updated_at: agora }).eq('id', id);
+    return !error;
+  } catch { return false; }
+}
+
+export async function listarContatosFeitosSupabase(leadId: string): Promise<ContatoFeito[]> {
+  const client = getSupabaseClient();
+  if (!client) return [];
+  try {
+    const { data, error } = await client.from('historico_atendimentos')
+      .select('id,descricao,data_hora,metadata').eq('lead_id', normalizarUuid(leadId)).eq('tipo', 'CONTATO')
+      .is('deleted_at', null).order('data_hora', { ascending: false }).limit(50);
+    if (error || !data) return [];
+    return data.map((r: any) => ({ id: r.id, descricao: r.descricao, dataHora: r.data_hora, usuario: r.metadata?.usuario || '' }));
+  } catch { return []; }
+}
+
 export async function registrarEventoHistoricoSupabase(payload: {
   empresaId: string;
   leadId: string;

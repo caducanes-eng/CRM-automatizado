@@ -4,7 +4,7 @@ import { avancarProximaEtapa, obterDataEntradaEfetiva, obterOpcoesCadenciaPorSit
 export type Resultado = 'respondeu' | 'contato' | 'marcou' | 'compareceu' | 'faltou' | 'fechou' | 'realizado' | 'recusou' | 'reabrir';
 
 export const ROTULOS: Record<Resultado, string> = {
-  respondeu: 'Respondeu', contato: 'Sem resposta', marcou: 'Marcou consulta', compareceu: 'Compareceu',
+  respondeu: 'Respondeu', contato: 'Contato feito', marcou: 'Marcou consulta', compareceu: 'Compareceu',
   faltou: 'Faltou', fechou: 'Fechou', realizado: 'Realizado', recusou: 'Recusou', reabrir: 'Reabrir',
 };
 
@@ -42,13 +42,13 @@ export function dataDaProximaAcao(lead: Lead): string {
 
 export function resultadosPossiveis(situacao: SituacaoLead): Resultado[] {
   switch (situacao) {
-    case 'Em captação': return ['respondeu', 'contato', 'recusou'];
-    case 'Em negociação': return ['marcou', 'contato', 'recusou'];
-    case 'Consulta agendada': return ['compareceu', 'faltou'];
-    case 'Pós consulta': return ['fechou', 'contato', 'recusou'];
-    case 'Procedimento agendado': return ['realizado', 'faltou'];
+    case 'Em captação': return ['contato', 'respondeu', 'recusou'];
+    case 'Em negociação': return ['contato', 'marcou', 'recusou'];
+    case 'Consulta agendada': return ['contato', 'compareceu', 'faltou'];
+    case 'Pós consulta': return ['contato', 'fechou', 'recusou'];
+    case 'Procedimento agendado': return ['contato', 'realizado', 'faltou'];
     case 'Pós procedimento': return ['contato'];
-    default: return ['respondeu', 'contato', 'recusou'];
+    default: return ['contato', 'respondeu', 'recusou'];
   }
 }
 
@@ -81,6 +81,8 @@ export function aplicarResultado(
     case 'recusou': return { statusVenda: 'Perdido', motivoPerda: extra.motivo, dataPerda: hoje, proximaAcaoEm: null };
     case 'reabrir': return { ...ir('Em negociação', hoje), statusVenda: 'Em processo' };
     case 'contato': {
+      // Consulta e procedimento já têm data marcada: só registra que o contato foi feito
+      if (ETAPAS_AGENDADAS.includes(lead.situacao)) return { dataUltimoContato: hoje };
       const { proximaEtapa, todasConcluidas } = avancarProximaEtapa(lead.situacao, lead.etapaPorSituacao?.[lead.situacao]);
       if (!todasConcluidas) {
         return {
