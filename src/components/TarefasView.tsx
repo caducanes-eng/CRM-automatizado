@@ -75,13 +75,13 @@ export const TarefasView: React.FC = () => {
     try {
       await criarTarefa({
         titulo: nova.titulo.trim(), descricao: nova.descricao.trim(), dataAgendada: nova.data, horaAgendada: nova.hora || undefined,
-        prioridade: 'normal', leadId: lead?.id || null, usuarioResponsavelId: user?.uid || null,
+        prioridade: 'normal', leadId: lead?.id || null, usuarioResponsavelId: usuarioLogado?.id || null,
       });
       setNova(vazia);
       setAbrirNova(false);
       avisar('Tarefa agendada.');
     } catch {
-      avisar('A tarefa não foi salva. Confira a internet e tente de novo.');
+      avisar('A tarefa não foi salva. Tente de novo.');
     } finally {
       setSalvando(false);
     }

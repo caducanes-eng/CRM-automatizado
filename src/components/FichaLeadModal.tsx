@@ -470,7 +470,7 @@ const Tarefas: React.FC<{ lead: Lead; tarefas: ReturnType<typeof useCrm>['tarefa
               setNova(vazia);
               avisar('Tarefa agendada.');
             } catch {
-              avisar('A tarefa não foi salva. Confira a internet e tente de novo.');
+              avisar('A tarefa não foi salva. Tente de novo.');
             }
           }}>
           <Campo rotulo="Tarefa" largo><input required className={campo} value={nova.titulo} onChange={(e) => setNova({ ...nova, titulo: e.target.value })} /></Campo>

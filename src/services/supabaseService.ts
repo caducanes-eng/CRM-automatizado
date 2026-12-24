@@ -2740,6 +2740,12 @@ export async function criarTarefaSupabase(
 
       let { error } = await client.from('tarefas').insert([dbPayload]);
 
+      // Se o responsável não existir na tabela usuarios, salva a tarefa sem responsável.
+      if (error?.code === '23503' && error.message?.includes('tarefas_usuario_id_fkey')) {
+        novaTarefa.usuarioResponsavelId = novaTarefa.usuario_responsavel_id = null;
+        ({ error } = await client.from('tarefas').insert([{ ...dbPayload, usuario_id: null, usuario_responsavel_id: null }]));
+      }
+
       // Fallback para campos canônicos básicos
       if (error && (error.code === '42703' || error.message?.includes('does not exist') || error.message?.includes('column') || error.message?.includes('schema'))) {
         const canonicalPayload: Record<string, any> = {
